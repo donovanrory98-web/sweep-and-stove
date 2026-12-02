@@ -92,16 +92,16 @@ CHECKS = [("On a register", "Choose a sweep listed by a recognised scheme such a
 reg_cards = "".join(f'<div class="reg"><h3>{e(r["name"])}</h3><p>{e(r["what"])}</p><a href="{e(r["url"])}" rel="noopener">{e(r["url"].split("//")[1].rstrip("/"))}</a></div>' for r in REG)
 home = f"""<section class="hero hero-photo">{uimg("stove", 1600, None, False, "100vw", ' class="hero-bg"')}<p class="hero-credit">Photo: {UNS["stove"][1]} on Unsplash</p><div class="wrap hero-in">
 <div class="hero-copy">
-<h1>A chimney sweep who's trained, insured and on a register.</h1>
-<p class="lede">Sweep &amp; Stove lists only chimney sweeps and stove fitters who appear on a recognised register, checks every one by hand, and dates the check. Starting in Sussex.</p>
+<h1>A clean chimney, and a cosy winter.</h1>
+<p class="lede">Nothing beats a real fire, as long as the chimney's been swept. We help you find a sweep who's trained, insured and on a register, and tell you how often your fire needs one. Every sweep here is checked by hand, starting in Sussex.</p>
 <div class="hero-ctas"><a class="btn ember" href="registered-chimney-sweeps-sussex.html">Find a registered sweep</a><a class="btn ghost" href="guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></div>
 </div>
 {chart()}
 </div></section>
 
-<section class="wrap block"><h2>Three things to check before you book</h2><div class="checks">{"".join(f'<div class="check"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in CHECKS)}</div></section>
+<section class="wrap block"><h2>Three things worth checking</h2><div class="checks">{"".join(f'<div class="check"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in CHECKS)}</div></section>
 
-<section class="wrap block"><h2>The registers we check against</h2><p class="lede">If a sweep says they're registered, you can check it yourself in a minute.</p><div class="regs">{reg_cards}</div>
+<section class="wrap block"><h2>How we know they're registered</h2><p class="lede">If a sweep says they're on a register, you can check it yourself in a minute. Here's where.</p><div class="regs">{reg_cards}</div>
 <p><a class="textlink" href="guides/chimney-sweep-registers-explained.html">How the registers differ</a></p></section>
 
 <section class="block fire"><div class="wrap fire-in"><div><h2>If your chimney catches fire</h2><p>Advice from West Sussex Fire &amp; Rescue Service.</p></div>
