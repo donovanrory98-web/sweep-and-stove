@@ -1,12 +1,26 @@
 """Sweep & Stove: build the static site from data/sweeps.json. Safe to re-run.
 Rules: only sweeps listed on a recognised register (HETAS, NACS, APICS, ...); facts only from the
 register or the business itself; every listing dated; never a home address."""
-import html, json, os
+import html, json, os, re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SITE = os.path.join(ROOT, "site")
 D = json.load(open(os.path.join(ROOT, "data", "sweeps.json"), encoding="utf-8"))
 CHECKED = D["checked"]; S = D["sweeps"]; REG = D["registers"]
+slugify = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower().replace("&", "and")).strip("-")
+for x in S: x["slug"] = slugify(x["name"])
+EAST = {"Brighton", "Hove", "Lewes", "Uckfield", "Ringmer", "Eastbourne", "Hastings"}
+TOWNS = ["Brighton", "Worthing", "Lewes", "Uckfield", "Eastbourne", "Hastings", "Chichester", "Bognor Regis", "Littlehampton", "Arundel", "Steyning", "Pulborough"]
+def covers(x, t): return t in x.get("towns", []) or ("East Sussex" in x.get("towns", []) and t in EAST)
+TOWN_PAGE = {t: f"chimney-sweeps-{slugify(t)}.html" for t in TOWNS}
+UNS = {"stove": ("1605357625516-575fec3e086b", "Matt Seymour", "A black wood burner against a brick wall"),
+       "fire": ("1473188265206-1c23fe95d039", "Alvaro Serrano", "A fire burning in a fireplace"),
+       "hearth": ("1641910600937-5ea798de9fe6", "Nikolay Smeh", "A chair beside a lit fireplace")}
+def uimg(k, w=1400, h=None, lazy=True, sizes="100vw", cls=""):
+    pid, who, what = UNS[k]
+    u = lambda W: f"https://images.unsplash.com/photo-{pid}?auto=format&amp;fit=crop&amp;w={W}" + (f"&amp;h={int(W*h/w)}" if h else "") + "&amp;q=70"
+    return (f'<img{cls} src="{u(w)}" srcset="{u(700)} 700w, {u(w)} {w}w, {u(2000)} 2000w" sizes="{sizes}" alt="{e(what)}" width="{w}" height="{h or int(w*.6)}"'
+            + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '>')
 BASE = "https://sweepandstove.co.uk"
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -46,7 +60,7 @@ def page(path, title, desc, body, ld=None):
 </main>
 <footer class="foot"><div class="wrap foot-in">
 <div><a class="logo" href="{up or './'}">Sweep <span>&amp;</span> Stove</a><p>An independent guide to registered chimney sweeps and stove fitters. We list only businesses on a recognised register, and date every check.</p></div>
-<div><h2>Find</h2><ul><li><a href="{up}registered-chimney-sweeps-sussex.html">Registered chimney sweeps in Sussex</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li></ul></div>
+<div><h2>Find</h2><ul><li><a href="{up}registered-chimney-sweeps-sussex.html">Registered chimney sweeps in Sussex</a></li><li><a href="{up}chimney-sweeps-brighton.html">Brighton</a></li><li><a href="{up}chimney-sweeps-worthing.html">Worthing</a></li><li><a href="{up}chimney-sweeps-chichester.html">Chichester</a></li><li><a href="{up}chimney-sweeps-lewes.html">Lewes</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li></ul></div>
 <div><h2>Guides</h2><ul><li><a href="{up}guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></li><li><a href="{up}guides/chimney-sweep-registers-explained.html">Sweep registers explained</a></li><li><a href="{up}guides/what-is-a-chimney-sweep-certificate.html">Sweep certificates</a></li><li><a href="{up}guides/chimney-fire-what-to-do.html">What to do in a chimney fire</a></li></ul></div>
 <div><h2>Sweep &amp; Stove</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}privacy.html">Privacy notice</a></li></ul></div>
 </div><div class="wrap foot-base"><span>© 2026 Sweep &amp; Stove</span><span>Registers checked {CHECKED}</span></div></footer>
@@ -76,7 +90,7 @@ CHECKS = [("On a register", "Choose a sweep listed by a recognised scheme such a
 
 # ---------- home ----------
 reg_cards = "".join(f'<div class="reg"><h3>{e(r["name"])}</h3><p>{e(r["what"])}</p><a href="{e(r["url"])}" rel="noopener">{e(r["url"].split("//")[1].rstrip("/"))}</a></div>' for r in REG)
-home = f"""<section class="hero"><div class="wrap hero-in">
+home = f"""<section class="hero hero-photo">{uimg("stove", 1600, None, False, "100vw", ' class="hero-bg"')}<p class="hero-credit">Photo: {UNS["stove"][1]} on Unsplash</p><div class="wrap hero-in">
 <div class="hero-copy">
 <h1>A chimney sweep who's trained, insured and on a register.</h1>
 <p class="lede">Sweep &amp; Stove lists only chimney sweeps and stove fitters who appear on a recognised register, checks every one by hand, and dates the check. Starting in Sussex.</p>
@@ -99,17 +113,18 @@ write("index.html", page("index.html", "Registered Chimney Sweeps in Sussex | Sw
       home, [{"@context": "https://schema.org", "@type": "WebSite", "name": "Sweep & Stove", "url": BASE + "/"}]))
 
 # ---------- listing ----------
-def card(s):
+def card(s, up=""):
     r = next(x for x in REG if x["id"] == s["register"])
     serv = "".join(f"<li>{e(x)}</li>" for x in s["services"])
-    return (f'<article class="card"><div class="card-top"><h3>{e(s["name"])}</h3><span class="badge">{e(r["short"])} member</span></div>'
+    return (f'<article class="card"><div class="card-top"><h3><a class="stretch" href="{up}sweeps/{s["slug"]}.html">{e(s["name"])}</a></h3><span class="badge">{e(r["short"])} member</span></div>'
             f'<p class="where">Covers {e(s["covers"])}</p><ul class="serv">{serv}</ul>'
             f'<p class="site">Website: {e(s["website"])}</p>'
             f'<p class="src">On the <a href="{e(s["source"])}" rel="noopener">{e(r["name"])} register</a>, checked {CHECKED}.</p></article>')
 lst = f"""<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Sussex</li></ol></nav>
 <header class="page-head"><h1>Registered chimney sweeps in Sussex</h1>
 <p class="lede">Every sweep here is listed on a recognised register, and we've checked the listing ourselves. We're adding Sussex sweeps every week as we check them, so the list is short for now.</p></header>
-<div class="cards">{"".join(card(s) for s in S)}</div>
+<div class="towns"><h2>Choose a town</h2><ul>{"".join(f'<li><a href="{TOWN_PAGE[t]}">{e(t)}</a> <span>{sum(covers(x, t) for x in S)}</span></li>' for t in TOWNS)}</ul></div>
+<h2 class="all-h">All registered sweeps we've checked</h2><div class="cards">{"".join(card(s) for s in S)}</div>
 <aside class="aside"><h2>Can't see one near you yet?</h2><p>Search the registers directly. They're free to use:</p><ul>{"".join(f'<li><a href="{e(r["url"])}" rel="noopener">{e(r["name"])}</a></li>' for r in REG)}</ul>
 <p>Whoever you choose, check they're insured and ask for a certificate on the day.</p></aside></div>"""
 write("registered-chimney-sweeps-sussex.html", page("registered-chimney-sweeps-sussex.html", "Registered Chimney Sweeps in Sussex | Sweep & Stove",
@@ -153,7 +168,7 @@ write("about.html", page("about.html", "How We Check | Sweep & Stove", "How Swee
       '<div class="wrap prose"><h1>How we check</h1><p class="lede">We only list sweeps and stove fitters who appear on a recognised register, and we check each listing ourselves.</p>'
       '<h2>Where the information comes from</h2><p>The register a business is on, and what its register entry says, comes from the register itself on the date shown. Anything else, like the towns covered or services, comes from the register entry or the business.</p>'
       '<h2>What we never do</h2><ul><li>We never publish a home address. Most sweeps work from home, so we show only the towns they cover.</li><li>We never list a business we haven\'t found on a register.</li><li>No business can pay to change what we say about it.</li></ul>'
-      '<h2>Something wrong?</h2><p>Email sweepandstove@gmail.com and we\'ll correct it.</p></div>'))
+      '<h2>Something wrong?</h2><p>Email sweepandstove@gmail.com and we\'ll correct it.</p><h2>Photographs</h2><p>Photos of stoves and fires are free Unsplash photos, not taken at any business we list.</p><ul>' + "".join(f'<li>{e(w)}: {e(who)} on Unsplash</li>' for pid, who, w in UNS.values()) + '</ul></div>'))
 write("list-your-business.html", page("list-your-business.html", "List Your Sweeping or Stove Business Free | Sweep & Stove",
       "Registered chimney sweeps and stove fitters in Sussex can be listed on Sweep & Stove for free.",
       '<div class="wrap prose"><h1>List your business, free</h1><p class="lede">If you\'re on a recognised register (HETAS, NACS, APICS or similar), you\'re welcome on Sweep &amp; Stove. It costs nothing.</p>'
@@ -173,8 +188,36 @@ write("privacy.html", page("privacy.html", "Privacy Notice | Sweep & Stove", "Ho
       '<h2>Complaints</h2><p>You can complain to the Information Commissioner\'s Office at ico.org.uk.</p><p class="note">Updated 2 December 2026.</p></div>'))
 write("thanks.html", page("thanks.html", "Thank You | Sweep & Stove", "Thanks for getting in touch.", '<div class="wrap prose"><h1>Thank you</h1><p class="lede">We\'ve got your details and will be in touch soon.</p></div>'))
 write("404.html", page("404.html", "Page Not Found | Sweep & Stove", "This page doesn't exist.", '<div class="wrap prose"><h1>We can\'t find that page</h1><p><a class="textlink" href="/">Go to the homepage</a></p></div>'))
+
+# ---------- town pages ----------
+for t in TOWNS:
+    here = [x for x in S if covers(x, t)]
+    body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="registered-chimney-sweeps-sussex.html">Sussex</a></li><li aria-current="page">{e(t)}</li></ol></nav>'
+            f'<header class="page-head"><h1>Registered chimney sweeps in {e(t)}</h1><p class="lede">{len(here)} registered sweep{"s" if len(here) != 1 else ""} we\'ve checked {"say they cover" if len(here) != 1 else "says it covers"} {e(t)}. Each is on a recognised register, checked by hand on {CHECKED}.</p></header>'
+            f'<div class="cards">{"".join(card(x) for x in here)}</div>'
+            f'<div class="town-grid"><div><h2>How often to sweep in {e(t)}</h2>{chart()}</div><div><h2>Before you book</h2><ul class="tick">' + "".join(f"<li><b>{e(a)}.</b> {e(b)}</li>" for a, b in CHECKS) +
+            f'</ul><p>Can\'t find the right sweep here? Search the registers: ' + ", ".join(f'<a href="{e(r["url"])}" rel="noopener">{e(r["short"])}</a>' for r in REG) + '.</p></div></div></div>')
+    write(TOWN_PAGE[t], page(TOWN_PAGE[t], f"Chimney Sweeps in {t}: Registered & Checked | Sweep & Stove",
+          f"Registered chimney sweeps covering {t}, each checked against HETAS, NACS or APICS, plus how often to sweep for every fuel.", body,
+          [{"@context": "https://schema.org", "@type": "ItemList", "name": f"Registered chimney sweeps in {t}", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["name"]} for i, x in enumerate(here)]}]))
+
+# ---------- one page per sweep ----------
+for x in S:
+    r = next(q for q in REG if q["id"] == x["register"])
+    towns = [t for t in TOWNS if covers(x, t)]
+    others = [q for q in S if q["slug"] != x["slug"] and any(covers(q, t) for t in towns)][:4]
+    body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../registered-chimney-sweeps-sussex.html">Sussex</a></li><li aria-current="page">{e(x["name"])}</li></ol></nav>'
+            f'<div class="biz"><div class="biz-main"><span class="badge">{e(r["short"])} member</span><h1>{e(x["name"])}</h1><p class="lede">Covers {e(x["covers"])}.</p>'
+            f'<section class="panel"><h2>Services</h2><ul class="tick">' + "".join(f"<li>{e(v)}</li>" for v in x["services"]) + f'</ul><p class="src">From its <a href="{e(x["source"])}" rel="noopener">{e(r["short"])} register entry</a>, checked {CHECKED}. Website: {e(x["website"])}</p></section>'
+            + (f'<section><h2>Towns</h2><p>' + ", ".join(f'<a href="../{TOWN_PAGE[t]}">{e(t)}</a>' for t in towns) + '</p></section>' if towns else "") +
+            f'<section><h2>Before you book</h2><ul class="tick">' + "".join(f"<li><b>{e(a)}.</b> {e(b)}</li>" for a, b in CHECKS) + '</ul></section></div>'
+            f'<aside class="side">{chart()}</aside></div>'
+            + (f'<section class="block"><h2>Other registered sweeps nearby</h2><div class="cards">' + "".join(card(q, "../") for q in others) + '</div></section>' if others else "") + '</div>')
+    write(f"sweeps/{x['slug']}.html", page(f"sweeps/{x['slug']}.html", f"{x['name']}: {r['short']} Registered Chimney Sweep | Sweep & Stove",
+          f"{x['name']} is a {r['short']} registered chimney sweep covering {x['covers']}. Services, register check and what to ask.", body))
+
 urls = ["", "registered-chimney-sweeps-sussex.html", "guides/", "guides/how-often-should-you-sweep-your-chimney.html", "guides/chimney-sweep-registers-explained.html",
-        "guides/what-is-a-chimney-sweep-certificate.html", "guides/chimney-fire-what-to-do.html", "about.html", "list-your-business.html"]
+        "guides/what-is-a-chimney-sweep-certificate.html", "guides/chimney-fire-what-to-do.html", "about.html", "list-your-business.html"] + list(TOWN_PAGE.values()) + [f"sweeps/{x['slug']}.html" for x in S]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}/{u}</loc><lastmod>2026-12-02</lastmod></url>" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 print("built:", len(S), "sweeps")

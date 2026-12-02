@@ -127,3 +127,32 @@ ul,ol{margin:0;padding:0}
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid #33373D;margin-top:36px;padding-block:18px;font:600 .82rem var(--ui);color:#8D9298}
 @media (max-width:800px){.foot-in{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.foot-in{grid-template-columns:1fr}}
+/* v2: photo hero, town and sweep pages */
+.hero-photo{position:relative;isolation:isolate;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.9}
+.hero-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,24,27,.94) 0%,rgba(22,24,27,.82) 45%,rgba(22,24,27,.5) 100%)}
+.hero-photo .freq{background:rgba(22,24,27,.86);backdrop-filter:blur(4px)}
+.hero-credit{position:absolute;right:14px;bottom:8px;font:600 .72rem var(--ui);color:rgba(255,255,255,.7);margin:0}
+@media (max-width:900px){.hero-photo::after{background:rgba(22,24,27,.86)}}
+.card{position:relative}
+.stretch{text-decoration:none;color:inherit}
+.stretch::after{content:"";position:absolute;inset:0;z-index:1}
+.card a:not(.stretch){position:relative;z-index:2}
+.card:hover{border-color:var(--brick)}
+.towns{background:var(--card);border:1px solid var(--line);padding:22px;margin-bottom:36px}
+.towns ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px 20px;margin-top:12px}
+.towns a{font:600 1.05rem var(--ui);color:var(--brick)}
+.towns span{font:600 .8rem var(--ui);color:var(--ink2);background:var(--paper);padding:1px 7px;border-radius:2px;margin-left:4px}
+.all-h{margin-bottom:16px}
+.town-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:56px;align-items:start}
+.town-grid>div{display:grid;gap:14px}
+.tick{list-style:none;padding:0;display:grid;gap:10px}
+.tick li{padding-left:28px;position:relative}
+.tick li::before{content:"";position:absolute;left:4px;top:.5em;width:12px;height:7px;border-left:3px solid var(--brick);border-bottom:3px solid var(--brick);transform:rotate(-45deg)}
+@media (max-width:860px){.town-grid{grid-template-columns:1fr}}
+.biz{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:22px}
+.biz-main{display:grid;gap:20px;justify-items:start}
+.biz-main section{display:grid;gap:12px;width:100%}
+.panel{background:var(--card);border:1px solid var(--line);padding:22px}
+.side{position:sticky;top:90px}
+@media (max-width:900px){.biz{grid-template-columns:1fr}.side{position:static}}

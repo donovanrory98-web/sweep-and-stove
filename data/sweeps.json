@@ -1,22 +1,136 @@
 {
  "checked": "2 December 2026",
  "registers": [
-  {"id": "hetas", "name": "HETAS", "short": "HETAS", "url": "https://www.hetas.co.uk/",
+  {
+   "id": "hetas",
+   "name": "HETAS",
+   "short": "HETAS",
+   "url": "https://www.hetas.co.uk/",
    "what": "Runs the HETAS Approved Sweep scheme. Approved sweeps are trained to sweep safely and give you paperwork after the sweep.",
-   "long": "HETAS recommends using a HETAS Approved Sweep: approved sweeps have training to sweep chimneys safely, and you receive documentation after a successful sweep. HETAS also registers installers of wood and multi-fuel stoves."},
-  {"id": "nacs", "name": "NACS (National Association of Chimney Sweeps)", "short": "NACS", "url": "https://nacs.org.uk/",
+   "long": "HETAS recommends using a HETAS Approved Sweep: approved sweeps have training to sweep chimneys safely, and you receive documentation after a successful sweep. HETAS also registers installers of wood and multi-fuel stoves."
+  },
+  {
+   "id": "nacs",
+   "name": "NACS (National Association of Chimney Sweeps)",
+   "short": "NACS",
+   "url": "https://nacs.org.uk/",
    "what": "Trade association for qualified sweeps, formed in 1982. Members are trained, insured and issue a certificate for every sweep.",
-   "long": "NACS was formed in 1982 as a professional trade association. Its sweeps must be trained to the Industry Recommended Criteria and assessed as competent, hold public liability insurance, work to the NACS Code of Practice and Code of Conduct, and issue a NACS Certificate of Chimney Sweeping for every chimney they clean."},
-  {"id": "apics", "name": "APICS", "short": "APICS", "url": "https://www.apics.org.uk/",
+   "long": "NACS was formed in 1982 as a professional trade association. Its sweeps must be trained to the Industry Recommended Criteria and assessed as competent, hold public liability insurance, work to the NACS Code of Practice and Code of Conduct, and issue a NACS Certificate of Chimney Sweeping for every chimney they clean."
+  },
+  {
+   "id": "apics",
+   "name": "APICS",
+   "short": "APICS",
+   "url": "https://www.apics.org.uk/",
    "what": "Association offering support, training and advice to chimney sweeps across the UK, with a public profile for each member.",
-   "long": "APICS offers a range of support, training and advice to chimney sweeps throughout the UK. Each member has a public profile on its website listing the areas they cover and the services they offer."}
+   "long": "APICS offers a range of support, training and advice to chimney sweeps throughout the UK. Each member has a public profile on its website listing the areas they cover and the services they offer."
+  }
  ],
  "sweeps": [
-  {"name": "South Downs Sweeps", "register": "apics", "source": "https://www.apics.org.uk/member-item/rob-mortimer-south-downs-sweeps/",
-   "covers": "Lewes, Ringmer and the surrounding area, from Uckfield to Brighton", "website": "southdownssweeps.co.uk",
-   "services": ["Sweeping flues for solid fuel, gas and oil appliances", "Flue draught testing", "Nest removal", "Bird guards and cowls", "Wood burner and multi-fuel stove servicing"]},
-  {"name": "Wilkins Chimney Sweep", "register": "apics", "source": "https://www.apics.org.uk/member-item/mark-frost-wilkins-chimney-sweep/",
-   "covers": "Worthing, Brighton and the surrounding areas", "website": "wilkinschimneysweep.co.uk",
-   "services": ["Chimney sweeping", "Cowls and caps fitted", "Wood burners, Agas and Rayburns swept"]}
+  {
+   "name": "South Downs Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/rob-mortimer-south-downs-sweeps/",
+   "covers": "Lewes, Ringmer and the surrounding area, from Uckfield to Brighton",
+   "website": "southdownssweeps.co.uk",
+   "services": [
+    "Sweeping flues for solid fuel, gas and oil appliances",
+    "Flue draught testing",
+    "Nest removal",
+    "Bird guards and cowls",
+    "Wood burner and multi-fuel stove servicing"
+   ],
+   "towns": [
+    "Lewes",
+    "Ringmer",
+    "Uckfield",
+    "Brighton"
+   ]
+  },
+  {
+   "name": "Wilkins Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/mark-frost-wilkins-chimney-sweep/",
+   "covers": "Worthing, Brighton and the surrounding areas",
+   "website": "wilkinschimneysweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Cowls and caps fitted",
+    "Wood burners, Agas and Rayburns swept"
+   ],
+   "towns": [
+    "Worthing",
+    "Brighton",
+    "Hove"
+   ]
+  },
+  {
+   "name": "G W Sweeps & Installations",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/graeme-woods-g-w-sweeps/",
+   "covers": "Worthing and the surrounding area, including Amberley, Ashington, East Preston, Ferring, Findon, Littlehampton, Pulborough, Steyning and Storrington",
+   "website": "gwsweeps.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Stove installations",
+    "CCTV inspections",
+    "Chimney pots, cowls and bird guards fitted",
+    "Surrounds and hearths fitted",
+    "Smoke tests",
+    "Carbon monoxide detectors",
+    "Bird nest removal"
+   ],
+   "towns": [
+    "Worthing",
+    "Littlehampton",
+    "Pulborough",
+    "Steyning",
+    "Storrington",
+    "Findon",
+    "Ferring",
+    "East Preston"
+   ]
+  },
+  {
+   "name": "C M Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/chris-mooney-c-m-sweeps/",
+   "covers": "Bognor Regis and the surrounding area, including Arundel, Barnham, Chichester, Elmer, Felpham, Pagham, Selsey, Slindon and the Witterings",
+   "website": "cmsweeps.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "CCTV inspections",
+    "Chimney pots, cowls and bird guards fitted",
+    "Surrounds and hearths fitted",
+    "Smoke tests",
+    "Carbon monoxide detectors",
+    "Bird nest removal"
+   ],
+   "towns": [
+    "Bognor Regis",
+    "Chichester",
+    "Arundel",
+    "Selsey",
+    "Pagham",
+    "Felpham",
+    "Barnham"
+   ]
+  },
+  {
+   "name": "A Clean Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/ross-atabey-a-clean-sweep/",
+   "covers": "East Sussex, and Kent south of the M25",
+   "website": "acleansweep.online",
+   "services": [
+    "Full brush sweep with a smoke test and certificate",
+    "Chimney inspections",
+    "Advice on wood burners and chimney liners",
+    "Cowls and bird guards fitted or replaced"
+   ],
+   "towns": [
+    "East Sussex"
+   ]
+  }
  ]
 }
