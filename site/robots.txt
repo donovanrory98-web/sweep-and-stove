@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sweepandstove.co.uk/sitemap.xml

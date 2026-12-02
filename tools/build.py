@@ -1,0 +1,180 @@
+"""Sweep & Stove: build the static site from data/sweeps.json. Safe to re-run.
+Rules: only sweeps listed on a recognised register (HETAS, NACS, APICS, ...); facts only from the
+register or the business itself; every listing dated; never a home address."""
+import html, json, os
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+SITE = os.path.join(ROOT, "site")
+D = json.load(open(os.path.join(ROOT, "data", "sweeps.json"), encoding="utf-8"))
+CHECKED = D["checked"]; S = D["sweeps"]; REG = D["registers"]
+BASE = "https://sweepandstove.co.uk"
+e = lambda s: html.escape(str(s), quote=True)
+
+NAV = [("registered-chimney-sweeps-sussex.html", "Find a sweep"), ("guides/how-often-should-you-sweep-your-chimney.html", "How often"),
+       ("guides/chimney-sweep-registers-explained.html", "Registers"), ("guides/chimney-fire-what-to-do.html", "Chimney fires"),
+       ("list-your-business.html", "For sweeps")]
+
+def page(path, title, desc, body, ld=None):
+    up = "../" * path.count("/")
+    nav = "".join(f'<li><a href="{up}{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a></li>' for h, t in NAV)
+    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
+    canon = BASE + "/" + ("" if path == "index.html" else path.replace("guides/index.html", "guides/"))
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sweep &amp; Stove">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
+<meta property="og:locale" content="en_GB"><meta name="theme-color" content="#16181B">
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{up}assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}assets/site.css">
+{lds}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head"><div class="wrap head-in">
+<a class="logo" href="{up or './'}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3h10v8l5 4v14H6V15l5-4z"/><path class="ember" d="M16 18c3 2.6 3.6 5.4 1.6 7.4-1 1-2.6 1.1-3.6.2-1.3-1.2-1-3 .3-4.2.2 1 .9 1.6 1.6 1.4.9-.3 1-2.4.1-4.8z"/></svg>Sweep <span>&amp;</span> Stove</a>
+<nav aria-label="Main"><ul>{nav}</ul></nav>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer class="foot"><div class="wrap foot-in">
+<div><a class="logo" href="{up or './'}">Sweep <span>&amp;</span> Stove</a><p>An independent guide to registered chimney sweeps and stove fitters. We list only businesses on a recognised register, and date every check.</p></div>
+<div><h2>Find</h2><ul><li><a href="{up}registered-chimney-sweeps-sussex.html">Registered chimney sweeps in Sussex</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="{up}guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></li><li><a href="{up}guides/chimney-sweep-registers-explained.html">Sweep registers explained</a></li><li><a href="{up}guides/what-is-a-chimney-sweep-certificate.html">Sweep certificates</a></li><li><a href="{up}guides/chimney-fire-what-to-do.html">What to do in a chimney fire</a></li></ul></div>
+<div><h2>Sweep &amp; Stove</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}privacy.html">Privacy notice</a></li></ul></div>
+</div><div class="wrap foot-base"><span>© 2026 Sweep &amp; Stove</span><span>Registers checked {CHECKED}</span></div></footer>
+</body>
+</html>
+"""
+def write(path, s):
+    full = os.path.join(SITE, path); os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w", encoding="utf-8").write(s)
+def faq_ld(qa): return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+
+# How often: West Sussex Fire & Rescue Service advice (times a year; wood = quarterly when in use)
+FREQ = [("Wood", 4, "Quarterly while in use"), ("Bituminous coal", 2, "Twice a year"), ("Smokeless fuel", 1, "Once a year"),
+        ("Oil", 1, "Once a year"), ("Gas", 1, "Once a year, if the flue is designed for sweeping")]
+def chart(compact=False):
+    rows = "".join(f'<li><span class="f-name">{e(n)}</span><span class="f-bar" style="--n:{t}" aria-hidden="true">{"<i></i>" * t}</span><span class="f-text">{e(x)}</span></li>' for n, t, x in FREQ)
+    return (f'<figure class="freq"><figcaption>How often to have your chimney swept, by fuel</figcaption><ol class="freq-list">{rows}</ol>'
+            '<p class="freq-src">Advice from West Sussex Fire &amp; Rescue Service. HETAS advises at least twice a year for wood or house coal and at least once a year for smokeless fuel, ideally just before the heating season and after a long time unused.</p></figure>')
+
+FIRE = ["Get everyone out of the room and shut the door.", "Call 999 and ask for the fire service, even if the fire seems to be under control.",
+        "If it's safe and you have time, shut down a stove's air vents as far as they go.", "Move furniture and rugs away from the fireplace.",
+        "Feel the chimney breast in other rooms for heat, and keep the way to the loft clear for firefighters."]
+CHECKS = [("On a register", "Choose a sweep listed by a recognised scheme such as HETAS, NACS or APICS. Each one sets standards for its members."),
+          ("Insured", "NACS members must hold public liability insurance. Whoever you book, ask to see it."),
+          ("A certificate on the day", "A registered sweep gives you a certificate when the job is done, with advice on when the next sweep is due.")]
+
+# ---------- home ----------
+reg_cards = "".join(f'<div class="reg"><h3>{e(r["name"])}</h3><p>{e(r["what"])}</p><a href="{e(r["url"])}" rel="noopener">{e(r["url"].split("//")[1].rstrip("/"))}</a></div>' for r in REG)
+home = f"""<section class="hero"><div class="wrap hero-in">
+<div class="hero-copy">
+<h1>A chimney sweep who's trained, insured and on a register.</h1>
+<p class="lede">Sweep &amp; Stove lists only chimney sweeps and stove fitters who appear on a recognised register, checks every one by hand, and dates the check. Starting in Sussex.</p>
+<div class="hero-ctas"><a class="btn ember" href="registered-chimney-sweeps-sussex.html">Find a registered sweep</a><a class="btn ghost" href="guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></div>
+</div>
+{chart()}
+</div></section>
+
+<section class="wrap block"><h2>Three things to check before you book</h2><div class="checks">{"".join(f'<div class="check"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in CHECKS)}</div></section>
+
+<section class="wrap block"><h2>The registers we check against</h2><p class="lede">If a sweep says they're registered, you can check it yourself in a minute.</p><div class="regs">{reg_cards}</div>
+<p><a class="textlink" href="guides/chimney-sweep-registers-explained.html">How the registers differ</a></p></section>
+
+<section class="block fire"><div class="wrap fire-in"><div><h2>If your chimney catches fire</h2><p>Advice from West Sussex Fire &amp; Rescue Service.</p></div>
+<ol>{"".join(f"<li>{e(x)}</li>" for x in FIRE)}</ol></div></section>
+
+<section class="wrap block"><div class="cta"><div><h2>Are you a registered sweep or stove fitter in Sussex?</h2><p>Your listing is free. Tell us your register and the towns you cover.</p></div><a class="btn ember" href="list-your-business.html">List your business</a></div></section>"""
+write("index.html", page("index.html", "Registered Chimney Sweeps in Sussex | Sweep & Stove",
+      "Find a chimney sweep who's trained, insured and on a recognised register (HETAS, NACS, APICS), plus how often to sweep for every fuel.",
+      home, [{"@context": "https://schema.org", "@type": "WebSite", "name": "Sweep & Stove", "url": BASE + "/"}]))
+
+# ---------- listing ----------
+def card(s):
+    r = next(x for x in REG if x["id"] == s["register"])
+    serv = "".join(f"<li>{e(x)}</li>" for x in s["services"])
+    return (f'<article class="card"><div class="card-top"><h3>{e(s["name"])}</h3><span class="badge">{e(r["short"])} member</span></div>'
+            f'<p class="where">Covers {e(s["covers"])}</p><ul class="serv">{serv}</ul>'
+            f'<p class="site">Website: {e(s["website"])}</p>'
+            f'<p class="src">On the <a href="{e(s["source"])}" rel="noopener">{e(r["name"])} register</a>, checked {CHECKED}.</p></article>')
+lst = f"""<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Sussex</li></ol></nav>
+<header class="page-head"><h1>Registered chimney sweeps in Sussex</h1>
+<p class="lede">Every sweep here is listed on a recognised register, and we've checked the listing ourselves. We're adding Sussex sweeps every week as we check them, so the list is short for now.</p></header>
+<div class="cards">{"".join(card(s) for s in S)}</div>
+<aside class="aside"><h2>Can't see one near you yet?</h2><p>Search the registers directly. They're free to use:</p><ul>{"".join(f'<li><a href="{e(r["url"])}" rel="noopener">{e(r["name"])}</a></li>' for r in REG)}</ul>
+<p>Whoever you choose, check they're insured and ask for a certificate on the day.</p></aside></div>"""
+write("registered-chimney-sweeps-sussex.html", page("registered-chimney-sweeps-sussex.html", "Registered Chimney Sweeps in Sussex | Sweep & Stove",
+      "Chimney sweeps in Sussex who are listed on a recognised register, each checked by hand and dated. Plus how to check any sweep yourself.", lst,
+      [{"@context": "https://schema.org", "@type": "ItemList", "name": "Registered chimney sweeps in Sussex", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["name"]} for i, s in enumerate(S)]}]))
+
+# ---------- guides ----------
+def guide(path, title, desc, h1, crumb, body, ld=None):
+    write(path, page(path, title, desc, f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">{e(crumb)}</li></ol></nav><h1>{e(h1)}</h1>{body}<p class="note">Checked {CHECKED}.</p></div>', ld))
+QA1 = [("How often should a wood burner be swept?", "West Sussex Fire & Rescue Service advises quarterly while it's in use. HETAS advises at least twice a year."),
+       ("How often should a coal fire be swept?", "Twice a year for bituminous house coal, and once a year for smokeless fuel."),
+       ("When is the best time to sweep?", "HETAS suggests just before the heating season starts and after a long period without use."),
+       ("Can I clean my chimney with a vacuum cleaner?", "No. The fire service says a vacuum cleaner is not enough to clean a chimney.")]
+guide("guides/how-often-should-you-sweep-your-chimney.html", "How Often Should You Sweep Your Chimney? By Fuel | Sweep & Stove",
+      "How often to sweep a chimney for wood, coal, smokeless fuel, oil and gas, from the fire service and HETAS, and the best time of year to do it.",
+      "How often should you sweep your chimney?", "How often",
+      '<p class="lede">It depends on what you burn. Wood and house coal leave the most soot and tar, so they need sweeping most often.</p>' + chart() +
+      "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p>" for q, a in QA1) +
+      '<h2>Why it matters</h2><p>Soot and tar build up in the flue. A regular sweep helps prevent chimney fires, carbon monoxide poisoning and damage to the chimney itself. Fit a carbon monoxide alarm in any room with a fire or stove.</p>', [faq_ld(QA1)])
+regs_body = '<p class="lede">A register is the quickest way to know a sweep has been trained and is accountable to someone. These are the ones we check against.</p>' + "".join(
+    f'<h2>{e(r["name"])}</h2><p>{e(r["long"])}</p><p><a class="textlink" href="{e(r["url"])}" rel="noopener">Search {e(r["short"])}</a></p>' for r in REG) + \
+    '<h2>What every registered sweep should do</h2><ul><li>Show you proof of insurance if you ask.</li><li>Give you a certificate on the day of the sweep.</li><li>Tell you when the next sweep is due.</li></ul>'
+guide("guides/chimney-sweep-registers-explained.html", "Chimney Sweep Registers Explained: HETAS, NACS, APICS | Sweep & Stove",
+      "What the HETAS, NACS and APICS chimney sweep registers mean, what members must do, and how to check a sweep yourself.",
+      "Chimney sweep registers, explained", "Registers", regs_body)
+guide("guides/what-is-a-chimney-sweep-certificate.html", "What Is a Chimney Sweep Certificate? | Sweep & Stove",
+      "What a chimney sweep certificate is, what it shows, and what it doesn't promise.", "What is a chimney sweep certificate?", "Certificates",
+      '<p class="lede">A certificate is the record that your chimney was swept, by whom and when.</p>'
+      '<h2>What it shows</h2><p>NACS members must issue a NACS Certificate of Chimney Sweeping for every chimney they clean, on the day, and advise when the next sweep is due. HETAS approved sweeps also give you documentation after the sweep.</p>'
+      '<h2>What it doesn\'t promise</h2><p>NACS is clear that its certificate is not a guarantee or warranty that the fireplace, appliance or chimney is safe. It records the sweep.</p>'
+      '<h2>Why keep it</h2><p>It\'s your proof of when the chimney was last swept. Keep it with your home paperwork, and check whether your home insurer asks for one.</p>')
+guide("guides/chimney-fire-what-to-do.html", "Chimney Fire: What To Do, Step by Step | Sweep & Stove",
+      "What to do if your chimney catches fire, from West Sussex Fire & Rescue Service, and how to stop it happening.", "What to do if your chimney catches fire", "Chimney fires",
+      '<p class="lede">Always call the fire service, even if the fire seems to be under control. The call is free.</p><ol class="steps">' + "".join(f"<li>{e(x)}</li>" for x in FIRE) + '</ol>'
+      '<h2>Preventing a chimney fire</h2><ul><li>Have the chimney swept as often as your fuel needs (<a href="how-often-should-you-sweep-your-chimney.html">see how often</a>).</li><li>Use a fireguard to catch sparks.</li><li>Put the fire out before you go to bed or leave the house.</li><li>Never block air bricks, vents or flues.</li><li>Fit a carbon monoxide alarm and a smoke alarm.</li></ul>')
+write("guides/index.html", page("guides/index.html", "Chimney & Stove Guides | Sweep & Stove", "Sweep & Stove's guides to chimney sweeping and stoves.",
+      '<div class="wrap prose"><h1>Guides</h1><ul class="guide-list"><li><a href="how-often-should-you-sweep-your-chimney.html">How often should you sweep your chimney?</a></li><li><a href="chimney-sweep-registers-explained.html">Chimney sweep registers, explained</a></li><li><a href="what-is-a-chimney-sweep-certificate.html">What is a chimney sweep certificate?</a></li><li><a href="chimney-fire-what-to-do.html">What to do if your chimney catches fire</a></li></ul></div>'))
+
+# ---------- about, form, privacy, thanks, 404 ----------
+write("about.html", page("about.html", "How We Check | Sweep & Stove", "How Sweep & Stove checks chimney sweeps and stove fitters.",
+      '<div class="wrap prose"><h1>How we check</h1><p class="lede">We only list sweeps and stove fitters who appear on a recognised register, and we check each listing ourselves.</p>'
+      '<h2>Where the information comes from</h2><p>The register a business is on, and what its register entry says, comes from the register itself on the date shown. Anything else, like the towns covered or services, comes from the register entry or the business.</p>'
+      '<h2>What we never do</h2><ul><li>We never publish a home address. Most sweeps work from home, so we show only the towns they cover.</li><li>We never list a business we haven\'t found on a register.</li><li>No business can pay to change what we say about it.</li></ul>'
+      '<h2>Something wrong?</h2><p>Email sweepandstove@gmail.com and we\'ll correct it.</p></div>'))
+write("list-your-business.html", page("list-your-business.html", "List Your Sweeping or Stove Business Free | Sweep & Stove",
+      "Registered chimney sweeps and stove fitters in Sussex can be listed on Sweep & Stove for free.",
+      '<div class="wrap prose"><h1>List your business, free</h1><p class="lede">If you\'re on a recognised register (HETAS, NACS, APICS or similar), you\'re welcome on Sweep &amp; Stove. It costs nothing.</p>'
+      '<form class="form" name="business-listing" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="business-listing">'
+      '<p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>'
+      '<label for="b">Business name</label><input id="b" name="business" required><label for="n">Your name</label><input id="n" name="name" required autocomplete="name">'
+      '<label for="em">Email</label><input id="em" name="email" type="email" required autocomplete="email"><label for="w">Website</label><input id="w" name="website" type="url" placeholder="https://">'
+      '<label for="r">Register(s) you\'re on</label><input id="r" name="register"><label for="t">Towns you cover</label><input id="t" name="towns">'
+      '<label for="m">Anything else</label><textarea id="m" name="message" rows="4"></textarea>'
+      '<button class="btn ember" type="submit">Send</button><p class="fine">We use these details only to list your business. <a href="privacy.html">Privacy notice</a></p></form></div>'))
+write("privacy.html", page("privacy.html", "Privacy Notice | Sweep & Stove", "How Sweep & Stove handles personal information.",
+      '<div class="wrap prose"><h1>Privacy notice</h1><p>Sweep &amp; Stove is an independent guide to registered chimney sweeps and stove fitters. Contact: sweepandstove@gmail.com.</p>'
+      '<h2>What we collect</h2><p>If you send the "List your business" form, we receive what you type: business name, your name, email, website, register, towns and message. We use it only to add or correct your listing and to reply to you. Our lawful basis is legitimate interests.</p>'
+      '<h2>Business information</h2><p>Listings come from public registers and from businesses themselves. We do not publish home addresses.</p>'
+      '<h2>How long we keep it</h2><p>Form messages are kept for up to two years, then deleted. Ask us at any time to see, correct or delete your information.</p>'
+      '<h2>Who we share it with</h2><p>No one, except the services that run the site (Netlify for hosting and forms, Google for email).</p>'
+      '<h2>Complaints</h2><p>You can complain to the Information Commissioner\'s Office at ico.org.uk.</p><p class="note">Updated 2 December 2026.</p></div>'))
+write("thanks.html", page("thanks.html", "Thank You | Sweep & Stove", "Thanks for getting in touch.", '<div class="wrap prose"><h1>Thank you</h1><p class="lede">We\'ve got your details and will be in touch soon.</p></div>'))
+write("404.html", page("404.html", "Page Not Found | Sweep & Stove", "This page doesn't exist.", '<div class="wrap prose"><h1>We can\'t find that page</h1><p><a class="textlink" href="/">Go to the homepage</a></p></div>'))
+urls = ["", "registered-chimney-sweeps-sussex.html", "guides/", "guides/how-often-should-you-sweep-your-chimney.html", "guides/chimney-sweep-registers-explained.html",
+        "guides/what-is-a-chimney-sweep-certificate.html", "guides/chimney-fire-what-to-do.html", "about.html", "list-your-business.html"]
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}/{u}</loc><lastmod>2026-12-02</lastmod></url>" for u in urls) + "</urlset>\n")
+write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+print("built:", len(S), "sweeps")
