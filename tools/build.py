@@ -28,13 +28,16 @@ NAV = [("registered-chimney-sweeps-sussex.html", "Find a sweep"), ("guides/how-o
        ("guides/chimney-sweep-registers-explained.html", "Registers"), ("guides/chimney-fire-what-to-do.html", "Chimney fires"),
        ("list-your-business.html", "For sweeps")]
 
+# Christmas dressing: set XMAS = False in January and rebuild to take it all down.
+XMAS = True
 def page(path, title, desc, body, ld=None):
     up = "../" * path.count("/")
+    XC = ' class="xmas"' if XMAS else ""
     nav = "".join(f'<li><a href="{up}{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a></li>' for h, t in NAV)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     canon = BASE + "/" + ("" if path == "index.html" else path.replace("guides/index.html", "guides/"))
     return f"""<!doctype html>
-<html lang="en-GB">
+<html lang="en-GB"{XC}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,7 +46,7 @@ def page(path, title, desc, body, ld=None):
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sweep &amp; Stove">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
-<meta property="og:locale" content="en_GB"><meta name="theme-color" content="#16181B">
+<meta property="og:locale" content="en_GB"><meta name="theme-color" content="#1F1714">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/site.css">
@@ -95,14 +98,22 @@ def srow(x, up=""):
             f'<span class="sw-area">{e(x["covers"])}</span><span class="badge">{e(r["short"])}</span>'
             f'<a class="sw-check" href="{e(x["source"])}" rel="noopener">See register entry</a></li>')
 reg_rows = "".join(f'<tr><th scope="row">{e(r["short"])}</th><td>{e(r["what"])}</td><td><a href="{e(r["url"])}" rel="noopener">{e(r["url"].split("//")[1].rstrip("/"))}</a></td></tr>' for r in REG)
-home = f"""<section class="hero hero-photo">{uimg("stove", 1600, None, False, "100vw", ' class="hero-bg"')}<p class="hero-credit">Photo: {UNS["stove"][1]} on Unsplash</p><div class="wrap hero-in">
+import random as _r
+_rr = _r.Random(5)
+EMBERS = '<div class="embers" aria-hidden="true">' + "".join(
+    f'<i style="--x:{_rr.uniform(48,96):.0f}%;--s:{_rr.choice([3,3,4,5])}px;--d:{_rr.uniform(4,8):.1f}s;--w:{_rr.uniform(-60,40):.0f}px;animation-delay:-{_rr.uniform(0,8):.1f}s"></i>' for _ in range(22)) + "</div>"
+STOCKING = ('<svg viewBox="0 0 40 70" aria-hidden="true"><path d="M20 0v8" stroke="#8C6A3A" stroke-width="1.5"/><path d="M8 18h22v26c0 9-5 15-14 15H8c-6 0-9-4-9-8s3-8 9-8z" fill="#B8322F"/>'
+            '<path d="M8 51c-3 0-5 2-5 4" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/><rect x="5" y="8" width="28" height="12" rx="4" fill="#F7EFE3"/></svg>')
+home = f"""<section class="hero hero-photo">{uimg("stove", 1600, None, False, "100vw", ' class="hero-bg"')}{EMBERS if XMAS else ""}<p class="hero-credit">Photo: {UNS["stove"][1]} on Unsplash</p><div class="wrap hero-in">
 <div class="hero-copy">
-<h1>A clean chimney, and a cosy winter.</h1>
+<h1>{"A clean chimney, and a cosy Christmas." if XMAS else "A clean chimney, and a cosy winter."}</h1>
 <p class="lede">Nothing beats a real fire, as long as the chimney's been swept. Every sweep here is on a recognised register, and we've looked each one up ourselves. Already lighting the fire this winter? It's not too late to book.</p>
 <div class="hero-ctas"><a class="btn ember" href="#sweeps">See the sweeps we've checked</a><a class="btn ghost" href="guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></div>
+{'<p class="hand-note">Lighting the fire for Christmas Day? Sweeps get busy in December, so book yours soon.</p>' if XMAS else ""}
 </div>
 {chart()}
 </div></section>
+{f'<div class="mantel" aria-hidden="true"><span class="stocking s1">{STOCKING}</span><span class="stocking s2">{STOCKING}</span></div>' if XMAS else ""}
 
 <section class="wrap block" id="sweeps" aria-labelledby="sw-h"><div class="sw-intro"><h2 id="sw-h">Registered sweeps in Sussex</h2>
 <p>{len(S)} so far, each found on its register and checked on {CHECKED}. We're working through Sussex town by town.</p></div>

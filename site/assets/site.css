@@ -209,3 +209,63 @@ h1{font-size:clamp(2.5rem,5.6vw,4.4rem)}
 .regs-table a{color:var(--brick)}
 .table-wrap{overflow-x:auto}
 .sw-row .badge{justify-self:start}
+/* v5 (5 Dec 2026): fireside Christmas. Everything below applies only while <html class="xmas"> is set (XMAS in build.py). */
+@font-face{font-family:'Reenie Beanie';src:url(fonts/reenie.woff2) format('woff2');font-weight:400;font-display:swap}
+.cert .hand{font-family:'Reenie Beanie',"Bradley Hand",cursive;font-size:1.45rem;line-height:1}
+.xmas{--paper:#F7EFE4;--card:#FFFBF5;--line:#E7D9C6;--soot:#1F1714;--soot-2:#2A1E18;--pine:#2F5A37;--berry:#B8322F;--wood:#6A4630;--stitch:#DCC7AA}
+.xmas body{background:var(--paper)}
+.xmas .head{background:rgba(31,23,20,.95)}
+.xmas .hero-photo::after{background:
+  radial-gradient(ellipse 55% 70% at 72% 75%,rgba(231,128,47,.38),rgba(231,128,47,0) 70%),
+  linear-gradient(90deg,rgba(31,20,14,.95) 0%,rgba(38,22,14,.8) 45%,rgba(60,30,12,.42) 100%)}
+.xmas .hero{padding-block:88px 110px}
+.xmas .hero .lede{color:#E2D2C2}
+.xmas .hero-photo .freq{background:none;backdrop-filter:none;border:0;border-left:1px solid rgba(255,214,170,.25);border-radius:0;padding:4px 0 4px 32px}
+.xmas .freq figcaption{color:#FFE9D2}
+.xmas .f-text{color:#D9C3AD}
+.xmas .f-bar i{border-radius:99px;height:10px;background:linear-gradient(90deg,#F7A24B,#E7802F);box-shadow:0 0 10px rgba(247,162,75,.55)}
+.xmas .freq-src{border-top-color:rgba(255,214,170,.2);color:#BFA990}
+.hand-note{font:400 1.75rem/1.1 'Reenie Beanie',cursive;color:#FFC27A;transform:rotate(-2deg);transform-origin:left;max-width:26ch;margin-top:6px}
+.embers{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:-8px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#FFB35C;box-shadow:0 0 8px 2px rgba(255,140,40,.65);opacity:0}
+@media (prefers-reduced-motion:no-preference){.embers i{animation:rise var(--d) ease-in infinite}}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--w),-480px)}}
+/* the mantel and its garland */
+.mantel{position:relative;height:26px;z-index:2;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 140px,rgba(0,0,0,.08) 140px 141px,rgba(0,0,0,0) 141px 260px),
+  linear-gradient(180deg,#80583D 0%,var(--wood) 55%,#4E3222 100%);box-shadow:0 8px 16px -8px rgba(40,20,10,.55)}
+.mantel::after{content:"";position:absolute;left:0;right:0;top:12px;height:clamp(48px,10vw,120px);background:url(garland.svg) center top/100% 100% no-repeat;pointer-events:none}
+.stocking{position:absolute;top:18px;width:40px;z-index:1}
+.stocking svg{display:block;width:40px;height:70px}
+.stocking.s1{left:6%;transform:rotate(3deg)}
+.stocking.s2{right:7%;transform:rotate(-4deg) scaleX(-1)}
+@media (max-width:760px){.stocking{display:none}}
+.xmas #sweeps{padding-top:40px}
+/* open list, stitched rows */
+.xmas .sw-list{border-top:2px solid var(--wood)}
+.xmas .sw-row{border-bottom:1.5px dashed var(--stitch);padding-inline:6px}
+.xmas .sw-row:hover{background:#FFF8EE}
+.xmas .badge{background:#F6E1D3;color:var(--brick)}
+.xmas .cert{background:#FFFDF6}
+.xmas .regs-table{background:transparent}
+.xmas .regs-table thead th{border-bottom-color:var(--wood)}
+.xmas .regs-table th,.xmas .regs-table td{border-bottom:1.5px dashed var(--stitch)}
+.xmas .fire{background:linear-gradient(160deg,#A8432B,#8C3220)}
+.xmas .cta{background:radial-gradient(ellipse 60% 120% at 90% 100%,rgba(231,128,47,.35),rgba(231,128,47,0) 70%),var(--soot);border-radius:26px;position:relative;overflow:hidden;padding-top:70px}
+.xmas .cta::before{content:"";position:absolute;left:-2%;right:-2%;top:-8px;height:56px;background:url(garland.svg) center top/100% 100% no-repeat}
+/* listing and town pages: rows, not boxes */
+.xmas .cards{grid-template-columns:1fr;gap:0;border-top:2px solid var(--wood)}
+.xmas .card{background:transparent;box-shadow:none;border:0;border-bottom:1.5px dashed var(--stitch);border-radius:0;padding:22px 6px;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr);column-gap:32px}
+.xmas .card:hover{transform:none;background:#FFF8EE;box-shadow:none}
+.xmas .card>*{grid-column:2}
+.xmas .card>.card-top{grid-column:1;grid-row:1/span 4;flex-direction:column;gap:8px}
+@media (max-width:760px){.xmas .card{grid-template-columns:1fr}.xmas .card>*,.xmas .card>.card-top{grid-column:1;grid-row:auto}}
+.xmas .towns,.xmas .panel{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--stitch)}
+.xmas .aside{background:var(--card);box-shadow:inset 4px 0 0 var(--ember)}
+.xmas .foot{background:var(--soot);margin-top:120px}
+.xmas .cta{padding-top:36px}
+.xmas .cta::before{content:none}
+.hand-note{font-size:2rem}
+@media (max-width:900px){.xmas .hero-photo .freq{padding-left:16px}.hand-note{font-size:1.75rem}}
+.xmas .card>.card-top{justify-content:flex-start;align-items:flex-start;align-self:start}
