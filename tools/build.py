@@ -89,19 +89,40 @@ CHECKS = [("On a register", "Choose a sweep listed by a recognised scheme such a
           ("A certificate on the day", "A registered sweep gives you a certificate when the job is done, with advice on when the next sweep is due.")]
 
 # ---------- home ----------
-reg_cards = "".join(f'<div class="reg"><h3>{e(r["name"])}</h3><p>{e(r["what"])}</p><a href="{e(r["url"])}" rel="noopener">{e(r["url"].split("//")[1].rstrip("/"))}</a></div>' for r in REG)
+def srow(x, up=""):
+    r = next(q for q in REG if q["id"] == x["register"])
+    return (f'<li class="sw-row"><a class="sw-name" href="{up}sweeps/{x["slug"]}.html">{e(x["name"])}</a>'
+            f'<span class="sw-area">{e(x["covers"])}</span><span class="badge">{e(r["short"])}</span>'
+            f'<a class="sw-check" href="{e(x["source"])}" rel="noopener">See register entry</a></li>')
+reg_rows = "".join(f'<tr><th scope="row">{e(r["short"])}</th><td>{e(r["what"])}</td><td><a href="{e(r["url"])}" rel="noopener">{e(r["url"].split("//")[1].rstrip("/"))}</a></td></tr>' for r in REG)
 home = f"""<section class="hero hero-photo">{uimg("stove", 1600, None, False, "100vw", ' class="hero-bg"')}<p class="hero-credit">Photo: {UNS["stove"][1]} on Unsplash</p><div class="wrap hero-in">
 <div class="hero-copy">
 <h1>A clean chimney, and a cosy winter.</h1>
-<p class="lede">Nothing beats a real fire, as long as the chimney's been swept. We help you find a sweep who's trained, insured and on a register, and tell you how often your fire needs one. Every sweep here is checked by hand, starting in Sussex.</p>
-<div class="hero-ctas"><a class="btn ember" href="registered-chimney-sweeps-sussex.html">Find a registered sweep</a><a class="btn ghost" href="guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></div>
+<p class="lede">Nothing beats a real fire, as long as the chimney's been swept. Every sweep here is on a recognised register, and we've looked each one up ourselves. Already lighting the fire this winter? It's not too late to book.</p>
+<div class="hero-ctas"><a class="btn ember" href="#sweeps">See the sweeps we've checked</a><a class="btn ghost" href="guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></div>
 </div>
 {chart()}
 </div></section>
 
-<section class="wrap block"><h2>Three things worth checking</h2><div class="checks">{"".join(f'<div class="check"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in CHECKS)}</div></section>
+<section class="wrap block" id="sweeps" aria-labelledby="sw-h"><div class="sw-intro"><h2 id="sw-h">Registered sweeps in Sussex</h2>
+<p>{len(S)} so far, each found on its register and checked on {CHECKED}. We're working through Sussex town by town.</p></div>
+<ol class="sw-list">{"".join(srow(x) for x in S)}</ol>
+<p class="sw-towns">By town: {", ".join(f'<a href="{TOWN_PAGE[t]}">{e(t)}</a>' for t in TOWNS)}</p></section>
 
-<section class="wrap block"><h2>How we know they're registered</h2><p class="lede">If a sweep says they're on a register, you can check it yourself in a minute. Here's where.</p><div class="regs">{reg_cards}</div>
+<section class="wrap block cert-block" aria-labelledby="cert-h"><div class="cert-copy"><h2 id="cert-h">What a proper sweep leaves you with</h2>
+<p>A registered sweep doesn't just brush and go. Before you book, check three things:</p>
+<ul class="plain-ticks">{"".join(f'<li><b>{e(t)}.</b> {e(x)}</li>' for t, x in CHECKS)}</ul>
+<p><a class="textlink" href="guides/what-is-a-chimney-sweep-certificate.html">What a certificate does and doesn't promise</a></p></div>
+<figure class="cert" aria-label="An example of the details a sweeping certificate records">
+<p class="cert-title">Certificate of chimney sweeping</p>
+<dl><div><dt>Address</dt><dd class="blank"></dd></div><div><dt>Date swept</dt><dd class="hand">12 / 12</dd></div>
+<div><dt>Appliance and fuel</dt><dd class="hand">Wood burner, logs</dd></div><div><dt>Swept by</dt><dd class="hand">Registered sweep</dd></div>
+<div><dt>Next sweep due</dt><dd class="hand">March, while in use</dd></div></dl>
+<figcaption>An example of what one records. Keep it with your home paperwork.</figcaption></figure>
+</section>
+
+<section class="wrap block"><h2>Check any sweep yourself</h2><p class="lede">If a sweep says they're on a register, you can look them up in a minute.</p>
+<div class="table-wrap"><table class="regs-table"><thead><tr><th scope="col">Register</th><th scope="col">What it means</th><th scope="col">Search it</th></tr></thead><tbody>{reg_rows}</tbody></table></div>
 <p><a class="textlink" href="guides/chimney-sweep-registers-explained.html">How the registers differ</a></p></section>
 
 <section class="block fire"><div class="wrap fire-in"><div><h2>If your chimney catches fire</h2><p>Advice from West Sussex Fire &amp; Rescue Service.</p></div>

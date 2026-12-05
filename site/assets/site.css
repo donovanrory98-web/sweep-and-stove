@@ -174,3 +174,38 @@ h1{font-size:clamp(2.5rem,5.6vw,4.4rem)}
 .foot{border-radius:32px 32px 0 0}
 .aside{border-left:0;box-shadow:inset 4px 0 0 var(--ember)}
 @media (prefers-reduced-motion:no-preference){.hero-copy>*,.hero .freq{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.hero .freq{animation-delay:.15s}@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+/* v4: sweep rows, certificate, register table (5 Dec 2026) */
+.sw-intro{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-bottom:18px}
+.sw-intro p{color:var(--ink2);max-width:52ch}
+.sw-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--soot)}
+.sw-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto auto;gap:10px 24px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line)}
+.sw-name{font-family:var(--ui);font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.sw-name:hover{color:var(--brick)}
+.sw-area{color:var(--ink2);font-size:.98rem}
+.sw-check{font-family:var(--ui);font-size:.85rem;color:var(--brick)}
+.sw-towns{margin-top:16px;font-size:.95rem;color:var(--ink2)}
+.sw-towns a{color:var(--ink)}
+@media (max-width:760px){.sw-row{grid-template-columns:minmax(0,1fr) auto}.sw-area{grid-column:1/-1}.sw-check{grid-column:1/-1}}
+.cert-block{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px 64px;align-items:center}
+.plain-ticks{list-style:none;margin:16px 0;padding:0}
+.plain-ticks li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative;color:var(--ink2)}
+.plain-ticks li::before{content:"";position:absolute;left:2px;top:15px;width:14px;height:8px;border-left:2.5px solid var(--brick);border-bottom:2.5px solid var(--brick);transform:rotate(-45deg)}
+.plain-ticks b{color:var(--ink)}
+.cert{margin:0;background:#FFFDF6;border:1px solid #D9CFB8;padding:28px 28px 20px;box-shadow:0 1px 0 #D9CFB8,0 18px 40px -24px rgba(22,24,27,.45);transform:rotate(1.2deg);position:relative}
+.cert::after{content:"";position:absolute;inset:8px;border:1px solid #E6DCC4;pointer-events:none}
+.cert-title{font-family:var(--ui);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;color:var(--brick);text-align:center;padding-bottom:12px;border-bottom:2px solid var(--brick);margin-bottom:6px}
+.cert dl{margin:0}
+.cert dl div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:12px;align-items:end;padding:12px 0 6px}
+.cert dt{font-family:var(--ui);font-size:.8rem;color:var(--ink2)}
+.cert dd{margin:0;border-bottom:1px dotted #9C8F74;min-height:1.6em}
+.cert .hand{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#2B4A7A;font-size:1.02rem}
+.cert figcaption{font-size:.82rem;color:var(--ink2);margin-top:14px;text-align:center}
+@media (max-width:860px){.cert-block{grid-template-columns:1fr}.cert{transform:none}}
+@media (max-width:420px){.cert dl div{grid-template-columns:1fr;gap:2px}}
+.regs-table{width:100%;border-collapse:collapse;background:var(--card);margin-top:18px}
+.regs-table th,.regs-table td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.regs-table thead th{font-family:var(--ui);font-size:.82rem;color:var(--ink2);border-bottom:2px solid var(--soot)}
+.regs-table tbody th{font-family:var(--ui);font-weight:800;white-space:nowrap}
+.regs-table a{color:var(--brick)}
+.table-wrap{overflow-x:auto}
+.sw-row .badge{justify-self:start}
