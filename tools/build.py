@@ -106,7 +106,7 @@ STOCKING = ('<svg viewBox="0 0 40 70" aria-hidden="true"><path d="M20 0v8" strok
             '<path d="M8 51c-3 0-5 2-5 4" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/><rect x="5" y="8" width="28" height="12" rx="4" fill="#F7EFE3"/></svg>')
 home = f"""<section class="hero hero-photo">{uimg("stove", 1600, None, False, "100vw", ' class="hero-bg"')}{EMBERS if XMAS else ""}<p class="hero-credit">Photo: {UNS["stove"][1]} on Unsplash</p><div class="wrap hero-in">
 <div class="hero-copy">
-<h1>{"A clean chimney, and a cosy Christmas." if XMAS else "A clean chimney, and a cosy winter."}</h1>
+<h1>Find a registered chimney sweep in Sussex</h1>
 <p class="lede">Nothing beats a real fire, as long as the chimney's been swept. Every sweep here is on a recognised register, and we've looked each one up ourselves. Already lighting the fire this winter? It's not too late to book.</p>
 <div class="hero-ctas"><a class="btn ember" href="#sweeps">See the sweeps we've checked</a><a class="btn ghost" href="guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></div>
 {'<p class="hand-note">Lighting the fire for Christmas Day? Sweeps get busy in December, so book yours soon.</p>' if XMAS else ""}
