@@ -269,3 +269,5 @@ h1{font-size:clamp(2.5rem,5.6vw,4.4rem)}
 .hand-note{font-size:2rem}
 @media (max-width:900px){.xmas .hero-photo .freq{padding-left:16px}.hand-note{font-size:1.75rem}}
 .xmas .card>.card-top{justify-content:flex-start;align-items:flex-start;align-self:start}
+.cal{display:grid;gap:.9rem;margin:1rem 0 2rem}.cal>div{border-left:3px solid currentColor;padding-left:1rem}.cal dt{font-weight:700}.cal dd{margin:.2rem 0 0}
+.date-list{list-style:none;padding:0;display:grid;gap:1.2rem}.date-item h3{margin:0}.date-item .when{font-weight:600;margin:.2rem 0}

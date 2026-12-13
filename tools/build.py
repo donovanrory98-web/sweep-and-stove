@@ -26,7 +26,7 @@ e = lambda s: html.escape(str(s), quote=True)
 
 NAV = [("registered-chimney-sweeps-sussex.html", "Find a sweep"), ("guides/how-often-should-you-sweep-your-chimney.html", "How often"),
        ("guides/chimney-sweep-registers-explained.html", "Registers"), ("guides/chimney-fire-what-to-do.html", "Chimney fires"),
-       ("list-your-business.html", "For sweeps")]
+       ("chimney-sweeping-calendar.html", "When to book"), ("list-your-business.html", "For sweeps")]
 
 # Christmas dressing: set XMAS = False in January and rebuild to take it all down.
 XMAS = True
@@ -64,7 +64,7 @@ def page(path, title, desc, body, ld=None):
 <footer class="foot"><div class="wrap foot-in">
 <div><a class="logo" href="{up or './'}">Sweep <span>&amp;</span> Stove</a><p>An independent guide to registered chimney sweeps and stove fitters. We list only businesses on a recognised register, and date every check.</p></div>
 <div><h2>Find</h2><ul><li><a href="{up}registered-chimney-sweeps-sussex.html">Registered chimney sweeps in Sussex</a></li><li><a href="{up}chimney-sweeps-brighton.html">Brighton</a></li><li><a href="{up}chimney-sweeps-worthing.html">Worthing</a></li><li><a href="{up}chimney-sweeps-chichester.html">Chichester</a></li><li><a href="{up}chimney-sweeps-lewes.html">Lewes</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li></ul></div>
-<div><h2>Guides</h2><ul><li><a href="{up}guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></li><li><a href="{up}guides/chimney-sweep-registers-explained.html">Sweep registers explained</a></li><li><a href="{up}guides/what-is-a-chimney-sweep-certificate.html">Sweep certificates</a></li><li><a href="{up}guides/chimney-fire-what-to-do.html">What to do in a chimney fire</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="{up}guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></li><li><a href="{up}guides/chimney-sweep-registers-explained.html">Sweep registers explained</a></li><li><a href="{up}guides/what-is-a-chimney-sweep-certificate.html">Sweep certificates</a></li><li><a href="{up}guides/chimney-fire-what-to-do.html">What to do in a chimney fire</a></li><li><a href="{up}chimney-sweeping-calendar.html">When to book a sweep</a></li></ul></div>
 <div><h2>Sweep &amp; Stove</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}privacy.html">Privacy notice</a></li></ul></div>
 </div><div class="wrap foot-base"><span>© 2026 Sweep &amp; Stove</span><span>Registers checked {CHECKED}</span></div></footer>
 </body>
@@ -249,7 +249,34 @@ for x in S:
     write(f"sweeps/{x['slug']}.html", page(f"sweeps/{x['slug']}.html", f"{x['name']}: {r['short']} Registered Chimney Sweep | Sweep & Stove",
           f"{x['name']} is a {r['short']} registered chimney sweep covering {x['covers']}. Services, register check and what to ask.", body))
 
-urls = ["", "registered-chimney-sweeps-sussex.html", "guides/", "guides/how-often-should-you-sweep-your-chimney.html", "guides/chimney-sweep-registers-explained.html",
+
+# ---------- chimney calendar + dates (added 13 Dec 2026) ----------
+import datetime
+TODAY = datetime.date.today()
+DT = json.load(open(os.path.join(ROOT, "data", "dates.json"), encoding="utf-8"))["items"]
+live = sorted([x for x in DT if datetime.date.fromisoformat(x["end"]) >= TODAY], key=lambda x: x["start"])
+MONTHS = [("January to February", "Peak burning. If you didn't book in autumn, book now, and book a mid-season sweep if a wood burner is in daily use."),
+          ("March to May", "The heating season winds down. A good time for a spring sweep, which clears soot and tar before damp summer air turns it acidic."),
+          ("June to August", "The quietest time for sweeps, so dates are easiest to get. Ideal for a sweep, a stove service or fitting a cowl or bird guard."),
+          ("September", "Chimney Fire Safety Week, run by HETAS with the Fire Kills campaign, usually falls in early September. Bookings start to climb."),
+          ("October to November", "Sweeps' busiest months. Book well ahead, ideally before the clocks go back, so the chimney is swept before you light the first fire."),
+          ("December", "Book early in the month if you want a fire for Christmas. Many sweeps are fully booked in the last two weeks.")]
+CAL_Q = [("When is the best time to book a chimney sweep?", "HETAS suggests just before the heating season starts and after a long period without use. Summer is usually the easiest time to get a date."),
+         ("When is Chimney Fire Safety Week?", "It usually runs in early September. In 2026 it ran from 7 to 13 September."),
+         ("Can I still burn wood in my stove?", "Yes. In England the rules restrict what can be sold: small bags of firewood must be certified Ready to Burn, with 20% moisture or less. In a smoke control area you must also use an approved appliance or authorised fuel."),
+         ("How do I know if I live in a smoke control area?", "Your district or borough council keeps the map. Search its website for 'smoke control area'.")]
+items = "".join(f'<li class="date-item"><h3>{e(x["title"])}</h3><p class="when">{e(x["when"])}</p><p>{e(x["text"])}</p><p class="src">Source: <a href="{e(x["url"])}" rel="noopener">{e(x["src"])}</a>, checked {e(x["checked"])}.</p></li>' for x in live)
+body = ('<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">When to book</li></ol></nav>'
+        '<h1>When to book a chimney sweep in Sussex</h1><p class="lede">A month-by-month guide to the sweeping year, plus the dates and rule changes that matter if you have an open fire or a stove.</p>'
+        '<h2>The sweeping year</h2><dl class="cal">' + "".join(f'<div><dt>{e(m)}</dt><dd>{e(t)}</dd></div>' for m, t in MONTHS) + '</dl>'
+        + (f'<h2>Dates and rules to know</h2><ul class="date-list">{items}</ul>' if live else "")
+        + '<h2>Common questions</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in CAL_Q)
+        + '<h2>Ready to book?</h2><p><a class="btn ember" href="registered-chimney-sweeps-sussex.html">See registered sweeps in Sussex</a></p>'
+        f'<p>Also see <a href="guides/how-often-should-you-sweep-your-chimney.html">how often to sweep, by fuel</a> and <a href="guides/chimney-fire-what-to-do.html">what to do in a chimney fire</a>.</p><p class="note">Checked {CHECKED}.</p></div>')
+write("chimney-sweeping-calendar.html", page("chimney-sweeping-calendar.html", "When to Book a Chimney Sweep in Sussex | Sweep & Stove",
+      "The best time to book a chimney sweep in Sussex, month by month, plus Chimney Fire Safety Week and the Ready to Burn and smoke control rules.", body, [faq_ld(CAL_Q)]))
+
+urls = ["", "chimney-sweeping-calendar.html", "registered-chimney-sweeps-sussex.html", "guides/", "guides/how-often-should-you-sweep-your-chimney.html", "guides/chimney-sweep-registers-explained.html",
         "guides/what-is-a-chimney-sweep-certificate.html", "guides/chimney-fire-what-to-do.html", "about.html", "list-your-business.html"] + list(TOWN_PAGE.values()) + [f"sweeps/{x['slug']}.html" for x in S]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}/{u}</loc><lastmod>2026-12-02</lastmod></url>" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
