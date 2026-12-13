@@ -45,7 +45,8 @@
     "Ringmer",
     "Uckfield",
     "Brighton"
-   ]
+   ],
+   "county": "Sussex"
   },
   {
    "name": "Wilkins Chimney Sweep",
@@ -62,7 +63,8 @@
     "Worthing",
     "Brighton",
     "Hove"
-   ]
+   ],
+   "county": "Sussex"
   },
   {
    "name": "G W Sweeps & Installations",
@@ -89,7 +91,8 @@
     "Findon",
     "Ferring",
     "East Preston"
-   ]
+   ],
+   "county": "Sussex"
   },
   {
    "name": "C M Sweeps",
@@ -114,7 +117,8 @@
     "Pagham",
     "Felpham",
     "Barnham"
-   ]
+   ],
+   "county": "Sussex"
   },
   {
    "name": "A Clean Sweep",
@@ -130,7 +134,9 @@
    ],
    "towns": [
     "East Sussex"
-   ]
+   ],
+   "county": "Sussex"
   }
- ]
+ ],
+ "_note": "sweeps: add sweeps anywhere in the UK. Fields: name, register (a register id), county (a county or region used for grouping, e.g. 'Sussex', 'Kent', 'Surrey', 'Devon', 'Greater Manchester'; Sussex stays 'Sussex'), covers (their words), towns (town names they cover), services, source (register entry URL), website. A county gets its own page once it has 3 sweeps; every town listed gets a town page."
 }
