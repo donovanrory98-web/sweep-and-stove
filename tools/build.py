@@ -34,7 +34,7 @@ def uimg(k, w=1400, h=None, lazy=True, sizes="100vw", cls=""):
     u = lambda W: f"https://images.unsplash.com/photo-{pid}?auto=format&amp;fit=crop&amp;w={W}" + (f"&amp;h={int(W*h/w)}" if h else "") + "&amp;q=70"
     return (f'<img{cls} src="{u(w)}" srcset="{u(700)} 700w, {u(w)} {w}w, {u(2000)} 2000w" sizes="{sizes}" alt="{e(what)}" width="{w}" height="{h or int(w*.6)}"'
             + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '>')
-BASE = "https://sweepandstove.co.uk"
+BASE = "https://www.sweepandstove.co.uk"
 e = lambda s: html.escape(str(s), quote=True)
 
 NAV = [("registered-chimney-sweeps-sussex.html", "Find a sweep"), ("guides/how-often-should-you-sweep-your-chimney.html", "How often"),

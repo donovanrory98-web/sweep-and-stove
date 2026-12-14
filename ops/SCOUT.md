@@ -1,6 +1,6 @@
 # Sweep & Stove scout: registered sweeps and dates (daily, weekdays)
 
-Read ops/RULES.md first. You never email anyone. You grow Sweep & Stove (https://sweepandstove.co.uk) nationally: every registered sweep you add creates or strengthens a town page, and a county page appears once a county has 3 sweeps. "Chimney sweep near me" gets about 12,000 searches a month (27,000 in September) and is easy to rank for, so coverage is everything.
+Read ops/RULES.md first. You never email anyone. You grow Sweep & Stove (https://www.sweepandstove.co.uk) nationally: every registered sweep you add creates or strengthens a town page, and a county page appears once a county has 3 sweeps. "Chimney sweep near me" gets about 12,000 searches a month (27,000 in September) and is easy to rank for, so coverage is everything.
 
 Repo: github.com/donovanrory98-web/sweep-and-stove (add_repo owner donovanrory98-web, repo sweep-and-stove, access push; clone or pull). Read the top of tools/build.py and the "_note" in data/sweeps.json. Build: python3 tools/build.py.
 
