@@ -165,7 +165,7 @@ def card(s, up=""):
     return (f'<article class="card"><div class="card-top"><h3><a class="stretch" href="{up}sweeps/{s["slug"]}.html">{e(s["name"])}</a></h3><span class="badge">{e(r["short"])} member</span></div>'
             f'<p class="where">Covers {e(s["covers"])}</p><ul class="serv">{serv}</ul>'
             f'<p class="site">Website: {e(s["website"])}</p>'
-            f'<p class="src">On the <a href="{e(s["source"])}" rel="noopener">{e(r["name"])} register</a>, checked {CHECKED}.</p></article>')
+            f'<p class="src">On the <a href="{e(s["source"])}" rel="noopener">{e(r["name"])} register</a>, checked {s.get("checked", CHECKED)}.</p></article>')
 def county_list(c):
     SS = COUNTIES[c]; TT = [t for t in TOWNS if TOWN_COUNTY[t] == c]
     lst = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">{e(c)}</li></ol></nav>'
@@ -242,7 +242,7 @@ write("404.html", page("404.html", "Page Not Found | Sweep & Stove", "This page 
 for t in TOWNS:
     here = [x for x in S if covers(x, t)]
     body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="{cpage(t)}">{e(cname(t))}</a></li><li aria-current="page">{e(t)}</li></ol></nav>'
-            f'<header class="page-head"><h1>Registered chimney sweeps in {e(t)}</h1><p class="lede">{len(here)} registered sweep{"s" if len(here) != 1 else ""} we\'ve checked {"say they cover" if len(here) != 1 else "says it covers"} {e(t)}. Each is on a recognised register, checked by hand on {CHECKED}.</p></header>'
+            f'<header class="page-head"><h1>Registered chimney sweeps in {e(t)}</h1><p class="lede">{len(here)} registered sweep{"s" if len(here) != 1 else ""} we\'ve checked {"say they cover" if len(here) != 1 else "says it covers"} {e(t)}. Each is on a recognised register, checked by hand, with the date we checked shown on each listing.</p></header>'
             f'<div class="cards">{"".join(card(x) for x in here)}</div>'
             f'<div class="town-grid"><div><h2>How often to sweep in {e(t)}</h2>{chart()}</div><div><h2>Before you book</h2><ul class="tick">' + "".join(f"<li><b>{e(a)}.</b> {e(b)}</li>" for a, b in CHECKS) +
             f'</ul><p>Can\'t find the right sweep here? Search the registers: ' + ", ".join(f'<a href="{e(r["url"])}" rel="noopener">{e(r["short"])}</a>' for r in REG) + '.</p></div></div></div>')
@@ -257,7 +257,7 @@ for x in S:
     others = [q for q in S if q["slug"] != x["slug"] and any(covers(q, t) for t in towns)][:4]
     body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../{COUNTY_PAGE.get(x["county"], "index.html")}">{e(x["county"] if x["county"] in COUNTY_PAGE else "UK")}</a></li><li aria-current="page">{e(x["name"])}</li></ol></nav>'
             f'<div class="biz"><div class="biz-main"><span class="badge">{e(r["short"])} member</span><h1>{e(x["name"])}</h1><p class="lede">Covers {e(x["covers"])}.</p>'
-            f'<section class="panel"><h2>Services</h2><ul class="tick">' + "".join(f"<li>{e(v)}</li>" for v in x["services"]) + f'</ul><p class="src">From its <a href="{e(x["source"])}" rel="noopener">{e(r["short"])} register entry</a>, checked {CHECKED}. Website: {e(x["website"])}</p></section>'
+            f'<section class="panel"><h2>Services</h2><ul class="tick">' + "".join(f"<li>{e(v)}</li>" for v in x["services"]) + f'</ul><p class="src">From its <a href="{e(x["source"])}" rel="noopener">{e(r["short"])} register entry</a>, checked {x.get("checked", CHECKED)}. Website: {e(x["website"])}</p></section>'
             + (f'<section><h2>Towns</h2><p>' + ", ".join(f'<a href="../{TOWN_PAGE[t]}">{e(t)}</a>' for t in towns) + '</p></section>' if towns else "") +
             f'<section><h2>Before you book</h2><ul class="tick">' + "".join(f"<li><b>{e(a)}.</b> {e(b)}</li>" for a, b in CHECKS) + '</ul></section></div>'
             f'<aside class="side">{chart()}</aside></div>'

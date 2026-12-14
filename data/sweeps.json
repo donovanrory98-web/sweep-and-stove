@@ -136,6 +136,198 @@
     "East Sussex"
    ],
    "county": "Sussex"
+  },
+  {
+   "name": "A Complete Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/kevin-dowey-a-complete-sweep/",
+   "covers": "Camberley and the surrounding towns, serving Surrey, Hampshire and Berkshire",
+   "website": "acompletesweep.co.uk",
+   "services": [
+    "Standard chimney sweeps",
+    "Power sweeping",
+    "Traditional sweeping",
+    "Chimney sweeps with smoke testing",
+    "Chimney sweeps with licensed bird nest removal",
+    "Chimney sweeps with CCTV safety inspection",
+    "Commercial chimney sweeping"
+   ],
+   "towns": [
+    "Camberley"
+   ],
+   "county": "Surrey",
+   "checked": "14 December 2026"
+  },
+  {
+   "name": "Bramley Chimney Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/jethro-tanner-bramley-chimney-sweeps/",
+   "covers": "Surrey (its APICS entry lists no individual towns)",
+   "website": "bramleysweeps.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Bird and rain guards",
+    "Wood burning stoves"
+   ],
+   "towns": [],
+   "county": "Surrey",
+   "checked": "14 December 2026"
+  },
+  {
+   "name": "Nick Van Dyke Chimney Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/nick-davidson-nick-van-dyke-chimney-sweeps/",
+   "covers": "Ripley and the surrounding Surrey countryside, centrally based in Surrey",
+   "website": "nvdchimneysweep.co.uk",
+   "services": [
+    "Traditional sweeping and rotary sweeping",
+    "Sweeping of all domestic appliance types",
+    "Commercial sweeps",
+    "Narrow boats",
+    "Stove servicing",
+    "Chimney pots fitted or replaced",
+    "Cowls, bird guards and caps fitted",
+    "Bird and nest removal",
+    "Camera investigation and inspection reports",
+    "New home owner inspection reports"
+   ],
+   "towns": [
+    "Ripley"
+   ],
+   "county": "Surrey",
+   "checked": "14 December 2026"
+  },
+  {
+   "name": "New Forest Burners Ltd",
+   "register": "hetas",
+   "source": "https://www.hetas.co.uk/business/new-forest-burners-ltd/",
+   "covers": "Fordingbridge, Hampshire",
+   "website": "newforestburners.co.uk",
+   "services": [
+    "Chimney sweeping, including power sweeping",
+    "Stove service and maintenance",
+    "Installing wood and multi-fuel stoves, pellet stoves and open fires",
+    "Installing flue liners and system chimneys"
+   ],
+   "towns": [
+    "Fordingbridge"
+   ],
+   "county": "Hampshire",
+   "checked": "14 December 2026"
+  },
+  {
+   "name": "Cornwall Chimney Services Ltd",
+   "register": "nacs",
+   "source": "https://nacs.org.uk/members/darren-luke-cartwright-cornwall-chimney-services-ltd/",
+   "covers": "Redruth, Cornwall",
+   "website": "cornwallchimneyservices.co.uk",
+   "services": [
+    "Manual sweeping",
+    "Rotary power sweeping",
+    "CCTV surveys",
+    "Chimney maintenance and repairs",
+    "Fits chimney pots and cowls",
+    "Lucky sweep at weddings"
+   ],
+   "towns": [
+    "Redruth"
+   ],
+   "county": "Cornwall",
+   "checked": "14 December 2026"
+  },
+  {
+   "name": "The Good Sweep Ltd",
+   "register": "hetas",
+   "source": "https://www.hetas.co.uk/business/the-good-sweep-ltd/",
+   "covers": "Bury St Edmunds, Suffolk",
+   "website": "thegoodsweep.co.uk",
+   "services": [
+    "Sweeping",
+    "Power sweeping"
+   ],
+   "towns": [
+    "Bury St Edmunds"
+   ],
+   "county": "Suffolk",
+   "checked": "14 December 2026"
+  },
+  {
+   "name": "Su Maddock Chimney Sweep",
+   "register": "apics",
+   "source": "https://apics.org.uk/member-item/su-maddock-chimney-sweep",
+   "covers": "most of the Mendip area and parts of South Somerset",
+   "website": "sumaddockchimneysweep.co.uk",
+   "services": [
+    "Chimney sweeping service",
+    "Latest power sweeping equipment",
+    "Smoke evacuation checks"
+   ],
+   "towns": [],
+   "county": "Somerset",
+   "checked": "14 December 2026"
+  },
+  {
+   "name": "SM Banwell & Sons",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/steve-banwell-sm-banwell-sons/",
+   "covers": "Gloucestershire (its APICS entry lists no individual towns)",
+   "website": "traditionalchimneysweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Brush and vacuum (dust control)",
+    "Power sweeping",
+    "Bird cages and cowls",
+    "Chimney pots",
+    "CCTV inspection",
+    "Problem solving",
+    "Certificates"
+   ],
+   "towns": [],
+   "county": "Gloucestershire",
+   "checked": "14 December 2026"
+  },
+  {
+   "name": "Sooty and Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/matthew-yardley-sooty-and-sweeps/",
+   "covers": "Essex (its APICS entry lists no individual towns)",
+   "website": "sootyandsweeps.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Flue integrity checks",
+    "Chimney pots, cowls and guards",
+    "Fault finding",
+    "Flue maintenance",
+    "Nest and pest removal",
+    "Down draught and all weather solutions",
+    "Chimney stack repair",
+    "CCTV inspections"
+   ],
+   "towns": [],
+   "county": "Essex",
+   "checked": "14 December 2026"
+  },
+  {
+   "name": "Thomas Welch & Sons",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/tom-welch-thomas-welch-sons/",
+   "covers": "London (its APICS entry lists no individual towns)",
+   "website": "thomaswelchandsons.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Brush and vacuum chimney sweep service",
+    "Chimney building and repairs",
+    "Chimney pots, cowls and bird guards fitted",
+    "Birds' nests removed",
+    "Flue lining systems supplied and installed",
+    "Chimney flue, fireplace and stove repairs",
+    "Wood burners and multi-fuel stoves installed",
+    "CCTV camera inspections",
+    "Surveys, reports and smoke tests"
+   ],
+   "towns": [],
+   "county": "London",
+   "checked": "14 December 2026"
   }
  ],
  "_note": "sweeps: add sweeps anywhere in the UK. Fields: name, register (a register id), county (a county or region used for grouping, e.g. 'Sussex', 'Kent', 'Surrey', 'Devon', 'Greater Manchester'; Sussex stays 'Sussex'), covers (their words), towns (town names they cover), services, source (register entry URL), website. A county gets its own page once it has 3 sweeps; every town listed gets a town page."
