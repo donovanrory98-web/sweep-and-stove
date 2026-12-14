@@ -78,7 +78,7 @@ def page(path, title, desc, body, ld=None):
 <div><a class="logo" href="{up or './'}">Sweep <span>&amp;</span> Stove</a><p>An independent guide to registered chimney sweeps and stove fitters. We list only businesses on a recognised register, and date every check.</p></div>
 <div><h2>Find</h2><ul><li><a href="{up}registered-chimney-sweeps-sussex.html">Registered chimney sweeps in Sussex</a></li><li><a href="{up}chimney-sweeps-brighton.html">Brighton</a></li><li><a href="{up}chimney-sweeps-worthing.html">Worthing</a></li><li><a href="{up}chimney-sweeps-chichester.html">Chichester</a></li><li><a href="{up}chimney-sweeps-lewes.html">Lewes</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li></ul></div>
 <div><h2>Guides</h2><ul><li><a href="{up}guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></li><li><a href="{up}guides/chimney-sweep-registers-explained.html">Sweep registers explained</a></li><li><a href="{up}guides/what-is-a-chimney-sweep-certificate.html">Sweep certificates</a></li><li><a href="{up}guides/chimney-fire-what-to-do.html">What to do in a chimney fire</a></li><li><a href="{up}chimney-sweeping-calendar.html">When to book a sweep</a></li></ul></div>
-<div><h2>Sweep &amp; Stove</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}privacy.html">Privacy notice</a></li></ul></div>
+<div><h2>Sweep &amp; Stove</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}privacy.html">Privacy notice</a></li><li><a href="{up}terms.html">Terms of use</a></li></ul></div>
 </div><div class="wrap foot-base"><span>© 2026 Sweep &amp; Stove</span><span>Registers checked {CHECKED}</span></div></footer>
 </body>
 </html>
@@ -228,13 +228,13 @@ write("list-your-business.html", page("list-your-business.html", "List Your Swee
       '<label for="r">Register(s) you\'re on</label><input id="r" name="register"><label for="t">Towns you cover</label><input id="t" name="towns">'
       '<label for="m">Anything else</label><textarea id="m" name="message" rows="4"></textarea>'
       '<button class="btn ember" type="submit">Send</button><p class="fine">We use these details only to list your business. <a href="privacy.html">Privacy notice</a></p></form></div>'))
-write("privacy.html", page("privacy.html", "Privacy Notice | Sweep & Stove", "How Sweep & Stove handles personal information.",
-      '<div class="wrap prose"><h1>Privacy notice</h1><p>Sweep &amp; Stove is an independent guide to registered chimney sweeps and stove fitters. Contact: rory@sweepandstove.co.uk.</p>'
-      '<h2>What we collect</h2><p>If you send the "List your business" form, we receive what you type: business name, your name, email, website, register, towns and message. We use it only to add or correct your listing and to reply to you. Our lawful basis is legitimate interests.</p>'
-      '<h2>Business information</h2><p>Listings come from public registers and from businesses themselves. We do not publish home addresses.</p>'
-      '<h2>How long we keep it</h2><p>Form messages are kept for up to two years, then deleted. Ask us at any time to see, correct or delete your information.</p>'
-      '<h2>Who we share it with</h2><p>No one, except the services that run the site (Netlify for hosting and forms, Google for email).</p>'
-      '<h2>Complaints</h2><p>You can complain to the Information Commissioner\'s Office at ico.org.uk.</p><p class="note">Updated 2 December 2026.</p></div>'))
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from legal import privacy_html, terms_html, SITES as _LS
+_L = dict(_LS["sweep-and-stove"])
+write("privacy.html", page("privacy.html", "Privacy Notice | Sweep & Stove", "How Sweep & Stove uses personal information, and your rights.",
+      '<div class="wrap prose">' + privacy_html(**{**_L, "extra": _L.get("extra_privacy", "")}) + '</div>'))
+write("terms.html", page("terms.html", "Terms of Use | Sweep & Stove", "The terms for using Sweep & Stove.",
+      '<div class="wrap prose">' + terms_html(**{**_L, "extra": _L.get("extra_terms", "")}) + '</div>'))
 write("thanks.html", page("thanks.html", "Thank You | Sweep & Stove", "Thanks for getting in touch.", '<div class="wrap prose"><h1>Thank you</h1><p class="lede">We\'ve got your details and will be in touch soon.</p></div>'))
 write("404.html", page("404.html", "Page Not Found | Sweep & Stove", "This page doesn't exist.", '<div class="wrap prose"><h1>We can\'t find that page</h1><p><a class="textlink" href="/">Go to the homepage</a></p></div>'))
 
