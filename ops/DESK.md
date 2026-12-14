@@ -24,4 +24,4 @@ Targets anywhere in the UK: parish and town council home safety or smoke control
 
 ## Step 4: report
 ONE email from rory@sweepandstove.co.uk to rory@sweepandstove.co.uk, subject "[Sweep & Stove desk] [today]", plain text, sections ("none" if empty): SENT TODAY (business | Ltd number | address and the page it's printed on), REPLIES ANSWERED, CONFIRMED SWEEPS, NEW SIGN-UPS, LINKS WON, OPT-OUTS, BOUNCES, SOLE TRADERS NOT EMAILED, FOR THE SCOUT, NEEDS RORY, TOTALS (sent today vs limit, bounces last 7 days, replies so far, links won to date, pages read). Then one short message to Rory headed "Sweep & Stove desk 🧹" with SendUserMessage if available.
-Page reader: at most 60 pages a run. Commit data/confirmed/ files and push once only if you wrote any (rule 11).
+Page reader: at most 80 pages a run. Commit data/confirmed/ files and push once only if you wrote any (rule 11).
