@@ -328,6 +328,241 @@
    "towns": [],
    "county": "London",
    "checked": "14 December 2026"
+  },
+  {
+   "name": "Neat Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/john-fussell-neat-sweeps/",
+   "covers": "the Test Valley area of West Hampshire (Romsey and Stockbridge) and surrounding areas",
+   "website": "neatsweeps.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Solid fuel appliance service and maintenance",
+    "Cowl fitting",
+    "Chimney and appliance inspections",
+    "Fault finding",
+    "CCTV and drone inspections",
+    "Bird nest removal"
+   ],
+   "towns": [
+    "Romsey",
+    "Stockbridge"
+   ],
+   "county": "Hampshire",
+   "checked": "15 December 2026"
+  },
+  {
+   "name": "AB Chimney Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/andrew-bush-ab-chimney-sweeps/",
+   "covers": "Portchester and all surrounding areas",
+   "website": "abchimneysweeps.co.uk",
+   "services": [
+    "Chimney sweeping of open fires, wood burning and multi-fuel stoves, inglenooks and oil burners",
+    "CCTV inspections",
+    "Stove maintenance and repairs",
+    "Bird nest removal"
+   ],
+   "towns": [
+    "Portchester"
+   ],
+   "county": "Hampshire",
+   "checked": "15 December 2026"
+  },
+  {
+   "name": "Phoenix Chimneys",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/clive-young-phoenix-chimneys/",
+   "covers": "Dorset (its APICS entry lists no individual towns)",
+   "website": "phoenixchimneys1.wixsite.com/pheonixchimneys",
+   "services": [
+    "Chimney sweeping, solid fuel and oil",
+    "Bird nest removal",
+    "Cowls and bird guards fitted",
+    "Lead work and pointing",
+    "Chimney lining and stove installation",
+    "Stove services and maintenance"
+   ],
+   "towns": [],
+   "county": "Dorset",
+   "checked": "15 December 2026"
+  },
+  {
+   "name": "Charlie Kennerley Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/charlie-kennerley-chimney-sweep/",
+   "covers": "West Dorset, East Devon and South Somerset",
+   "website": "charliekennerley.com",
+   "services": [
+    "Chimney sweeping",
+    "Cowls and guards",
+    "Bird nest removal",
+    "Chimney lining and insulation",
+    "CCTV inspections",
+    "Solid fuel appliance maintenance and servicing"
+   ],
+   "towns": [],
+   "county": "Dorset",
+   "checked": "15 December 2026"
+  },
+  {
+   "name": "Longthorpe Industries",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/martin-simmonds-longthorpe-industries/",
+   "covers": "North Dorset, East Somerset and West Wiltshire",
+   "website": "none listed on its register entry",
+   "services": [
+    "Chimney sweeping (manual and rotary)",
+    "Camera inspections",
+    "Stove service and maintenance",
+    "Bird nest removal",
+    "CO alarms supplied and fitted",
+    "Property maintenance",
+    "Customer advice"
+   ],
+   "towns": [],
+   "county": "Dorset",
+   "checked": "15 December 2026"
+  },
+  {
+   "name": "Best Chimney Clean Ltd",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/jonathan-miles-best-chimney-clean/",
+   "covers": "Devon (its APICS entry lists no individual towns)",
+   "website": "bestchimneyclean.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "CCTV inspections",
+    "Caps, cowls and bird guards",
+    "Bird nest removal",
+    "Chimney integrity testing",
+    "Drone inspections",
+    "Fault finding and diagnosis",
+    "Thatch approved"
+   ],
+   "towns": [],
+   "county": "Devon",
+   "checked": "15 December 2026"
+  },
+  {
+   "name": "Soot & Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/steve-burrow-soot-sweep/",
+   "covers": "Ottery St Mary, Devon",
+   "website": "soot-sweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Chimney repairs",
+    "Stove repairs",
+    "Bird nest removal"
+   ],
+   "towns": [
+    "Ottery St Mary"
+   ],
+   "county": "Devon",
+   "checked": "15 December 2026"
+  },
+  {
+   "name": "Moor Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/rowan-colton-moor-sweep/",
+   "covers": "areas around Tavistock, Plymouth to Okehampton",
+   "website": "moorsweep.com",
+   "services": [
+    "Chimney sweeping",
+    "Chimney camera inspections"
+   ],
+   "towns": [
+    "Tavistock",
+    "Plymouth",
+    "Okehampton"
+   ],
+   "county": "Devon",
+   "checked": "15 December 2026"
+  },
+  {
+   "name": "Ashburton Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/daniel-fisher-ashburton-chimney-sweepcentre/",
+   "covers": "Ashburton, Buckfastleigh and the surrounding Dartmoor towns and villages",
+   "website": "ashburtonchimneysweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Rotary power sweeping",
+    "Tar removal",
+    "Birds' nest removal (September to March only)",
+    "CCTV surveys",
+    "Chimney cowls",
+    "CO monitors",
+    "Lucky chimney sweep for weddings"
+   ],
+   "towns": [
+    "Ashburton",
+    "Buckfastleigh"
+   ],
+   "county": "Devon",
+   "checked": "15 December 2026"
+  },
+  {
+   "name": "Tavistock Chimney Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/andrew-pearce-tavistock-chimney-sweeps/",
+   "covers": "Lamerton and Tavistock",
+   "website": "chimneysweeptavistock.co.uk",
+   "services": [
+    "Sweeps all types of chimney",
+    "Birds' nest removal",
+    "CCTV chimney surveys",
+    "Detailed reports",
+    "Cowl fitting",
+    "Stove repairs such as glass and fire ropes"
+   ],
+   "towns": [
+    "Tavistock"
+   ],
+   "county": "Devon",
+   "checked": "15 December 2026"
+  },
+  {
+   "name": "Everglow Chimney Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/dan-godfrey-everglow-chimney-sweeps/",
+   "covers": "Exeter and East Devon",
+   "website": "none listed on its register entry",
+   "services": [
+    "Chimney sweeping",
+    "Nest removal",
+    "Chimney cowls",
+    "CCTV surveys",
+    "Lucky sweep for weddings",
+    "Servicing"
+   ],
+   "towns": [
+    "Exeter"
+   ],
+   "county": "Devon",
+   "checked": "15 December 2026"
+  },
+  {
+   "name": "A2B Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/steve-adams-a2b-chimney-sweep/",
+   "covers": "Barnstaple and all of North Devon",
+   "website": "a2bchimneysweep.com",
+   "services": [
+    "Chimney sweeping: open fires, Agas, Rayburns and stoves",
+    "Appliance repairs and maintenance",
+    "Removal of birds' nests and blockages",
+    "CCTV inspections",
+    "Fitting of caps and cowls",
+    "Creosote (Cre-Away) removal",
+    "Insurance approved certificates"
+   ],
+   "towns": [
+    "Barnstaple"
+   ],
+   "county": "Devon",
+   "checked": "15 December 2026"
   }
  ],
  "_note": "sweeps: add sweeps anywhere in the UK. Fields: name, register (a register id), county (a county or region used for grouping, e.g. 'Sussex', 'Kent', 'Surrey', 'Devon', 'Greater Manchester'; Sussex stays 'Sussex'), covers (their words), towns (town names they cover), services, source (register entry URL), website. A county gets its own page once it has 3 sweeps; every town listed gets a town page."
