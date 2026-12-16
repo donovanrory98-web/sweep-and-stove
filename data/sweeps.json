@@ -1,5 +1,5 @@
 {
- "checked": "2 December 2026",
+ "checked": "16 December 2026",
  "registers": [
   {
    "id": "hetas",
@@ -563,6 +563,236 @@
    ],
    "county": "Devon",
    "checked": "15 December 2026"
+  },
+  {
+   "name": "Greg the Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/gregory-webb-greg-the-sweep/",
+   "covers": "Redruth, Cornwall",
+   "website": "gregthesweep.co.uk",
+   "services": [
+    "Sweeping, traditional and power",
+    "Fitting of cowls",
+    "Stove repair and maintenance",
+    "Stove installation",
+    "Flue liner fitting"
+   ],
+   "towns": [
+    "Redruth"
+   ],
+   "county": "Cornwall",
+   "checked": "16 December 2026"
+  },
+  {
+   "name": "Mrs Metters & Sons",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/david-hodgson-mrs-metters-sons/",
+   "covers": "Cornwall, based in Camborne",
+   "website": "mrsmettersandsons.com",
+   "services": [
+    "Chimney sweeping",
+    "Vacuum with brush for no mess"
+   ],
+   "towns": [
+    "Camborne"
+   ],
+   "county": "Cornwall",
+   "checked": "16 December 2026"
+  },
+  {
+   "name": "Richard Voaden Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/richard-voaden-chimney-sweep/",
+   "covers": "Lifton, Cornwall",
+   "website": "none listed on its register entry",
+   "services": [
+    "Chimney sweeping",
+    "Stove installation and servicing",
+    "Carpentry",
+    "Building"
+   ],
+   "towns": [
+    "Lifton"
+   ],
+   "county": "Cornwall",
+   "checked": "16 December 2026"
+  },
+  {
+   "name": "Mark Fitch Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/mark-fitch-chimney-sweep/",
+   "covers": "South East Cornwall",
+   "website": "markfitchchimneysweep.co.uk",
+   "services": [
+    "Chimney sweeping with traditional rods and brushes",
+    "Rod Tech power sweeping",
+    "Wohler Viper systems",
+    "Numatic vacuum",
+    "Solid fuel, oil and gas installations",
+    "Stove servicing",
+    "Chimney pots, cowls and bird guards"
+   ],
+   "towns": [
+    "Callington"
+   ],
+   "county": "Cornwall",
+   "checked": "16 December 2026"
+  },
+  {
+   "name": "Melanie Young Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/melanie-young-chimney-sweep/",
+   "covers": "from Bude across to Okehampton and Plymouth, down through Cornwall including Launceston, Bodmin, Wadebridge, Newquay and St Austell",
+   "website": "localsweep.co.uk",
+   "services": [
+    "Power and manual sweeping with vacuum",
+    "Nest removal when legally allowed (outside the active nesting period)"
+   ],
+   "towns": [
+    "Bude",
+    "Launceston",
+    "Bodmin",
+    "Wadebridge",
+    "Newquay",
+    "St Austell"
+   ],
+   "county": "Cornwall",
+   "checked": "16 December 2026"
+  },
+  {
+   "name": "Somerset Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/james-hall-somerset-chimney-sweep/",
+   "covers": "South Somerset, based in South Petherton",
+   "website": "somersetchimneysweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Camera inspections",
+    "Stove maintenance",
+    "Carbon monoxide alarm fitting"
+   ],
+   "towns": [
+    "South Petherton"
+   ],
+   "county": "Somerset",
+   "checked": "16 December 2026"
+  },
+  {
+   "name": "Wiltown Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/aaron-pattrick-wiltown-sweeps/",
+   "covers": "Langport, Somerset",
+   "website": "wiltownsweeps.com",
+   "services": [
+    "Chimney sweeping",
+    "Chimney flue cleaning",
+    "Chimney inspections",
+    "Stove and fireplace cleaning included with a sweep",
+    "Drone and internal chimney camera surveys",
+    "Biomass boiler flue sweeps",
+    "Stove maintenance",
+    "CO alarms supplied and fitted"
+   ],
+   "towns": [
+    "Langport"
+   ],
+   "county": "Somerset",
+   "checked": "16 December 2026"
+  },
+  {
+   "name": "Keith Sansom Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/keith-sansom-chimney-sweep/",
+   "covers": "a 30 mile radius of Templecombe, excluding Yeovil town centre",
+   "website": "none listed on its register entry",
+   "services": [
+    "Chimney sweeping"
+   ],
+   "towns": [
+    "Templecombe"
+   ],
+   "county": "Somerset",
+   "checked": "16 December 2026"
+  },
+  {
+   "name": "Stovehenge & Flue",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/shaun-woodward-stovehenge-and-flue/",
+   "covers": "Shrewton, Wiltshire",
+   "website": "stovehengeflue.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Servicing and maintenance",
+    "Bird nest removal",
+    "Supply and fitting of chimney cowls",
+    "External chimney maintenance",
+    "Chimney stack rebuilds",
+    "Roof and chimney CCTV and drone surveys"
+   ],
+   "towns": [
+    "Shrewton"
+   ],
+   "county": "Wiltshire",
+   "checked": "16 December 2026"
+  },
+  {
+   "name": "Adie Cripps Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/adie-cripps-chimney-sweep/",
+   "covers": "Marlborough, Wiltshire",
+   "website": "none listed on its register entry",
+   "services": [
+    "Chimney sweeping (power sweep, Viper, or brush and vac)",
+    "Bird nest removal",
+    "Cowls supplied and fitted",
+    "CCTV inspections",
+    "Advice"
+   ],
+   "towns": [
+    "Marlborough"
+   ],
+   "county": "Wiltshire",
+   "checked": "16 December 2026"
+  },
+  {
+   "name": "Wyedean Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/will-smith-wyedean-chimney-sweep/",
+   "covers": "Coleford, Gloucestershire",
+   "website": "none listed on its register entry",
+   "services": [
+    "Chimney sweeping (brush and vac, certificate issued)",
+    "Cowl fitting",
+    "Chimney lining",
+    "Twin wall chimney systems",
+    "Stove installations"
+   ],
+   "towns": [
+    "Coleford"
+   ],
+   "county": "Gloucestershire",
+   "checked": "16 December 2026"
+  },
+  {
+   "name": "Mark Banwell Chimneys & Stoves Ltd",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/mark-banwell-chimney-sweep/",
+   "covers": "Cheltenham, Gloucestershire",
+   "website": "markbanwellchimneysweep.co.uk",
+   "services": [
+    "Chimney sweeping with power sweeping equipment",
+    "Supply and installation of wood burning and multi-fuel stoves",
+    "Chimney lining",
+    "Bird nest removal",
+    "Chimney cages and cowls",
+    "CCTV inspection",
+    "HETAS certificated service"
+   ],
+   "towns": [
+    "Cheltenham"
+   ],
+   "county": "Gloucestershire",
+   "checked": "16 December 2026"
   }
  ],
  "_note": "sweeps: add sweeps anywhere in the UK. Fields: name, register (a register id), county (a county or region used for grouping, e.g. 'Sussex', 'Kent', 'Surrey', 'Devon', 'Greater Manchester'; Sussex stays 'Sussex'), covers (their words), towns (town names they cover), services, source (register entry URL), website. A county gets its own page once it has 3 sweeps; every town listed gets a town page."
