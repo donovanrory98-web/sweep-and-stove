@@ -257,7 +257,7 @@ for x in S:
     others = [q for q in S if q["slug"] != x["slug"] and any(covers(q, t) for t in towns)][:4]
     body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../{COUNTY_PAGE.get(x["county"], "index.html")}">{e(x["county"] if x["county"] in COUNTY_PAGE else "UK")}</a></li><li aria-current="page">{e(x["name"])}</li></ol></nav>'
             f'<div class="biz"><div class="biz-main"><span class="badge">{e(r["short"])} member</span><h1>{e(x["name"])}</h1><p class="lede">Covers {e(x["covers"])}.</p>'
-            f'<section class="panel"><h2>Services</h2><ul class="tick">' + "".join(f"<li>{e(v)}</li>" for v in x["services"]) + f'</ul><p class="src">From its <a href="{e(x["source"])}" rel="noopener">{e(r["short"])} register entry</a>, checked {x.get("checked", CHECKED)}. Website: {e(x["website"])}</p></section>'
+            f'<section class="panel"><h2>Services</h2><ul class="tick">' + "".join(f"<li>{e(v)}</li>" for v in x["services"]) + f'</ul><p class="src">From its <a href="{e(x["source"])}" rel="noopener">{e(r["short"])} register entry</a>, checked {x.get("checked", CHECKED)}.</p>' + (f'<p><a class="btn" href="https://{e(x["website"].removeprefix("https://").removeprefix("http://").rstrip("/"))}/" rel="noopener">Visit {e(x["name"])}\'s website</a></p>' if x.get("website") else "") + '</section>'
             + (f'<section><h2>Towns</h2><p>' + ", ".join(f'<a href="../{TOWN_PAGE[t]}">{e(t)}</a>' for t in towns) + '</p></section>' if towns else "") +
             f'<section><h2>Before you book</h2><ul class="tick">' + "".join(f"<li><b>{e(a)}.</b> {e(b)}</li>" for a, b in CHECKS) + '</ul></section></div>'
             f'<aside class="side">{chart()}</aside></div>'
