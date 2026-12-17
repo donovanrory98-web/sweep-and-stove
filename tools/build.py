@@ -197,8 +197,9 @@ home = f"""<section class="hero"><div class="wrap hero-grid">
 <div><h1>Find a registered chimney sweep, checked one by one</h1>
 <p class="lede">Every sweep on Sweep &amp; Stove appears on HETAS, NACS or APICS, and we've read each register entry ourselves. Pick your county to compare who covers you and what each one lists.</p>
 {'<p class="lede" style="margin-top:.8rem">Want a fire on Christmas Day? Sweeps fill up in the last fortnight of December, so book now.</p>' if SHOW_XMAS else ''}
-<div class="hero-ctas"><a class="btn" href="#counties">Find a sweep by county</a><a class="btn ghost" href="chimney-fires-england.html">Chimney fires near you</a></div></div>
-{cert}
+<div class="hero-ctas"><a class="btn" href="#counties">Find a sweep by county</a><a class="btn ghost" href="chimney-fires-england.html">Chimney fires near you</a></div>
+<p class="record">{len(S)} sweeps on file in {len(COUNTIES)} counties, each read on its register: {", ".join(f"{REGS[k]['short']} {v}" for k, v in regs_count.items() if v)}. Last checked {e(CHECKED)}.</p></div>
+<!--photo:chimneys:hero-->
 </div></section>
 
 <section class="block" id="counties"><div class="wrap">
@@ -336,7 +337,7 @@ QA1 = [("How often should a wood burner be swept?", "West Sussex Fire & Rescue S
 guide("guides/how-often-should-you-sweep-your-chimney.html", "How Often Should You Sweep Your Chimney? By Fuel | Sweep & Stove",
       "How often to sweep a chimney for wood, coal, smokeless fuel, oil and gas, from the fire service and HETAS, and the best time of year to do it.",
       "How often should you sweep your chimney?", "How often",
-      '<p class="lede">It depends on what you burn. Wood and house coal leave the most soot and tar, so they need sweeping most often.</p><div style="margin-top:1.4rem">' + chart() + '</div>' +
+      '<!--photo:woodburner:wide--><p class="lede">It depends on what you burn. Wood and house coal leave the most soot and tar, so they need sweeping most often.</p><div style="margin-top:1.4rem">' + chart() + '</div>' +
       "".join(f"<h2>{e(qq)}</h2><p>{e(a)}</p>" for qq, a in QA1) +
       f'<h2>Why it matters</h2><p>Soot and tar build up in the flue. A regular sweep helps prevent chimney fires, carbon monoxide poisoning and damage to the chimney itself. Fire services in England attended {eng["2025/26"]:,} chimney fires in 2025/26 (<a href="../chimney-fires-england.html">see the figures</a>). Fit a carbon monoxide alarm in any room with a fire or stove.</p>')
 guide("guides/chimney-sweep-registers-explained.html", "Chimney Sweep Registers Explained: HETAS, NACS, APICS | Sweep & Stove",

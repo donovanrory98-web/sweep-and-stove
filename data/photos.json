@@ -1,0 +1,23 @@
+{
+ "_note": "Credited Wikimedia Commons photos placed by tools/photos.py wherever a page has <!--photo:SLOT:KIND--> (markers live in tools/build.py). Facts in captions only.",
+ "_ua": "SweepAndStove/1.0 (https://sweepandstove.co.uk; rory@sweepandstove.co.uk) credited photos from Wikimedia Commons",
+ "_css": "assets/site.css",
+ "chimneys": {
+  "file": "Lewes Castle chimney pots.JPG",
+  "w": 3264,
+  "h": 2448,
+  "author": "Charlesdrakew",
+  "license": "Public domain",
+  "caption": "Chimney pots at Lewes Castle, East Sussex",
+  "alt": "Old chimney pots at Lewes Castle"
+ },
+ "woodburner": {
+  "file": "Lit the woodburner - geograph.org.uk - 5237814.jpg",
+  "w": 1600,
+  "h": 1200,
+  "author": "Jonathan Billinger",
+  "license": "CC BY-SA 2.0",
+  "caption": "A lit wood burner",
+  "alt": "A wood burning stove with the fire lit"
+ }
+}
