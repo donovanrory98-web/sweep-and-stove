@@ -1,5 +1,5 @@
 {
- "checked": "16 December 2026",
+ "checked": "17 December 2026",
  "registers": [
   {
    "id": "hetas",
@@ -793,6 +793,255 @@
    ],
    "county": "Gloucestershire",
    "checked": "16 December 2026"
+  },
+  {
+   "name": "North Chill Chimney Sweep & Stove Services",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/ben-north-north-chill-chimney-sweep-stove-services/",
+   "covers": "Near Devizes, Wiltshire",
+   "website": "northchill.co.uk",
+   "services": [
+    "Traditional sweep",
+    "Power sweep",
+    "Cowl fitting",
+    "Pot fitting",
+    "CCTV inspection",
+    "Stove servicing",
+    "Rope replacement",
+    "Stove repairs",
+    "Bird nest removal"
+   ],
+   "towns": [
+    "Devizes"
+   ],
+   "county": "Wiltshire",
+   "checked": "17 December 2026"
+  },
+  {
+   "name": "Love Your Stove Chimney Sweep & Services Ltd",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/daniel-christmas-love-your-stove/",
+   "covers": "Gloucestershire, based in Stroud",
+   "website": "loveyourstoveservices.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Installing stoves"
+   ],
+   "towns": [
+    "Stroud"
+   ],
+   "county": "Gloucestershire",
+   "checked": "17 December 2026"
+  },
+  {
+   "name": "OJH Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/ollie-humphris-ojh-chimney-sweep/",
+   "covers": "All of Gloucestershire, based in Cheltenham",
+   "website": "none listed on its register entry",
+   "services": [
+    "Chimney sweeping",
+    "Supply and fit of chimney cowls",
+    "Bird nest removal",
+    "CCTV inspections",
+    "Carbon monoxide alarm supply and fit"
+   ],
+   "towns": [
+    "Cheltenham"
+   ],
+   "county": "Gloucestershire",
+   "checked": "17 December 2026"
+  },
+  {
+   "name": "Stovely",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/thomas-bannister-stovely/",
+   "covers": "Oxford, Oxfordshire",
+   "website": "stovely.co.uk",
+   "services": [
+    "Chimney and all flue sweeps",
+    "Annual liner sweeps and stove servicing",
+    "Bird's nest removal",
+    "CCTV inspections",
+    "Replacement of firebricks, baffles, door and glass rope seals",
+    "Thatch properties",
+    "Landlord, tenant and agent services"
+   ],
+   "towns": [
+    "Oxford"
+   ],
+   "county": "Oxfordshire",
+   "checked": "17 December 2026"
+  },
+  {
+   "name": "Black Fox Chimney Sweeping",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/lee-rawlins-black-fox-chimney-sweeping/",
+   "covers": "Newbury, Berkshire",
+   "website": "blackfoxsweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Birds nest removal",
+    "Stove maintenance"
+   ],
+   "towns": [
+    "Newbury"
+   ],
+   "county": "Berkshire",
+   "checked": "17 December 2026"
+  },
+  {
+   "name": "P Hawes Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/andrew-weller-p-hawes-chimney-sweep/",
+   "covers": "East Suffolk inc. Woodbridge, Framlingham, Debenham, Felixstowe, Saxmundham, Aldeburgh, Orford, Ipswich and all villages in between",
+   "website": "none listed on its register entry",
+   "services": [
+    "Chimney sweeping"
+   ],
+   "towns": [
+    "Woodbridge",
+    "Framlingham",
+    "Debenham",
+    "Felixstowe",
+    "Saxmundham",
+    "Aldeburgh",
+    "Orford",
+    "Ipswich"
+   ],
+   "county": "Suffolk",
+   "checked": "17 December 2026"
+  },
+  {
+   "name": "ABC VacSweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/mark-ball-abc-vacsweep/",
+   "covers": "Norwich, Norfolk",
+   "website": "abcvacsweepnorwich.co.uk",
+   "services": [
+    "Traditional brush and vac",
+    "Power sweeping",
+    "Certification",
+    "Cowl and bird guard fitting",
+    "CCTV surveys",
+    "Weddings attended for good luck"
+   ],
+   "towns": [
+    "Norwich"
+   ],
+   "county": "Norfolk",
+   "checked": "17 December 2026"
+  },
+  {
+   "name": "Wensleydale Chimney Sweeping",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/andrew-hyde-wensleydale-chimney-sweeping/",
+   "covers": "Ripon, North Yorkshire",
+   "website": "wensleydalechimneysweeping.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Birds nest removal",
+    "CCTV inspection",
+    "Stove servicing and maintenance",
+    "Power sweeping",
+    "Manual sweeping"
+   ],
+   "towns": [
+    "Ripon"
+   ],
+   "county": "Yorkshire",
+   "checked": "17 December 2026"
+  },
+  {
+   "name": "SK Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/simon-kowalik-sk-chimney-sweep/",
+   "covers": "The area 30 miles around Measham",
+   "website": "skchimneysweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Stove servicing and maintenance"
+   ],
+   "towns": [
+    "Measham"
+   ],
+   "county": "Derbyshire",
+   "checked": "17 December 2026"
+  },
+  {
+   "name": "A S Chimneys",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/rhiannon-hammond-wright-a-s-chimneys/",
+   "covers": "Ashbourne, Derbyshire",
+   "website": "chimneysweepsderbyshire.com",
+   "services": [
+    "Chimney sweeping",
+    "CCTV surveys",
+    "Stove installation and supply",
+    "Chimney lining",
+    "Wet heating system installation",
+    "Schiedel Isokern approved installer",
+    "Bespoke fireplace construction"
+   ],
+   "towns": [
+    "Ashbourne"
+   ],
+   "county": "Derbyshire",
+   "checked": "17 December 2026"
+  },
+  {
+   "name": "Tom Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/tom-eastment-tom-sweep/",
+   "covers": "Yeovil and about a 20 mile radius across South Somerset and West Dorset",
+   "website": "tomsweep.co.uk",
+   "services": [
+    "Sweeping, manual and rotary",
+    "Nest removal",
+    "CCTV",
+    "Servicing and maintenance",
+    "Carbon monoxide detectors",
+    "Bird guards",
+    "Cre-Away tar removal",
+    "Magna Fire Stop thatch treatments",
+    "Installations"
+   ],
+   "towns": [
+    "Yeovil",
+    "Crewkerne",
+    "Chard",
+    "Ilminster",
+    "South Petherton",
+    "Martock",
+    "Sherborne",
+    "Dorchester",
+    "Sturminster Newton",
+    "Ilchester",
+    "Langport",
+    "Somerton",
+    "Street",
+    "Wincanton"
+   ],
+   "county": "Somerset",
+   "checked": "17 December 2026"
+  },
+  {
+   "name": "Mager Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/lucy-mager-mager-sweep/",
+   "covers": "North Somerset and Somerset",
+   "website": "magersweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Nest removal",
+    "CCTV inspection",
+    "General stove maintenance"
+   ],
+   "towns": [
+    "Weston-super-Mare"
+   ],
+   "county": "Somerset",
+   "checked": "17 December 2026"
   }
  ],
  "_note": "sweeps: add sweeps anywhere in the UK. Fields: name, register (a register id), county (a county or region used for grouping, e.g. 'Sussex', 'Kent', 'Surrey', 'Devon', 'Greater Manchester'; Sussex stays 'Sussex'), covers (their words), towns (town names they cover), services, source (register entry URL), website. A county gets its own page once it has 3 sweeps; every town listed gets a town page."
