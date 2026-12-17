@@ -238,6 +238,25 @@ emit("index.html", "Registered Chimney Sweeps by County, Checked by Hand | Sweep
      home, [{"@context": "https://schema.org", "@type": "WebSite", "name": "Sweep & Stove", "url": BASE + "/"}])
 
 # ---------- county pages ----------
+def council_block(c, codes):
+    """Census 2021 heating by council: homes off the gas grid (oil, wood or coal only), where stoves and open fires are commonest."""
+    rows = [HEAT_BY[k] for k in codes if k in HEAT_BY]
+    if len(rows) < 2:
+        return ""
+    sol = lambda r: float(r["wood"]) + float(r["solid"])
+    off = lambda r: sol(r) + float(r["oil"])
+    rows.sort(key=lambda r: -off(r))
+    top = rows[0]
+    body = "".join(f'<tr><th scope="row">{e(r["name"])}</th><td class="num">{int(r["households21"]):,}</td><td class="num">{off(r):.1f}%</td>'
+                   f'<td class="num">{float(r["oil"]):.1f}%</td><td class="num">{sol(r):.1f}%</td><td class="num">{float(r["none"]):.1f}%</td></tr>' for r in rows)
+    return (f'<section class="block"><div class="sec-head"><h2>Homes off the gas grid in {e(c)}, by council</h2>'
+            f'<p>Homes heated only by oil, wood or coal are off the gas grid. Wood and coal leave the most soot, so homes burning them need sweeping most often. '
+            f'{e(top["name"])} has the highest share in {e(c)}: {off(top):.1f}% of homes, against {ENG_OIL + ENG_SOLID:.1f}% across England.</p></div>'
+            f'<div class="table-wrap"><table><thead><tr><th scope="col">Council area</th><th scope="col">Households</th><th scope="col">Oil, wood or coal only</th>'
+            f'<th scope="col">Oil only</th><th scope="col">Wood or coal only</th><th scope="col">No central heating</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div><p class="src">{CENSUS_SRC}, households by type of central heating, 2021.</p></section>')
+
+
 def county_page(c):
     G = COUNTIES[c]; path = HUB[c]
     regs = sorted({REGS[x["register"]]["short"] for x in G})
@@ -269,7 +288,7 @@ def county_page(c):
             + (f'<div class="facts">{"".join(facts)}</div>' if facts else "") + '</div>'
             f'<section class="block"><div class="sec-head"><h2>Compare the {len(G)} sweeps</h2><p>Services as each sweep lists them. Every sweep should give you a certificate on the day; ask about insurance whoever you book.</p></div>{matrix(G)}</section>'
             f'<section class="block"><div class="cards">{"".join(card(x) for x in G)}</div></section>'
-            f'{fires_block}'
+            f'{fires_block}{council_block(c, codes)}'
             f'<section class="block" id="towns"><div class="sec-head"><h2>Towns these sweeps cover</h2><p>Taken from each sweep\'s register entry or its own words. If your town isn\'t listed, a sweep nearby may still come to you: ask.</p></div><ul class="towns-list">{town_list}</ul></section>'
             '<aside class="aside"><h2>Can\'t see a sweep near you?</h2><p>Search the registers directly: ' + ", ".join(f'<a href="{e(r["url"])}" rel="noopener">{e(r["name"])}</a>' for r in REG) + '. Whoever you choose, check they\'re insured and ask for a certificate on the day.</p></aside><div style="height:3rem"></div></div>')
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": f"Registered chimney sweeps in {c}",
