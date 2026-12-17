@@ -1,65 +1,116 @@
-"""Sweep & Stove: build the static site from data/sweeps.json. Safe to re-run.
+"""Sweep & Stove: build the static site from data/. Safe to re-run.
 Rules: only sweeps listed on a recognised register (HETAS, NACS, APICS, ...); facts only from the
-register or the business itself; every listing dated; never a home address."""
-import html, json, os, re
+register, the business itself, or official statistics (named and dated on the page); never a home address.
+
+Page rules (index gate, 17 Dec 2026):
+- No town pages. Towns are listed on the county page; old town URLs 301 to the county page (site/_redirects).
+- A county page exists only when 3 or more sweeps cover it, and it carries area data (fire service figures, Census heating).
+- A sweep's own page is indexed only once the sweep has confirmed its details to us in writing ("confirmed" field
+  with a date). Until then it is built with noindex,follow and left out of the sitemap.
+- No FAQ markup (Google retired FAQ rich results in 2026). No placeholder text."""
+import csv, datetime, html, json, os, re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SITE = os.path.join(ROOT, "site")
 D = json.load(open(os.path.join(ROOT, "data", "sweeps.json"), encoding="utf-8"))
 CHECKED = D["checked"]; S = D["sweeps"]; REG = D["registers"]
+REGS = {r["id"]: r for r in REG}
+BASE = "https://www.sweepandstove.co.uk"
+TODAY = datetime.date.today()
+e = lambda s: html.escape(str(s), quote=True)
 slugify = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower().replace("&", "and")).strip("-")
-for x in S: x["slug"] = slugify(x["name"])
-EAST = {"Brighton", "Hove", "Lewes", "Uckfield", "Ringmer", "Eastbourne", "Hastings"}
-TOWNS = ["Brighton", "Worthing", "Lewes", "Uckfield", "Eastbourne", "Hastings", "Chichester", "Bognor Regis", "Littlehampton", "Arundel", "Steyning", "Pulborough"]
-def covers(x, t): return t in x.get("towns", []) or ("East Sussex" in x.get("towns", []) and t in EAST)
-SUSSEX_TOWNS = list(TOWNS)
-COUNTY_WORDS = {"East Sussex", "West Sussex", "Sussex"}
 for x in S:
-    x.setdefault("county", "Sussex")
-    for t in x.get("towns", []):
-        if t not in TOWNS and t not in COUNTY_WORDS and x["county"] != "Sussex": TOWNS.append(t)
-TOWN_COUNTY = {t: ("Sussex" if t in SUSSEX_TOWNS else next(x["county"] for x in S if t in x.get("towns", []))) for t in TOWNS}
+    x["slug"] = slugify(x["name"]); x.setdefault("county", "Sussex")
+
+# Christmas note: set XMAS = False in January (the 6 Jan task does this). It also hides itself after 24 Dec.
+XMAS = True
+SHOW_XMAS = XMAS and (TODAY.month == 12 and TODAY.day <= 24)
+
+# ---------- official data ----------
+FIRES = {r["frs"]: r for r in csv.DictReader(open(os.path.join(ROOT, "data", "official", "chimney_fires.csv"), encoding="utf-8"))}
+FIRE_META = json.load(open(os.path.join(ROOT, "data", "official", "chimney_fires_meta.json"), encoding="utf-8"))
+YEARS = ["2019/20", "2020/21", "2021/22", "2022/23", "2023/24", "2024/25", "2025/26"]
+HEAT = list(csv.DictReader(open(os.path.join(ROOT, "data", "official", "census_heating_by_council.csv"), encoding="utf-8")))
+HEAT_BY = {r["code"]: r for r in HEAT}
+
+# Which fire and rescue service covers each county we group by, and which councils make up the county
+# (ceremonial county, built from districts and unitary councils, Census 2021 codes).
+COUNTY_FRS = {"Sussex": ["East Sussex", "West Sussex"], "Devon": ["Devon and Somerset"], "Somerset": ["Devon and Somerset"],
+              "Cornwall": ["Cornwall"], "Gloucestershire": ["Gloucestershire"], "Surrey": ["Surrey"],
+              "Hampshire": ["Hampshire and Isle of Wight"], "Dorset": ["Dorset and Wiltshire"], "Wiltshire": ["Dorset and Wiltshire"],
+              "Suffolk": ["Suffolk"], "Derbyshire": ["Derbyshire"], "Essex": ["Essex"], "London": ["Greater London"],
+              "Oxfordshire": ["Oxfordshire"], "Berkshire": ["Berkshire"], "Norfolk": ["Norfolk"], "Kent": ["Kent"]}
+FRS_LABEL = {"Devon and Somerset": "Devon and Somerset Fire and Rescue Service", "Dorset and Wiltshire": "Dorset and Wiltshire Fire and Rescue Service",
+             "Hampshire and Isle of Wight": "Hampshire and Isle of Wight Fire and Rescue Service", "Greater London": "London Fire Brigade"}
+def frs_name(f): return FRS_LABEL.get(f, f + " Fire and Rescue Service")
+def county_codes(c):
+    by = lambda cond: [r["code"] for r in HEAT if cond(r)]
+    if c == "Sussex": return by(lambda r: r["county"] in ("East Sussex", "West Sussex") or r["name"] == "Brighton and Hove")
+    if c == "Devon": return by(lambda r: r["county"] == "Devon" or r["name"] in ("Plymouth", "Torbay"))
+    if c == "Somerset": return by(lambda r: r["name"] in ("Somerset", "North Somerset", "Bath and North East Somerset"))
+    if c == "Cornwall": return by(lambda r: r["name"] == "Cornwall")
+    if c == "Gloucestershire": return by(lambda r: r["county"] == "Gloucestershire" or r["name"] == "South Gloucestershire")
+    if c == "Hampshire": return by(lambda r: r["county"] == "Hampshire" or r["name"] in ("Southampton", "Portsmouth"))
+    if c == "Dorset": return by(lambda r: r["name"] in ("Dorset", "Bournemouth, Christchurch and Poole"))
+    if c == "Wiltshire": return by(lambda r: r["name"] in ("Wiltshire", "Swindon"))
+    if c in ("Surrey", "Suffolk", "Derbyshire", "Essex", "Norfolk", "Kent", "Oxfordshire"): return by(lambda r: r["county"] == c)
+    return []
+def heat_share(codes, cols):
+    hh = sum(int(HEAT_BY[c]["households21"]) for c in codes)
+    n = sum(int(HEAT_BY[c]["households21"]) * sum(float(HEAT_BY[c][k]) for k in cols) / 100 for c in codes)
+    return hh, (100 * n / hh if hh else 0)
+ENGLAND = [r["code"] for r in HEAT if r["code"].startswith("E")]
+ENG_SOLID = heat_share(ENGLAND, ["wood", "solid"])[1]
+ENG_NONE = heat_share(ENGLAND, ["none"])[1]
+ENG_OIL = heat_share(ENGLAND, ["oil"])[1]
+def fires_for(c):
+    rows = [FIRES[f] for f in COUNTY_FRS.get(c, []) if f in FIRES]
+    if not rows: return None
+    return {y: sum(int(r[y]) for r in rows) for y in YEARS}
+
+# ---------- services: what each sweep lists, grouped into the questions people ask ----------
+SERV = [("CCTV", ("cctv", "camera")), ("Nest removal", ("nest",)), ("Cowls and bird guards", ("cowl", "guard", "cage", "caps", "pots")),
+        ("Stove servicing", ("stove servic", "stove maint", "servicing and maint", "service and maint", "stove repair", "multi-fuel stove servicing")),
+        ("Smoke or draught test", ("smoke test", "smoke testing", "draught", "smoke evacuation", "flue integrity")),
+        ("Fits stoves or liners", ("install", "lining", "liner"))]
+def offers(x, keys): return any(k in s.lower() for s in x["services"] for k in keys)
+
+# ---------- places ----------
+EAST = {"Brighton", "Hove", "Lewes", "Uckfield", "Ringmer", "Eastbourne", "Hastings"}
+COUNTY_WORDS = {"East Sussex", "West Sussex", "Sussex"}
+def towns_of(x):
+    t = [w for w in x.get("towns", []) if w not in COUNTY_WORDS]
+    if "East Sussex" in x.get("towns", []): t += [w for w in EAST if w not in t]
+    return t
 COUNTIES = {}
 for x in S: COUNTIES.setdefault(x["county"], []).append(x)
-COUNTY_PAGE = {c: ("registered-chimney-sweeps-sussex.html" if c == "Sussex" else f"registered-chimney-sweeps-{slugify(c)}.html") for c in COUNTIES if c == "Sussex" or len(COUNTIES[c]) >= 3}
-COUNTY_LINKS = ", ".join(f'<a href="{v}">{html.escape(c)}</a>' for c, v in COUNTY_PAGE.items())
-def cpage(t): return COUNTY_PAGE.get(TOWN_COUNTY.get(t, "Sussex"), "index.html")
-def cname(t): c = TOWN_COUNTY.get(t, "Sussex"); return c if c in COUNTY_PAGE else "UK"
-TOWN_PAGE = {t: f"chimney-sweeps-{slugify(t)}.html" for t in TOWNS}
-UNS = {"stove": ("1605357625516-575fec3e086b", "Matt Seymour", "A black wood burner against a brick wall"),
-       "fire": ("1473188265206-1c23fe95d039", "Alvaro Serrano", "A fire burning in a fireplace"),
-       "hearth": ("1641910600937-5ea798de9fe6", "Nikolay Smeh", "A chair beside a lit fireplace")}
-def uimg(k, w=1400, h=None, lazy=True, sizes="100vw", cls=""):
-    pid, who, what = UNS[k]
-    u = lambda W: f"https://images.unsplash.com/photo-{pid}?auto=format&amp;fit=crop&amp;w={W}" + (f"&amp;h={int(W*h/w)}" if h else "") + "&amp;q=70"
-    return (f'<img{cls} src="{u(w)}" srcset="{u(700)} 700w, {u(w)} {w}w, {u(2000)} 2000w" sizes="{sizes}" alt="{e(what)}" width="{w}" height="{h or int(w*.6)}"'
-            + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '>')
-BASE = "https://www.sweepandstove.co.uk"
-e = lambda s: html.escape(str(s), quote=True)
+HUB = {c: ("registered-chimney-sweeps-sussex.html" if c == "Sussex" else f"registered-chimney-sweeps-{slugify(c)}.html") for c in COUNTIES if len(COUNTIES[c]) >= 3}
+ALL_TOWNS = sorted({t for x in S for t in towns_of(x)})
+def hub_of(c): return HUB.get(c)
 
-NAV = [("registered-chimney-sweeps-sussex.html", "Find a sweep"), ("guides/how-often-should-you-sweep-your-chimney.html", "How often"),
-       ("guides/chimney-sweep-registers-explained.html", "Registers"), ("guides/chimney-fire-what-to-do.html", "Chimney fires"),
-       ("chimney-sweeping-calendar.html", "When to book"), ("list-your-business.html", "For sweeps")]
+NAV = [("index.html#counties", "Find a sweep"), ("chimney-fires-england.html", "Chimney fire figures"), ("guides/how-often-should-you-sweep-your-chimney.html", "How often"),
+       ("guides/chimney-sweep-registers-explained.html", "Registers"), ("chimney-sweeping-calendar.html", "When to book"), ("list-your-business.html", "For sweeps")]
+LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3h10v8l5 4v14H6V15l5-4z"/><path class="ember" d="M16 18c3 2.6 3.6 5.4 1.6 7.4-1 1-2.6 1.1-3.6.2-1.3-1.2-1-3 .3-4.2.2 1 .9 1.6 1.6 1.4.9-.3 1-2.4.1-4.8z"/></svg>'
+REG_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.6 1.2 2-.1.6 1.9 1.6 1.2-.7 1.8.7 1.8-1.6 1.2-.6 1.9-2-.1L6 12l-1.6-1.2-2 .1-.6-1.9L.2 7.8.9 6 .2 4.2l1.6-1.2.6-1.9 2 .1z"/></svg>'
+LAST_ISO = max(datetime.datetime.strptime(x.get("checked", CHECKED), "%d %B %Y").date() for x in S).isoformat()
 
-# Christmas dressing: set XMAS = False in January and rebuild to take it all down.
-XMAS = True
-def page(path, title, desc, body, ld=None):
+def page(path, title, desc, body, ld=None, index=True):
     up = "../" * path.count("/")
-    XC = ' class="xmas"' if XMAS else ""
     nav = "".join(f'<li><a href="{up}{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a></li>' for h, t in NAV)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     canon = BASE + "/" + ("" if path == "index.html" else path.replace("guides/index.html", "guides/"))
+    robots = "" if index else '<meta name="robots" content="noindex,follow">\n'
     return f"""<!doctype html>
-<html lang="en-GB"{XC}>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{canon}">
+{robots}<link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sweep &amp; Stove">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
-<meta property="og:locale" content="en_GB"><meta name="theme-color" content="#1F1714">
+<meta property="og:locale" content="en_GB"><meta name="theme-color" content="#232629">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/site.css">
@@ -68,121 +119,216 @@ def page(path, title, desc, body, ld=None):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="head"><div class="wrap head-in">
-<a class="logo" href="{up or './'}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3h10v8l5 4v14H6V15l5-4z"/><path class="ember" d="M16 18c3 2.6 3.6 5.4 1.6 7.4-1 1-2.6 1.1-3.6.2-1.3-1.2-1-3 .3-4.2.2 1 .9 1.6 1.6 1.4.9-.3 1-2.4.1-4.8z"/></svg>Sweep <span>&amp;</span> Stove</a>
+<a class="logo" href="{up or './'}">{LOGO}Sweep <span>&amp;</span> Stove</a>
 <nav aria-label="Main"><ul>{nav}</ul></nav>
-</div></header>
+</div><div class="checkbar"><div class="wrap">Every sweep here is on a recognised register, and we read each entry ourselves. Latest check: {CHECKED}.</div></div></header>
 <main id="main">
 {body}
 </main>
 <footer class="foot"><div class="wrap foot-in">
-<div><a class="logo" href="{up or './'}">Sweep <span>&amp;</span> Stove</a><p>An independent guide to registered chimney sweeps and stove fitters. We list only businesses on a recognised register, and date every check.</p></div>
-<div><h2>Find</h2><ul><li><a href="{up}registered-chimney-sweeps-sussex.html">Registered chimney sweeps in Sussex</a></li><li><a href="{up}chimney-sweeps-brighton.html">Brighton</a></li><li><a href="{up}chimney-sweeps-worthing.html">Worthing</a></li><li><a href="{up}chimney-sweeps-chichester.html">Chichester</a></li><li><a href="{up}chimney-sweeps-lewes.html">Lewes</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li></ul></div>
-<div><h2>Guides</h2><ul><li><a href="{up}guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></li><li><a href="{up}guides/chimney-sweep-registers-explained.html">Sweep registers explained</a></li><li><a href="{up}guides/what-is-a-chimney-sweep-certificate.html">Sweep certificates</a></li><li><a href="{up}guides/chimney-fire-what-to-do.html">What to do in a chimney fire</a></li><li><a href="{up}chimney-sweeping-calendar.html">When to book a sweep</a></li></ul></div>
-<div><h2>Sweep &amp; Stove</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}privacy.html">Privacy notice</a></li><li><a href="{up}terms.html">Terms of use</a></li></ul></div>
-</div><div class="wrap foot-base"><span>© 2026 Sweep &amp; Stove</span><span>Registers checked {CHECKED}</span></div></footer>
+<div><a class="logo" href="{up or './'}">{LOGO}Sweep <span>&amp;</span> Stove</a><p>An independent guide to registered chimney sweeps in the UK. We list a sweep only when we have found it on a recognised register, we date every check, and we name the source of every figure.</p></div>
+<div><h2>Find a sweep</h2><ul>{"".join(f'<li><a href="{up}{v}">{e(c)}</a></li>' for c, v in sorted(HUB.items()))}</ul></div>
+<div><h2>Guides and figures</h2><ul><li><a href="{up}chimney-fires-england.html">Chimney fires by fire service</a></li><li><a href="{up}guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></li><li><a href="{up}guides/chimney-sweep-registers-explained.html">Sweep registers explained</a></li><li><a href="{up}guides/what-is-a-chimney-sweep-certificate.html">Sweep certificates</a></li><li><a href="{up}guides/chimney-fire-what-to-do.html">If your chimney catches fire</a></li><li><a href="{up}chimney-sweeping-calendar.html">When to book a sweep</a></li></ul></div>
+<div><h2>Sweep &amp; Stove</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}list-your-business.html">List your business</a></li><li><a href="{up}privacy.html">Privacy notice</a></li><li><a href="{up}terms.html">Terms of use</a></li></ul></div>
+</div><div class="wrap foot-base"><span>&copy; 2026 Sweep &amp; Stove</span><span>Registers checked {CHECKED}</span></div></footer>
 </body>
 </html>
 """
 def write(path, s):
     full = os.path.join(SITE, path); os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(s)
-def faq_ld(qa): return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+INDEXED = []
+def emit(path, *a, index=True, **k):
+    write(path, page(path, *a, index=index, **k))
+    if index: INDEXED.append(path)
 
-# How often: West Sussex Fire & Rescue Service advice (times a year; wood = quarterly when in use)
+# ---------- shared pieces ----------
 FREQ = [("Wood", 4, "Quarterly while in use"), ("Bituminous coal", 2, "Twice a year"), ("Smokeless fuel", 1, "Once a year"),
         ("Oil", 1, "Once a year"), ("Gas", 1, "Once a year, if the flue is designed for sweeping")]
-def chart(compact=False):
-    rows = "".join(f'<li><span class="f-name">{e(n)}</span><span class="f-bar" style="--n:{t}" aria-hidden="true">{"<i></i>" * t}</span><span class="f-text">{e(x)}</span></li>' for n, t, x in FREQ)
-    return (f'<figure class="freq"><figcaption>How often to have your chimney swept, by fuel</figcaption><ol class="freq-list">{rows}</ol>'
-            '<p class="freq-src">Advice from West Sussex Fire &amp; Rescue Service. HETAS advises at least twice a year for wood or house coal and at least once a year for smokeless fuel, ideally just before the heating season and after a long time unused.</p></figure>')
-
+def chart():
+    rows = "".join(f'<li><span class="f-name">{e(n)}</span><span class="f-bar" aria-hidden="true">{"<i></i>" * t}</span><span class="f-text">{e(x)}</span></li>' for n, t, x in FREQ)
+    return (f'<figure class="chart"><figcaption>How often to have your chimney swept, by fuel</figcaption><ol class="freq-list">{rows}</ol>'
+            '<p class="src">Advice from West Sussex Fire &amp; Rescue Service. HETAS advises at least twice a year for wood or house coal and at least once a year for smokeless fuel, ideally just before the heating season and after a long time unused.</p></figure>')
 FIRE = ["Get everyone out of the room and shut the door.", "Call 999 and ask for the fire service, even if the fire seems to be under control.",
         "If it's safe and you have time, shut down a stove's air vents as far as they go.", "Move furniture and rugs away from the fireplace.",
         "Feel the chimney breast in other rooms for heat, and keep the way to the loft clear for firefighters."]
-CHECKS = [("On a register", "Choose a sweep listed by a recognised scheme such as HETAS, NACS or APICS. Each one sets standards for its members."),
-          ("Insured", "NACS members must hold public liability insurance. Whoever you book, ask to see it."),
-          ("A certificate on the day", "A registered sweep gives you a certificate when the job is done, with advice on when the next sweep is due.")]
+def bars(series, hi_last=True):
+    top = max(series.values()) or 1
+    items = list(series.items())
+    return '<ol class="bars">' + "".join(
+        f'<li class="{"hi" if hi_last and i == len(items) - 1 else ""}"><span>{e(k)}</span><span class="b" aria-hidden="true"><i style="width:{100 * v / top:.1f}%"></i></span><span class="v">{v:,}</span></li>'
+        for i, (k, v) in enumerate(items)) + '</ol>'
+def pct(a, b): return (b - a) / a * 100 if a else 0
+FIRE_SRC = (f'<p class="src">Source: <a href="{e(FIRE_META["url"])}" rel="noopener">MHCLG fire and rescue incident statistics, table FIRE0102</a>, published {e(FIRE_META["published"])}. '
+            'Financial years, April to March. Chimney fires are recorded separately from other fires.</p>')
+CENSUS_SRC = 'Census 2021, table TS046 (ONS)'
+def card(x, up=""):
+    r = REGS[x["register"]]
+    serv = "".join(f"<li>{e(v)}</li>" for v in x["services"][:6])
+    return (f'<article class="card"><span class="reg">{REG_ICON}{e(r["short"])} register</span><h3><a href="{up}sweeps/{x["slug"]}.html">{e(x["name"])}</a></h3>'
+            f'<p class="where">Covers {e(x["covers"])}</p><ul>{serv}</ul>'
+            f'<p class="src">On the <a href="{e(x["source"])}" rel="noopener">{e(r["short"])} register</a>, checked {e(x.get("checked", CHECKED))}.</p></article>')
+def matrix(group):
+    head = "".join(f'<th scope="col">{e(n)}</th>' for n, _ in SERV)
+    rows = "".join(f'<tr><th scope="row"><a href="sweeps/{x["slug"]}.html">{e(x["name"])}</a></th><td>{e(REGS[x["register"]]["short"])}</td>'
+                   + "".join('<td class="y">Listed</td>' if offers(x, k) else '<td class="no">&ndash;</td>' for _, k in SERV) + '</tr>' for x in group)
+    return (f'<div class="table-wrap"><table><caption class="note" style="caption-side:bottom;text-align:left;padding:.6rem .75rem">What each sweep lists on its register entry or website. A dash means the service isn\'t listed there, not that the sweep doesn\'t offer it: ask them.</caption>'
+            f'<thead><tr><th scope="col">Sweep</th><th scope="col">Register</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
 
 # ---------- home ----------
-def srow(x, up=""):
-    r = next(q for q in REG if q["id"] == x["register"])
-    return (f'<li class="sw-row"><a class="sw-name" href="{up}sweeps/{x["slug"]}.html">{e(x["name"])}</a>'
-            f'<span class="sw-area">{e(x["covers"])}</span><span class="badge">{e(r["short"])}</span>'
-            f'<a class="sw-check" href="{e(x["source"])}" rel="noopener">See register entry</a></li>')
-reg_rows = "".join(f'<tr><th scope="row">{e(r["short"])}</th><td>{e(r["what"])}</td><td><a href="{e(r["url"])}" rel="noopener">{e(r["url"].split("//")[1].rstrip("/"))}</a></td></tr>' for r in REG)
-import random as _r
-_rr = _r.Random(5)
-EMBERS = '<div class="embers" aria-hidden="true">' + "".join(
-    f'<i style="--x:{_rr.uniform(48,96):.0f}%;--s:{_rr.choice([3,3,4,5])}px;--d:{_rr.uniform(4,8):.1f}s;--w:{_rr.uniform(-60,40):.0f}px;animation-delay:-{_rr.uniform(0,8):.1f}s"></i>' for _ in range(22)) + "</div>"
-STOCKING = ('<svg viewBox="0 0 40 70" aria-hidden="true"><path d="M20 0v8" stroke="#8C6A3A" stroke-width="1.5"/><path d="M8 18h22v26c0 9-5 15-14 15H8c-6 0-9-4-9-8s3-8 9-8z" fill="#B8322F"/>'
-            '<path d="M8 51c-3 0-5 2-5 4" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/><rect x="5" y="8" width="28" height="12" rx="4" fill="#F7EFE3"/></svg>')
-home = f"""<section class="hero hero-photo">{uimg("stove", 1600, None, False, "100vw", ' class="hero-bg"')}{EMBERS if XMAS else ""}<p class="hero-credit">Photo: {UNS["stove"][1]} on Unsplash</p><div class="wrap hero-in">
-<div class="hero-copy">
-<h1>Find a registered chimney sweep near you</h1>
-<p class="lede">Nothing beats a real fire, as long as the chimney's been swept. Every sweep here is on a recognised register, and we've looked each one up ourselves. Already lighting the fire this winter? It's not too late to book.</p>
-<div class="hero-ctas"><a class="btn ember" href="#sweeps">See the sweeps we've checked</a><a class="btn ghost" href="guides/how-often-should-you-sweep-your-chimney.html">How often to sweep</a></div>
-{'<p class="hand-note">Lighting the fire for Christmas Day? Sweeps get busy in December, so book yours soon.</p>' if XMAS else ""}
-</div>
+order = sorted(COUNTIES, key=lambda c: (-len(COUNTIES[c]), c))
+def county_li(c):
+    n = len(COUNTIES[c]); link = hub_of(c)
+    label = f'<a href="{link}">{e(c)}</a>' if link else f'<a href="#all">{e(c)}</a>'
+    return f'<li>{label}<span>{n} sweep{"s" if n != 1 else ""}</span></li>'
+eng = {y: int(FIRE_META["england_by_year"][y]) for y in YEARS}
+q = FIRE_META["quarters_2023_24_to_2025_26"]; winter = (q["Oct-Dec"] + q["Jan-Mar"]) / sum(q.values()) * 100
+regs_count = {r["id"]: sum(x["register"] == r["id"] for x in S) for r in REG}
+cert = (f'<figure class="cert" aria-label="What we have checked so far"><svg class="seal" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/><circle cx="36" cy="36" r="27"/>'
+        '<path id="sealpath" d="M36 13a23 23 0 1 1 0 46a23 23 0 1 1 0-46" fill="none"/><text><textPath href="#sealpath" textLength="142" lengthAdjust="spacingAndGlyphs">REGISTER CHECKED · SWEEP &amp; STOVE ·</textPath></text>'
+        '<g transform="translate(26 25) scale(.62)" fill="#8C6D2C"><path d="M11 3h10v8l5 4v14H6V15l5-4z"/></g></svg>'
+        '<p class="cert-title">Record of checks</p><dl>'
+        f'<div><dt>Sweeps on file</dt><dd class="num">{len(S)}</dd></div>'
+        f'<div><dt>Counties</dt><dd class="num">{len(COUNTIES)}</dd></div>'
+        f'<div><dt>Registers read</dt><dd>{", ".join(f"{REGS[k]["short"]} ({v})" for k, v in regs_count.items() if v)}</dd></div>'
+        f'<div><dt>Last checked</dt><dd class="hand">{e(CHECKED)}</dd></div></dl>'
+        '<figcaption>We add a sweep only after reading its entry on the register ourselves.</figcaption></figure>')
+home = f"""<section class="hero"><div class="wrap hero-grid">
+<div><h1>Find a registered chimney sweep, checked one by one</h1>
+<p class="lede">Every sweep on Sweep &amp; Stove appears on HETAS, NACS or APICS, and we've read each register entry ourselves. Pick your county to compare who covers you and what each one lists.</p>
+{'<p class="lede" style="margin-top:.8rem">Want a fire on Christmas Day? Sweeps fill up in the last fortnight of December, so book now.</p>' if SHOW_XMAS else ''}
+<div class="hero-ctas"><a class="btn" href="#counties">Find a sweep by county</a><a class="btn ghost" href="chimney-fires-england.html">Chimney fires near you</a></div></div>
+{cert}
+</div></section>
+
+<section class="block" id="counties"><div class="wrap">
+<div class="sec-head"><h2>Registered sweeps by county</h2><p>Counties with three or more sweeps have their own page, with a comparison table and local fire figures.</p></div>
+<ul class="counties">{"".join(county_li(c) for c in order)}</ul>
+</div></section>
+
+<section class="block"><div class="wrap two">
+<div class="flow"><h2>Chimney fires in England have nearly halved since 2019</h2>
+<p>Fire and rescue services attended <b class="num">{eng["2025/26"]:,}</b> chimney fires in 2025/26, down from <b class="num">{eng["2019/20"]:,}</b> in 2019/20. {winter:.0f}% of chimney fires in the last three years happened between October and March.</p>
+<p>A swept chimney is the simplest way to avoid one. See the figures for <a href="chimney-fires-england.html">every fire and rescue service in England</a>.</p></div>
+<figure class="chart"><figcaption>Chimney fires attended in England, by year</figcaption>{bars(eng)}{FIRE_SRC}</figure>
+</div></section>
+
+<section class="block"><div class="wrap two">
+<div class="flow"><h2>How often should you sweep?</h2><p>It depends on what you burn. Wood and house coal leave the most soot and tar, so they need sweeping most often. Book just before the heating season, and again mid-winter if a wood burner is in daily use.</p><p><a href="guides/how-often-should-you-sweep-your-chimney.html">How often to sweep, by fuel</a></p></div>
 {chart()}
 </div></section>
-{f'<div class="mantel" aria-hidden="true"><span class="stocking s1">{STOCKING}</span><span class="stocking s2">{STOCKING}</span></div>' if XMAS else ""}
 
-<section class="wrap block" id="sweeps" aria-labelledby="sw-h"><div class="sw-intro"><h2 id="sw-h">Registered sweeps we've checked</h2>
-<p>{len(S)} so far, each found on its register and checked on {CHECKED}. We started in Sussex and are adding counties across the UK every week: {COUNTY_LINKS}.</p></div>
-<ol class="sw-list">{"".join(srow(x) for x in S)}</ol>
-<p class="sw-towns">By town: {", ".join(f'<a href="{TOWN_PAGE[t]}">{e(t)}</a>' for t in TOWNS)}</p></section>
+<section class="block" id="all"><div class="wrap">
+<div class="sec-head"><h2>Every sweep we've checked</h2><p>{len(S)} sweeps across {len(COUNTIES)} counties, newest counties first to get their own page once three sweeps cover them.</p></div>
+{"".join(f'<h3 style="margin:1.6rem 0 .8rem">{e(c)}</h3><div class="cards">' + "".join(card(x) for x in COUNTIES[c]) + '</div>' for c in order if not hub_of(c))}
+</div></section>
 
-<section class="wrap block" id="sweep-prices"><h2>How much does a chimney sweep cost in Sussex?</h2><p>HETAS published a South East regional average of £73 for a standard sweep in its May 2026 survey. Typical UK prices were £60–£85. These are regional benchmarks rather than quotes for specific businesses. Ask about the appliance, flue, any extra work and the certificate before booking. <a href="https://www.hetas.co.uk/consumer/advice-hub/advice-articles/how-much-does-a-chimney-sweep-cost/">Source: HETAS 2026 price guide</a>.</p><h3>More local providers to check</h3><p>These businesses appear on NACS member profiles checked on 7 December 2026. Confirm current membership, service area and availability before booking.</p><ul><li>Hastings: <a href="https://nacs.org.uk/members/paul-boakes-p-boakes-chimney-sweep/">Paul Boakes Chimney Sweeps</a>.</li><li>Lancing: <a href="https://nacs.org.uk/members/mark-burton-sussex-stoves-maintenance/">Sussex Stoves &amp; Maintenance</a>.</li><li>East Grinstead: <a href="https://nacs.org.uk/members/wayne-gladding-i-sweep/">I-Sweep</a>.</li></ul></section>
-<section class="wrap block cert-block" aria-labelledby="cert-h"><div class="cert-copy"><h2 id="cert-h">What a proper sweep leaves you with</h2>
-<p>A registered sweep doesn't just brush and go. Before you book, check three things:</p>
-<ul class="plain-ticks">{"".join(f'<li><b>{e(t)}.</b> {e(x)}</li>' for t, x in CHECKS)}</ul>
-<p><a class="textlink" href="guides/what-is-a-chimney-sweep-certificate.html">What a certificate does and doesn't promise</a></p></div>
-<figure class="cert" aria-label="An example of the details a sweeping certificate records">
-<p class="cert-title">Certificate of chimney sweeping</p>
-<dl><div><dt>Address</dt><dd class="blank"></dd></div><div><dt>Date swept</dt><dd class="hand">12 / 12</dd></div>
-<div><dt>Appliance and fuel</dt><dd class="hand">Wood burner, logs</dd></div><div><dt>Swept by</dt><dd class="hand">Registered sweep</dd></div>
-<div><dt>Next sweep due</dt><dd class="hand">March, while in use</dd></div></dl>
-<figcaption>An example of what one records. Keep it with your home paperwork.</figcaption></figure>
-</section>
+<section class="block"><div class="wrap two">
+<div class="flow"><h2>What a proper sweep leaves you with</h2><p>A registered sweep gives you a certificate on the day: the date, the appliance and fuel, and when the next sweep is due. NACS members must issue one for every chimney they clean. Keep it with your home paperwork.</p><p><a href="guides/what-is-a-chimney-sweep-certificate.html">What a certificate does and doesn't promise</a></p></div>
+<div class="flow"><h2>Check any sweep yourself</h2><div class="table-wrap"><table><thead><tr><th scope="col">Register</th><th scope="col">What it means</th></tr></thead><tbody>{"".join(f'<tr><th scope="row"><a href="{e(r["url"])}" rel="noopener">{e(r["short"])}</a></th><td>{e(r["what"])}</td></tr>' for r in REG)}</tbody></table></div><p><a href="guides/chimney-sweep-registers-explained.html">How the registers differ</a></p></div>
+</div></section>
 
-<section class="wrap block"><h2>Check any sweep yourself</h2><p class="lede">If a sweep says they're on a register, you can look them up in a minute.</p>
-<div class="table-wrap"><table class="regs-table"><thead><tr><th scope="col">Register</th><th scope="col">What it means</th><th scope="col">Search it</th></tr></thead><tbody>{reg_rows}</tbody></table></div>
-<p><a class="textlink" href="guides/chimney-sweep-registers-explained.html">How the registers differ</a></p></section>
-
-<section class="block fire"><div class="wrap fire-in"><div><h2>If your chimney catches fire</h2><p>Advice from West Sussex Fire &amp; Rescue Service.</p></div>
+<section class="fire"><div class="wrap fire-in"><div><h2>If your chimney catches fire</h2><p>Advice from West Sussex Fire &amp; Rescue Service.</p></div>
 <ol>{"".join(f"<li>{e(x)}</li>" for x in FIRE)}</ol></div></section>
 
-<section class="wrap block"><div class="cta"><div><h2>Are you a registered sweep or stove fitter?</h2><p>Your listing is free. Tell us your register and the towns you cover.</p></div><a class="btn ember" href="list-your-business.html">List your business</a></div></section>"""
-write("index.html", page("index.html", "Registered Chimney Sweeps Near You, UK | Sweep & Stove",
-      "Find a chimney sweep who's trained, insured and on a recognised register (HETAS, NACS, APICS), plus how often to sweep for every fuel.",
-      home, [{"@context": "https://schema.org", "@type": "WebSite", "name": "Sweep & Stove", "url": BASE + "/"}]))
+<section class="block"><div class="wrap"><div class="cta"><div><h2>Are you a registered sweep or stove fitter?</h2><p>Tell us your register and the towns you cover, and we'll check your entry and add you.</p></div><a class="btn" href="list-your-business.html">List your business</a></div></div></section>"""
+emit("index.html", "Registered Chimney Sweeps by County, Checked by Hand | Sweep & Stove",
+     f"{len(S)} chimney sweeps on the HETAS, NACS and APICS registers, each checked by hand and dated, plus chimney fire figures for every fire service in England.",
+     home, [{"@context": "https://schema.org", "@type": "WebSite", "name": "Sweep & Stove", "url": BASE + "/"}])
 
-# ---------- listing ----------
-def card(s, up=""):
-    r = next(x for x in REG if x["id"] == s["register"])
-    serv = "".join(f"<li>{e(x)}</li>" for x in s["services"])
-    return (f'<article class="card"><div class="card-top"><h3><a class="stretch" href="{up}sweeps/{s["slug"]}.html">{e(s["name"])}</a></h3><span class="badge">{e(r["short"])} member</span></div>'
-            f'<p class="where">Covers {e(s["covers"])}</p><ul class="serv">{serv}</ul>'
-            f'<p class="site">Website: {e(s["website"])}</p>'
-            f'<p class="src">On the <a href="{e(s["source"])}" rel="noopener">{e(r["name"])} register</a>, checked {s.get("checked", CHECKED)}.</p></article>')
-def county_list(c):
-    SS = COUNTIES[c]; TT = [t for t in TOWNS if TOWN_COUNTY[t] == c]
-    lst = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">{e(c)}</li></ol></nav>'
-        f'<header class="page-head"><h1>Registered chimney sweeps in {e(c)}</h1>'
-        f'<p class="lede">Every sweep here is listed on a recognised register, and we\'ve checked the listing ourselves. We\'re adding {e(c)} sweeps every week as we check them.</p></header>'
-        + (f'<div class="towns"><h2>Choose a town</h2><ul>' + "".join(f'<li><a href="{TOWN_PAGE[t]}">{e(t)}</a> <span>{sum(covers(x, t) for x in S)}</span></li>' for t in TT) + '</ul></div>' if TT else "")
-        + f'<h2 class="all-h">All registered sweeps we\'ve checked in {e(c)}</h2><div class="cards">' + "".join(card(x) for x in SS) + '</div>'
-        + '<aside class="aside"><h2>Can\'t see one near you yet?</h2><p>Search the registers directly. They\'re free to use:</p><ul>' + "".join(f'<li><a href="{e(r["url"])}" rel="noopener">{e(r["name"])}</a></li>' for r in REG) + '</ul>'
-        '<p>Whoever you choose, check they\'re insured and ask for a certificate on the day.</p></aside></div>')
-    write(COUNTY_PAGE[c], page(COUNTY_PAGE[c], f"Registered Chimney Sweeps in {c} | Sweep & Stove",
-          f"Chimney sweeps in {c} who are listed on a recognised register, each checked by hand and dated. Plus how to check any sweep yourself.", lst,
-          [{"@context": "https://schema.org", "@type": "ItemList", "name": f"Registered chimney sweeps in {c}", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["name"]} for i, x in enumerate(SS)]}]))
-for c in COUNTY_PAGE: county_list(c)
+# ---------- county pages ----------
+def county_page(c):
+    G = COUNTIES[c]; path = HUB[c]
+    regs = sorted({REGS[x["register"]]["short"] for x in G})
+    f = fires_for(c); codes = county_codes(c)
+    towns = {}
+    for x in G:
+        for t in towns_of(x): towns.setdefault(t, []).append(x)
+    facts = []
+    if f:
+        ch = pct(f["2019/20"], f["2025/26"])
+        facts.append(f'<div><p class="k">Chimney fires attended by {e(" and ".join(frs_name(z) for z in COUNTY_FRS[c]))}, 2025/26</p><p class="v">{f["2025/26"]:,}</p><p class="s">{"Down" if ch < 0 else "Up"} {abs(ch):.0f}% on 2019/20 ({f["2019/20"]:,}).</p></div>')
+    if codes:
+        hh, sol = heat_share(codes, ["wood", "solid"]); _, none = heat_share(codes, ["none"]); _, oil = heat_share(codes, ["oil"])
+        facts.append(f'<div><p class="k">Homes whose only central heating is wood or solid fuel</p><p class="v">{sol:.1f}%</p><p class="s">England: {ENG_SOLID:.1f}%. {CENSUS_SRC}, {hh:,} households.</p></div>')
+        facts.append(f'<div><p class="k">Homes heated only by oil, often with a stove or open fire alongside</p><p class="v">{oil:.1f}%</p><p class="s">England: {ENG_OIL:.1f}%. No central heating at all: {none:.1f}% (England {ENG_NONE:.1f}%).</p></div>')
+    fires_block = ""
+    if f:
+        frsn = " and ".join(frs_name(z) for z in COUNTY_FRS[c])
+        shared = " The service covers more than one county, so the figures are for its whole area." if COUNTY_FRS[c][0] in ("Devon and Somerset", "Dorset and Wiltshire", "Hampshire and Isle of Wight") else ""
+        fires_block = (f'<section class="block"><div class="two"><div class="flow"><h2>Chimney fires in {e(c)}</h2>'
+                       f'<p>{e(frsn)} attended {f["2025/26"]:,} chimney fires in 2025/26, against {f["2019/20"]:,} in 2019/20.{shared}</p>'
+                       f'<p>Across England, most chimney fires happen between October and March. If you burn wood most days, the fire service advice is to sweep quarterly while the stove is in use.</p>'
+                       f'<p><a href="chimney-fires-england.html">Compare every fire and rescue service</a></p></div>'
+                       f'<figure class="chart"><figcaption>Chimney fires attended, {e(frsn)}</figcaption>{bars(f)}{FIRE_SRC}</figure></div></section>')
+    town_list = "".join(f'<li><b>{e(t)}</b>: ' + ", ".join(f'<a href="sweeps/{x["slug"]}.html">{e(x["name"])}</a>' for x in xs) + '</li>' for t, xs in sorted(towns.items()))
+    body = (f'<div class="wrap"><div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">{e(c)}</li></ol></nav>'
+            f'<h1>Registered chimney sweeps in {e(c)}</h1>'
+            f'<p class="lede" style="margin-top:.9rem">{len(G)} sweeps on the {" and ".join(regs)} register{"s" if len(regs) > 1 else ""} say they cover {e(c)}. We read each register entry ourselves and date every check, so you can see who is trained and accountable before you book.</p>'
+            + (f'<div class="facts">{"".join(facts)}</div>' if facts else "") + '</div>'
+            f'<section class="block"><div class="sec-head"><h2>Compare the {len(G)} sweeps</h2><p>Services as each sweep lists them. Every sweep should give you a certificate on the day; ask about insurance whoever you book.</p></div>{matrix(G)}</section>'
+            f'<section class="block"><div class="cards">{"".join(card(x) for x in G)}</div></section>'
+            f'{fires_block}'
+            f'<section class="block" id="towns"><div class="sec-head"><h2>Towns these sweeps cover</h2><p>Taken from each sweep\'s register entry or its own words. If your town isn\'t listed, a sweep nearby may still come to you: ask.</p></div><ul class="towns-list">{town_list}</ul></section>'
+            '<aside class="aside"><h2>Can\'t see a sweep near you?</h2><p>Search the registers directly: ' + ", ".join(f'<a href="{e(r["url"])}" rel="noopener">{e(r["name"])}</a>' for r in REG) + '. Whoever you choose, check they\'re insured and ask for a certificate on the day.</p></aside><div style="height:3rem"></div></div>')
+    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": f"Registered chimney sweeps in {c}",
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["name"], "url": f"{BASE}/sweeps/{x['slug']}.html"} for i, x in enumerate(G)]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": c, "item": f"{BASE}/{path}"}]}]
+    emit(path, f"Chimney Sweeps in {c}: {len(G)} Registered Sweeps Compared | Sweep & Stove",
+         f"Compare {len(G)} registered chimney sweeps covering {c}: register, CCTV, nest removal and stove servicing, plus local chimney fire figures from the fire service.", body, ld)
+for c in HUB: county_page(c)
+
+# ---------- one page per sweep (indexed only once the sweep has confirmed its details) ----------
+for x in S:
+    r = REGS[x["register"]]; c = x["county"]; hub = hub_of(c)
+    peers = [q for q in COUNTIES[c] if q["slug"] != x["slug"]]
+    have = [n for n, k in SERV if offers(x, k)]
+    f = fires_for(c)
+    conf = x.get("confirmed")
+    body = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../{hub or "index.html#all"}">{e(c)}</a></li><li aria-current="page">{e(x["name"])}</li></ol></nav>'
+            f'<span class="reg">{REG_ICON}{e(r["short"])} register</span><h1 style="margin-top:.7rem">{e(x["name"])}</h1><p class="lede" style="margin-top:.8rem">Covers {e(x["covers"])}.</p>'
+            f'<h2>Services listed</h2><ul>' + "".join(f"<li>{e(v)}</li>" for v in x["services"]) + '</ul>'
+            f'<p class="note">From its <a href="{e(x["source"])}" rel="noopener">{e(r["short"])} register entry</a>, checked {e(x.get("checked", CHECKED))}' + (f', and confirmed by the business on {e(conf)}' if conf else '') + '.</p>'
+            + (f'<h2>How it compares in {e(c)}</h2><p>{e(x["name"])} lists {len(have)} of the {len(SERV)} services we compare ({e(", ".join(have)) if have else "none of them by name"}). '
+               + (f'{len(peers)} other registered sweep{"s" if len(peers) != 1 else ""} we\'ve checked also cover{"" if len(peers) != 1 else "s"} {e(c)}' + (f': <a href="../{hub}">compare them side by side</a>.' if hub else '.') if peers else '') + '</p>')
+            + (f'<p>{e(" and ".join(frs_name(z) for z in COUNTY_FRS[c]))} attended {f["2025/26"]:,} chimney fires in 2025/26. <a href="../chimney-fires-england.html">See the figures</a>.</p>' if f else '')
+            + (f'<p><a class="btn" href="https://{e(x["website"].removeprefix("https://").removeprefix("http://").rstrip("/"))}/" rel="noopener">Visit {e(x["name"])}\'s website</a></p>' if x.get("website") else "")
+            + '<p class="note" style="margin-top:1.5rem">Before you book any sweep: check the register entry, ask about insurance, and ask for a certificate on the day. <a href="../guides/chimney-sweep-registers-explained.html">How the registers work</a>.</p></div>')
+    emit(f"sweeps/{x['slug']}.html", f"{x['name']}: {r['short']} Registered Chimney Sweep, {c} | Sweep & Stove",
+         f"{x['name']} is on the {r['short']} register and covers {x['covers']}. Services it lists, and how it compares with other sweeps in {c}.",
+         body, index=bool(conf))
+
+# ---------- chimney fires data page ----------
+rows = []
+for name, rr in sorted(FIRES.items()):
+    a, b = int(rr["2019/20"]), int(rr["2025/26"])
+    ch = pct(a, b) if a >= 10 else None
+    rows.append(f'<tr><th scope="row">{e(frs_name(name))}</th>' + "".join(f'<td class="n">{int(rr[y]):,}</td>' for y in YEARS)
+                + (f'<td class="n {"down" if ch < 0 else "up"}">{ch:+.0f}%</td>' if ch is not None else '<td class="n">&ndash;</td>') + '</tr>')
+tot_row = '<tr><th scope="row">England</th>' + "".join(f'<td class="n"><b>{eng[y]:,}</b></td>' for y in YEARS) + f'<td class="n down"><b>{pct(eng["2019/20"], eng["2025/26"]):+.0f}%</b></td></tr>'
+top = sorted(FIRES.items(), key=lambda kv: -int(kv[1]["2025/26"]))[:5]
+qs = {"Apr to Jun": q["Apr-Jun"], "Jul to Sep": q["Jul-Sep"], "Oct to Dec": q["Oct-Dec"], "Jan to Mar": q["Jan-Mar"]}
+body = (f'<div class="wrap"><div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Chimney fires by fire service</li></ol></nav>'
+        f'<h1>Chimney fires in England, by fire and rescue service</h1>'
+        f'<p class="lede" style="margin-top:.9rem">Fire and rescue services in England attended {eng["2025/26"]:,} chimney fires in 2025/26, {abs(pct(eng["2019/20"], eng["2025/26"])):.0f}% fewer than the {eng["2019/20"]:,} of 2019/20. Here is every service\'s count for the last seven years, from the government\'s own incident statistics.</p></div>'
+        f'<section class="block"><div class="two"><figure class="chart"><figcaption>Chimney fires attended in England, by year</figcaption>{bars(eng)}{FIRE_SRC}</figure>'
+        f'<figure class="chart"><figcaption>When chimney fires happen: England, 2023/24 to 2025/26 combined</figcaption>{bars(qs, hi_last=False)}<p class="src">{winter:.0f}% fell between October and March. Same source.</p></figure></div></section>'
+        f'<section class="block"><div class="sec-head"><h2>Every fire and rescue service</h2><p>The services with the most chimney fires in 2025/26 were {", ".join(f"{frs_name(n)} ({int(v["2025/26"]):,})" for n, v in top[:3])}. Rural services with many homes heated by wood or coal see the most. The change column is shown where a service had at least 10 in 2019/20.</p></div>'
+        f'<div class="table-wrap"><table><thead><tr><th scope="col">Fire and rescue service</th>' + "".join(f'<th scope="col" class="n">{y}</th>' for y in YEARS) + '<th scope="col" class="n">Change since 2019/20</th></tr></thead><tbody>'
+        + "".join(rows) + tot_row + '</tbody></table></div>'
+        f'<p class="note" style="margin-top:.8rem">Source: <a href="{e(FIRE_META["url"])}" rel="noopener">MHCLG fire statistics data tables, FIRE0102</a> (raw data tab, incident type "Chimney Fires"), published {e(FIRE_META["published"])}; next update due {e(FIRE_META["next_update"])}. Counts are for financial years, April to March. Summed and checked by Sweep &amp; Stove on {e(FIRE_META["checked"])}. You\'re welcome to use these figures; please link to this page.</p></section>'
+        '<section class="block"><div class="two"><div class="flow"><h2>What the figures mean for you</h2><p>Chimney fires start when soot and tar in the flue catch light. A sweep removes them, which is why the fire service advises sweeping at least once a year, and quarterly for wood while the stove is in daily use.</p><p><a href="guides/how-often-should-you-sweep-your-chimney.html">How often to sweep, by fuel</a> and <a href="guides/chimney-fire-what-to-do.html">what to do if your chimney catches fire</a>.</p></div>'
+        f'<div class="flow"><h2>Find a registered sweep</h2><ul>{"".join(f"<li><a href=\"{v}\">{e(c)}</a></li>" for c, v in sorted(HUB.items()))}</ul></div></div></section><div style="height:2rem"></div></div>')
+ld = [{"@context": "https://schema.org", "@type": "Dataset", "name": "Chimney fires attended by fire and rescue services in England, 2019/20 to 2025/26",
+       "description": "Annual counts of chimney fires attended by each fire and rescue service in England, summed from the MHCLG FIRE0102 incident statistics.",
+       "url": f"{BASE}/chimney-fires-england.html", "creator": {"@type": "Organization", "name": "Sweep & Stove"},
+       "isBasedOn": FIRE_META["url"], "temporalCoverage": "2019-04-01/2026-03-31", "spatialCoverage": "England", "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"}]
+emit("chimney-fires-england.html", "Chimney Fires in England by Fire and Rescue Service, 2019 to 2026 | Sweep & Stove",
+     f"Chimney fires attended by every fire and rescue service in England from 2019/20 to 2025/26: {eng['2025/26']:,} last year, down {abs(pct(eng['2019/20'], eng['2025/26'])):.0f}% since 2019/20.", body, ld)
 
 # ---------- guides ----------
-def guide(path, title, desc, h1, crumb, body, ld=None):
-    write(path, page(path, title, desc, f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">{e(crumb)}</li></ol></nav><h1>{e(h1)}</h1>{body}<p class="note">Checked {CHECKED}.</p></div>', ld))
+def guide(path, title, desc, h1, crumb, body):
+    emit(path, title, desc, f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">{e(crumb)}</li></ol></nav><h1>{e(h1)}</h1>{body}<p class="note" style="margin-top:2rem">Checked {CHECKED}.</p></div>')
 QA1 = [("How often should a wood burner be swept?", "West Sussex Fire & Rescue Service advises quarterly while it's in use. HETAS advises at least twice a year."),
        ("How often should a coal fire be swept?", "Twice a year for bituminous house coal, and once a year for smokeless fuel."),
        ("When is the best time to sweep?", "HETAS suggests just before the heating season starts and after a long period without use."),
@@ -190,85 +336,32 @@ QA1 = [("How often should a wood burner be swept?", "West Sussex Fire & Rescue S
 guide("guides/how-often-should-you-sweep-your-chimney.html", "How Often Should You Sweep Your Chimney? By Fuel | Sweep & Stove",
       "How often to sweep a chimney for wood, coal, smokeless fuel, oil and gas, from the fire service and HETAS, and the best time of year to do it.",
       "How often should you sweep your chimney?", "How often",
-      '<p class="lede">It depends on what you burn. Wood and house coal leave the most soot and tar, so they need sweeping most often.</p>' + chart() +
-      "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p>" for q, a in QA1) +
-      '<h2>Why it matters</h2><p>Soot and tar build up in the flue. A regular sweep helps prevent chimney fires, carbon monoxide poisoning and damage to the chimney itself. Fit a carbon monoxide alarm in any room with a fire or stove.</p>', [faq_ld(QA1)])
-regs_body = '<p class="lede">A register is the quickest way to know a sweep has been trained and is accountable to someone. These are the ones we check against.</p>' + "".join(
-    f'<h2>{e(r["name"])}</h2><p>{e(r["long"])}</p><p><a class="textlink" href="{e(r["url"])}" rel="noopener">Search {e(r["short"])}</a></p>' for r in REG) + \
-    '<h2>What every registered sweep should do</h2><ul><li>Show you proof of insurance if you ask.</li><li>Give you a certificate on the day of the sweep.</li><li>Tell you when the next sweep is due.</li></ul>'
+      '<p class="lede">It depends on what you burn. Wood and house coal leave the most soot and tar, so they need sweeping most often.</p><div style="margin-top:1.4rem">' + chart() + '</div>' +
+      "".join(f"<h2>{e(qq)}</h2><p>{e(a)}</p>" for qq, a in QA1) +
+      f'<h2>Why it matters</h2><p>Soot and tar build up in the flue. A regular sweep helps prevent chimney fires, carbon monoxide poisoning and damage to the chimney itself. Fire services in England attended {eng["2025/26"]:,} chimney fires in 2025/26 (<a href="../chimney-fires-england.html">see the figures</a>). Fit a carbon monoxide alarm in any room with a fire or stove.</p>')
 guide("guides/chimney-sweep-registers-explained.html", "Chimney Sweep Registers Explained: HETAS, NACS, APICS | Sweep & Stove",
       "What the HETAS, NACS and APICS chimney sweep registers mean, what members must do, and how to check a sweep yourself.",
-      "Chimney sweep registers, explained", "Registers", regs_body)
+      "Chimney sweep registers, explained", "Registers",
+      '<p class="lede">A register is the quickest way to know a sweep has been trained and is accountable to someone. These are the ones we check against.</p>' + "".join(
+          f'<h2>{e(r["name"])}</h2><p>{e(r["long"])}</p><p><a href="{e(r["url"])}" rel="noopener">Search {e(r["short"])}</a>. Sweeps on it that we\'ve checked: {regs_count.get(r["id"], 0)}.</p>' for r in REG) +
+      '<h2>What every registered sweep should do</h2><ul><li>Show you proof of insurance if you ask.</li><li>Give you a certificate on the day of the sweep.</li><li>Tell you when the next sweep is due.</li></ul>')
 guide("guides/what-is-a-chimney-sweep-certificate.html", "What Is a Chimney Sweep Certificate? | Sweep & Stove",
       "What a chimney sweep certificate is, what it shows, and what it doesn't promise.", "What is a chimney sweep certificate?", "Certificates",
       '<p class="lede">A certificate is the record that your chimney was swept, by whom and when.</p>'
+      '<figure class="cert" style="margin-top:1.4rem"><p class="cert-title">Certificate of chimney sweeping: what one records</p><dl><div><dt>Address</dt><dd>The property swept</dd></div><div><dt>Date swept</dt><dd class="hand">12 / 12</dd></div>'
+      '<div><dt>Appliance and fuel</dt><dd class="hand">Wood burner, logs</dd></div><div><dt>Swept by</dt><dd>The sweep and their register</dd></div><div><dt>Next sweep due</dt><dd class="hand">March, while in use</dd></div></dl><figcaption>An illustration of the details, not a real certificate.</figcaption></figure>'
       '<h2>What it shows</h2><p>NACS members must issue a NACS Certificate of Chimney Sweeping for every chimney they clean, on the day, and advise when the next sweep is due. HETAS approved sweeps also give you documentation after the sweep.</p>'
       '<h2>What it doesn\'t promise</h2><p>NACS is clear that its certificate is not a guarantee or warranty that the fireplace, appliance or chimney is safe. It records the sweep.</p>'
       '<h2>Why keep it</h2><p>It\'s your proof of when the chimney was last swept. Keep it with your home paperwork, and check whether your home insurer asks for one.</p>')
 guide("guides/chimney-fire-what-to-do.html", "Chimney Fire: What To Do, Step by Step | Sweep & Stove",
       "What to do if your chimney catches fire, from West Sussex Fire & Rescue Service, and how to stop it happening.", "What to do if your chimney catches fire", "Chimney fires",
       '<p class="lede">Always call the fire service, even if the fire seems to be under control. The call is free.</p><ol class="steps">' + "".join(f"<li>{e(x)}</li>" for x in FIRE) + '</ol>'
-      '<h2>Preventing a chimney fire</h2><ul><li>Have the chimney swept as often as your fuel needs (<a href="how-often-should-you-sweep-your-chimney.html">see how often</a>).</li><li>Use a fireguard to catch sparks.</li><li>Put the fire out before you go to bed or leave the house.</li><li>Never block air bricks, vents or flues.</li><li>Fit a carbon monoxide alarm and a smoke alarm.</li></ul>')
-write("guides/index.html", page("guides/index.html", "Chimney & Stove Guides | Sweep & Stove", "Sweep & Stove's guides to chimney sweeping and stoves.",
-      '<div class="wrap prose"><h1>Guides</h1><ul class="guide-list"><li><a href="how-often-should-you-sweep-your-chimney.html">How often should you sweep your chimney?</a></li><li><a href="chimney-sweep-registers-explained.html">Chimney sweep registers, explained</a></li><li><a href="what-is-a-chimney-sweep-certificate.html">What is a chimney sweep certificate?</a></li><li><a href="chimney-fire-what-to-do.html">What to do if your chimney catches fire</a></li></ul></div>'))
+      '<h2>Preventing a chimney fire</h2><ul><li>Have the chimney swept as often as your fuel needs (<a href="how-often-should-you-sweep-your-chimney.html">see how often</a>).</li><li>Use a fireguard to catch sparks.</li><li>Put the fire out before you go to bed or leave the house.</li><li>Never block air bricks, vents or flues.</li><li>Fit a carbon monoxide alarm and a smoke alarm.</li></ul>'
+      f'<h2>How common are they?</h2><p>Fire services in England attended {eng["2025/26"]:,} chimney fires in 2025/26, most of them between October and March. <a href="../chimney-fires-england.html">Figures for every fire and rescue service</a>.</p>')
+emit("guides/index.html", "Chimney & Stove Guides | Sweep & Stove", "Sweep & Stove's guides to chimney sweeping and stoves.",
+     '<div class="wrap prose"><h1>Guides</h1><ul><li><a href="how-often-should-you-sweep-your-chimney.html">How often should you sweep your chimney?</a></li><li><a href="chimney-sweep-registers-explained.html">Chimney sweep registers, explained</a></li><li><a href="what-is-a-chimney-sweep-certificate.html">What is a chimney sweep certificate?</a></li><li><a href="chimney-fire-what-to-do.html">What to do if your chimney catches fire</a></li><li><a href="../chimney-fires-england.html">Chimney fires in England, by fire and rescue service</a></li></ul></div>')
 
-# ---------- about, form, privacy, thanks, 404 ----------
-write("about.html", page("about.html", "How We Check | Sweep & Stove", "How Sweep & Stove checks chimney sweeps and stove fitters.",
-      '<div class="wrap prose"><h1>How we check</h1><p class="lede">We only list sweeps and stove fitters who appear on a recognised register, and we check each listing ourselves.</p>'
-      '<h2>Where the information comes from</h2><p>The register a business is on, and what its register entry says, comes from the register itself on the date shown. Anything else, like the towns covered or services, comes from the register entry or the business.</p>'
-      '<h2>What we never do</h2><ul><li>We never publish a home address. Most sweeps work from home, so we show only the towns they cover.</li><li>We never list a business we haven\'t found on a register.</li><li>No business can pay to change what we say about it.</li></ul>'
-      '<h2>Something wrong?</h2><p>Email rory@sweepandstove.co.uk and we\'ll correct it.</p><h2>Photographs</h2><p>Photos of stoves and fires are free Unsplash photos, not taken at any business we list.</p><ul>' + "".join(f'<li>{e(w)}: {e(who)} on Unsplash</li>' for pid, who, w in UNS.values()) + '</ul></div>'))
-write("list-your-business.html", page("list-your-business.html", "List Your Sweeping or Stove Business Free | Sweep & Stove",
-      "Registered chimney sweeps and stove fitters anywhere in the UK can be listed on Sweep & Stove for free.",
-      '<div class="wrap prose"><h1>List your business, free</h1><p class="lede">If you\'re on a recognised register (HETAS, NACS, APICS or similar), you\'re welcome on Sweep &amp; Stove. It costs nothing.</p>'
-      '<form class="form" name="business-listing" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="business-listing">'
-      '<p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>'
-      '<label for="b">Business name</label><input id="b" name="business" required><label for="n">Your name</label><input id="n" name="name" required autocomplete="name">'
-      '<label for="em">Email</label><input id="em" name="email" type="email" required autocomplete="email"><label for="w">Website</label><input id="w" name="website" type="url" placeholder="https://">'
-      '<label for="r">Register(s) you\'re on</label><input id="r" name="register"><label for="t">Towns you cover</label><input id="t" name="towns">'
-      '<label for="m">Anything else</label><textarea id="m" name="message" rows="4"></textarea>'
-      '<button class="btn ember" type="submit">Send</button><p class="fine">We use these details only to list your business. <a href="privacy.html">Privacy notice</a></p></form></div>'))
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-from legal import privacy_html, terms_html, SITES as _LS
-_L = dict(_LS["sweep-and-stove"])
-write("privacy.html", page("privacy.html", "Privacy Notice | Sweep & Stove", "How Sweep & Stove uses personal information, and your rights.",
-      '<div class="wrap prose">' + privacy_html(**{**_L, "extra": _L.get("extra_privacy", "")}) + '</div>'))
-write("terms.html", page("terms.html", "Terms of Use | Sweep & Stove", "The terms for using Sweep & Stove.",
-      '<div class="wrap prose">' + terms_html(**{**_L, "extra": _L.get("extra_terms", "")}) + '</div>'))
-write("thanks.html", page("thanks.html", "Thank You | Sweep & Stove", "Thanks for getting in touch.", '<div class="wrap prose"><h1>Thank you</h1><p class="lede">We\'ve got your details and will be in touch soon.</p></div>'))
-write("404.html", page("404.html", "Page Not Found | Sweep & Stove", "This page doesn't exist.", '<div class="wrap prose"><h1>We can\'t find that page</h1><p><a class="textlink" href="/">Go to the homepage</a></p></div>'))
-
-# ---------- town pages ----------
-for t in TOWNS:
-    here = [x for x in S if covers(x, t)]
-    body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="{cpage(t)}">{e(cname(t))}</a></li><li aria-current="page">{e(t)}</li></ol></nav>'
-            f'<header class="page-head"><h1>Registered chimney sweeps in {e(t)}</h1><p class="lede">{len(here)} registered sweep{"s" if len(here) != 1 else ""} we\'ve checked {"say they cover" if len(here) != 1 else "says it covers"} {e(t)}. Each is on a recognised register, checked by hand, with the date we checked shown on each listing.</p></header>'
-            f'<div class="cards">{"".join(card(x) for x in here)}</div>'
-            f'<div class="town-grid"><div><h2>How often to sweep in {e(t)}</h2>{chart()}</div><div><h2>Before you book</h2><ul class="tick">' + "".join(f"<li><b>{e(a)}.</b> {e(b)}</li>" for a, b in CHECKS) +
-            f'</ul><p>Can\'t find the right sweep here? Search the registers: ' + ", ".join(f'<a href="{e(r["url"])}" rel="noopener">{e(r["short"])}</a>' for r in REG) + '.</p></div></div></div>')
-    write(TOWN_PAGE[t], page(TOWN_PAGE[t], f"Chimney Sweeps in {t}: Registered & Checked | Sweep & Stove",
-          f"Registered chimney sweeps covering {t}, each checked against HETAS, NACS or APICS, plus how often to sweep for every fuel.", body,
-          [{"@context": "https://schema.org", "@type": "ItemList", "name": f"Registered chimney sweeps in {t}", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["name"]} for i, x in enumerate(here)]}]))
-
-# ---------- one page per sweep ----------
-for x in S:
-    r = next(q for q in REG if q["id"] == x["register"])
-    towns = [t for t in TOWNS if covers(x, t)]
-    others = [q for q in S if q["slug"] != x["slug"] and any(covers(q, t) for t in towns)][:4]
-    body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../{COUNTY_PAGE.get(x["county"], "index.html")}">{e(x["county"] if x["county"] in COUNTY_PAGE else "UK")}</a></li><li aria-current="page">{e(x["name"])}</li></ol></nav>'
-            f'<div class="biz"><div class="biz-main"><span class="badge">{e(r["short"])} member</span><h1>{e(x["name"])}</h1><p class="lede">Covers {e(x["covers"])}.</p>'
-            f'<section class="panel"><h2>Services</h2><ul class="tick">' + "".join(f"<li>{e(v)}</li>" for v in x["services"]) + f'</ul><p class="src">From its <a href="{e(x["source"])}" rel="noopener">{e(r["short"])} register entry</a>, checked {x.get("checked", CHECKED)}.</p>' + (f'<p><a class="btn" href="https://{e(x["website"].removeprefix("https://").removeprefix("http://").rstrip("/"))}/" rel="noopener">Visit {e(x["name"])}\'s website</a></p>' if x.get("website") else "") + '</section>'
-            + (f'<section><h2>Towns</h2><p>' + ", ".join(f'<a href="../{TOWN_PAGE[t]}">{e(t)}</a>' for t in towns) + '</p></section>' if towns else "") +
-            f'<section><h2>Before you book</h2><ul class="tick">' + "".join(f"<li><b>{e(a)}.</b> {e(b)}</li>" for a, b in CHECKS) + '</ul></section></div>'
-            f'<aside class="side">{chart()}</aside></div>'
-            + (f'<section class="block"><h2>Other registered sweeps nearby</h2><div class="cards">' + "".join(card(q, "../") for q in others) + '</div></section>' if others else "") + '</div>')
-    write(f"sweeps/{x['slug']}.html", page(f"sweeps/{x['slug']}.html", f"{x['name']}: {r['short']} Registered Chimney Sweep | Sweep & Stove",
-          f"{x['name']} is a {r['short']} registered chimney sweep covering {x['covers']}. Services, register check and what to ask.", body))
-
-
-# ---------- chimney calendar + dates (added 13 Dec 2026) ----------
-import datetime
-TODAY = datetime.date.today()
+# ---------- calendar ----------
 DT = json.load(open(os.path.join(ROOT, "data", "dates.json"), encoding="utf-8"))["items"]
 live = sorted([x for x in DT if datetime.date.fromisoformat(x["end"]) >= TODAY], key=lambda x: x["start"])
 MONTHS = [("January to February", "Peak burning. If you didn't book in autumn, book now, and book a mid-season sweep if a wood burner is in daily use."),
@@ -277,23 +370,63 @@ MONTHS = [("January to February", "Peak burning. If you didn't book in autumn, b
           ("September", "Chimney Fire Safety Week, run by HETAS with the Fire Kills campaign, usually falls in early September. Bookings start to climb."),
           ("October to November", "Sweeps' busiest months. Book well ahead, ideally before the clocks go back, so the chimney is swept before you light the first fire."),
           ("December", "Book early in the month if you want a fire for Christmas. Many sweeps are fully booked in the last two weeks.")]
-CAL_Q = [("When is the best time to book a chimney sweep?", "HETAS suggests just before the heating season starts and after a long period without use. Summer is usually the easiest time to get a date."),
-         ("When is Chimney Fire Safety Week?", "It usually runs in early September. In 2026 it ran from 7 to 13 September."),
-         ("Can I still burn wood in my stove?", "Yes. In England the rules restrict what can be sold: small bags of firewood must be certified Ready to Burn, with 20% moisture or less. In a smoke control area you must also use an approved appliance or authorised fuel."),
-         ("How do I know if I live in a smoke control area?", "Your district or borough council keeps the map. Search its website for 'smoke control area'.")]
 items = "".join(f'<li class="date-item"><h3>{e(x["title"])}</h3><p class="when">{e(x["when"])}</p><p>{e(x["text"])}</p><p class="src">Source: <a href="{e(x["url"])}" rel="noopener">{e(x["src"])}</a>, checked {e(x["checked"])}.</p></li>' for x in live)
 body = ('<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">When to book</li></ol></nav>'
         '<h1>When to book a chimney sweep</h1><p class="lede">A month-by-month guide to the sweeping year, plus the dates and rule changes that matter if you have an open fire or a stove.</p>'
-        '<h2>The sweeping year</h2><dl class="cal">' + "".join(f'<div><dt>{e(m)}</dt><dd>{e(t)}</dd></div>' for m, t in MONTHS) + '</dl>'
+        f'<h2>The sweeping year</h2><p>Over the last three years, {winter:.0f}% of chimney fires in England happened between October and March, so the months before that matter most.</p><dl class="cal">' + "".join(f'<div><dt>{e(m)}</dt><dd>{e(t)}</dd></div>' for m, t in MONTHS) + '</dl>'
         + (f'<h2>Dates and rules to know</h2><ul class="date-list">{items}</ul>' if live else "")
-        + '<h2>Common questions</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in CAL_Q)
-        + '<h2>Ready to book?</h2><p><a class="btn ember" href="registered-chimney-sweeps-sussex.html">Find a registered sweep</a></p>'
+        + '<h2>Can I still burn wood in my stove?</h2><p>Yes. In England the rules restrict what can be sold: small bags of firewood must be certified Ready to Burn, with 20% moisture or less. In a smoke control area you must also use an approved appliance or authorised fuel. Your district or borough council keeps the smoke control map: search its website for "smoke control area".</p>'
+        '<h2>Ready to book?</h2><p><a class="btn" href="index.html#counties">Find a registered sweep</a></p>'
         f'<p>Also see <a href="guides/how-often-should-you-sweep-your-chimney.html">how often to sweep, by fuel</a> and <a href="guides/chimney-fire-what-to-do.html">what to do in a chimney fire</a>.</p><p class="note">Checked {CHECKED}.</p></div>')
-write("chimney-sweeping-calendar.html", page("chimney-sweeping-calendar.html", "When to Book a Chimney Sweep: Month by Month (UK) | Sweep & Stove",
-      "The best time to book a chimney sweep in the UK, month by month, plus Chimney Fire Safety Week and the Ready to Burn and smoke control rules.", body, [faq_ld(CAL_Q)]))
+emit("chimney-sweeping-calendar.html", "When to Book a Chimney Sweep: Month by Month (UK) | Sweep & Stove",
+     "The best time to book a chimney sweep in the UK, month by month, plus Chimney Fire Safety Week and the Ready to Burn and smoke control rules.", body)
 
-urls = ["", "chimney-sweeping-calendar.html"] + [v for v in COUNTY_PAGE.values()] + [ "guides/", "guides/how-often-should-you-sweep-your-chimney.html", "guides/chimney-sweep-registers-explained.html",
-        "guides/what-is-a-chimney-sweep-certificate.html", "guides/chimney-fire-what-to-do.html", "about.html", "list-your-business.html"] + list(TOWN_PAGE.values()) + [f"sweeps/{x['slug']}.html" for x in S]
-write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}/{u}</loc><lastmod>2026-12-02</lastmod></url>" for u in urls) + "</urlset>\n")
+# ---------- about, form, legal, thanks, 404 ----------
+emit("about.html", "How We Check | Sweep & Stove", "How Sweep & Stove checks chimney sweeps and where its figures come from.",
+     '<div class="wrap prose"><h1>How we check</h1><p class="lede">We only list sweeps and stove fitters who appear on a recognised register, and we read each listing ourselves.</p>'
+     '<h2>Where the information comes from</h2><p>The register a business is on, and what its register entry says, comes from the register itself on the date shown. Anything else, like the towns covered or services, comes from the register entry or the business. When a sweep confirms its details to us in writing, we say so and date it.</p>'
+     '<h2>Figures</h2><p>Chimney fire counts come from the government\'s fire and rescue incident statistics (MHCLG, table FIRE0102). Heating figures come from Census 2021 (ONS, table TS046). Each figure names its source and year where it appears.</p>'
+     '<h2>What we never do</h2><ul><li>We never publish a home address. Most sweeps work from home, so we show only the towns they cover.</li><li>We never list a business we haven\'t found on a register.</li><li>No business can pay to change what we say about it.</li></ul>'
+     '<h2>Something wrong?</h2><p>Email rory@sweepandstove.co.uk and we\'ll correct it.</p></div>')
+emit("list-your-business.html", "List Your Sweeping or Stove Business | Sweep & Stove",
+     "Registered chimney sweeps and stove fitters anywhere in the UK can ask to be listed on Sweep & Stove.",
+     '<div class="wrap prose"><h1>List your business</h1><p class="lede">If you\'re on a recognised register (HETAS, NACS, APICS or similar), you\'re welcome on Sweep &amp; Stove. Tell us your register and the towns you cover, and we\'ll check your entry and add you.</p>'
+     '<form class="form" name="business-listing" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="business-listing">'
+     '<p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>'
+     '<label for="b">Business name</label><input id="b" name="business" required><label for="n">Your name</label><input id="n" name="name" required autocomplete="name">'
+     '<label for="em">Email</label><input id="em" name="email" type="email" required autocomplete="email"><label for="w">Website</label><input id="w" name="website" type="url" placeholder="https://">'
+     '<label for="r">Register(s) you\'re on</label><input id="r" name="register"><label for="t">Towns you cover</label><input id="t" name="towns">'
+     '<label for="m">Anything else</label><textarea id="m" name="message" rows="4"></textarea>'
+     '<button class="btn" type="submit">Send</button><p class="fine">We use these details only to list your business. <a href="privacy.html">Privacy notice</a></p></form></div>')
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from legal import privacy_html, terms_html, SITES as _LS
+_L = dict(_LS["sweep-and-stove"])
+emit("privacy.html", "Privacy Notice | Sweep & Stove", "How Sweep & Stove uses personal information, and your rights.",
+     '<div class="wrap prose">' + privacy_html(**{**_L, "extra": _L.get("extra_privacy", "")}) + '</div>')
+emit("terms.html", "Terms of Use | Sweep & Stove", "The terms for using Sweep & Stove.",
+     '<div class="wrap prose">' + terms_html(**{**_L, "extra": _L.get("extra_terms", "")}) + '</div>')
+emit("thanks.html", "Thank You | Sweep & Stove", "Thanks for getting in touch.", '<div class="wrap prose"><h1>Thank you</h1><p class="lede">We\'ve got your details and will be in touch soon.</p></div>', index=False)
+emit("404.html", "Page Not Found | Sweep & Stove", "This page doesn't exist.", '<div class="wrap prose"><h1>We can\'t find that page</h1><p><a href="/">Go to the homepage</a> or <a href="/#counties">find a sweep by county</a>.</p></div>', index=False)
+
+# ---------- redirects for retired town pages, sitemap, robots ----------
+red = ["# Town pages were retired on 17 Dec 2026: towns are listed on the county page."]
+town_county = {}
+for x in S:
+    for t in towns_of(x) + x.get("towns", []):
+        if t not in COUNTY_WORDS: town_county.setdefault(t, x["county"])
+for t in sorted(set(town_county) | set(ALL_TOWNS)):
+    dest = "/" + (hub_of(town_county.get(t, "")) or "")
+    slug = f"chimney-sweeps-{slugify(t)}"
+    red += [f"/{slug}.html {dest} 301", f"/{slug} {dest} 301"]
+extra = os.path.join(ROOT, "data", "retired_urls.txt")
+if os.path.exists(extra):
+    for line in open(extra, encoding="utf-8"):
+        line = line.strip()
+        if line and not line.startswith("#") and line not in red: red.append(line)
+write("_redirects", "\n".join(red) + "\n")
+for p in os.listdir(SITE):
+    if p.startswith("chimney-sweeps-") and p.endswith(".html"): os.remove(os.path.join(SITE, p))
+urls = [("" if p == "index.html" else p.replace("guides/index.html", "guides/")) for p in INDEXED if p not in ("privacy.html", "terms.html")]
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}/{u}</loc><lastmod>{LAST_ISO}</lastmod></url>" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-print("built:", len(S), "sweeps")
+print("built:", len(S), "sweeps;", len(HUB), "county pages;", len(INDEXED), "indexed pages")

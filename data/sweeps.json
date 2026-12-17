@@ -1044,5 +1044,5 @@
    "checked": "17 December 2026"
   }
  ],
- "_note": "sweeps: add sweeps anywhere in the UK. Fields: name, register (a register id), county (a county or region used for grouping, e.g. 'Sussex', 'Kent', 'Surrey', 'Devon', 'Greater Manchester'; Sussex stays 'Sussex'), covers (their words), towns (town names they cover), services, source (register entry URL), website. A county gets its own page once it has 3 sweeps; every town listed gets a town page."
+ "_note": "sweeps: add sweeps anywhere in the UK, only after reading their entry on a recognised register yourself. Fields: name, register (a register id), county (grouping, e.g. 'Sussex', 'Kent', 'Devon'; Sussex stays 'Sussex'), covers (their words), towns, services, source (register entry URL), website, checked (date). Add \"confirmed\": \"<date>\" ONLY when the sweep has confirmed its details to us in writing: that is what lets its own page be indexed. A county gets its own page once it has 3 sweeps. There are no town pages (retired 17 Dec 2026); towns are listed on the county page."
 }

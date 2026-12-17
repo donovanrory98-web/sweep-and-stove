@@ -1,0 +1,319 @@
+code,name,county,region,bus_total_to_sep26,fy24_25,fy25_26,households21,gas,oil,lpg,elec,wood,solid,renew,none
+E06000047,County Durham,,North East,763,178,232,234760,80.2,2.4,0.6,3.1,0.2,0.9,0.2,0.6
+E06000005,Darlington,,North East,146,50,41,48918,81.4,1.4,0.6,5.9,0.1,0.1,0.2,1.0
+E06000001,Hartlepool,,North East,96,22,34,40930,82.2,0.3,0.4,4.6,0.0,0.1,0.1,0.8
+E06000002,Middlesbrough,,North East,101,21,35,60262,80.3,0.1,0.5,5.9,0.0,0.0,0.1,1.2
+E06000057,Northumberland,,North East,772,196,245,146922,70.8,7.5,1.8,4.5,0.5,1.1,0.7,0.8
+E06000003,Redcar and Cleveland,,North East,132,34,44,61638,82.1,1.0,0.6,4.2,0.1,0.3,0.2,0.9
+E06000004,Stockton-on-Tees,,North East,172,55,53,83757,82.9,0.5,0.5,4.5,0.0,0.1,0.1,0.8
+E08000037,Gateshead,Tyne and Wear,North East,135,28,54,88999,80.5,0.2,0.3,6.3,0.0,0.2,0.1,0.9
+E08000021,Newcastle upon Tyne,Tyne and Wear,North East,300,65,100,122797,74.8,0.1,0.4,10.1,0.0,0.0,0.1,1.2
+E08000022,North Tyneside,Tyne and Wear,North East,179,50,62,96234,83.1,0.1,0.3,5.3,0.0,0.0,0.1,0.8
+E08000023,South Tyneside,Tyne and Wear,North East,53,15,15,68286,82.4,0.1,0.3,3.6,0.0,0.1,0.1,0.7
+E08000024,Sunderland,Tyne and Wear,North East,150,36,62,122177,79.9,0.1,0.3,4.8,0.0,0.2,0.2,0.7
+E06000008,Blackburn with Darwen,,North West,97,[c2],31,58766,80.8,0.5,0.5,4.4,0.0,0.1,0.1,1.7
+E06000009,Blackpool,,North West,176,[c2],25,64794,78.2,0.1,0.3,9.4,0.1,0.0,0.0,2.3
+E06000049,Cheshire East,,North West,892,245,279,174856,76.9,4.3,1.7,5.6,0.1,0.2,0.4,1.0
+E06000050,Cheshire West and Chester,,North West,751,196,226,155156,78.0,3.5,1.5,5.6,0.1,0.2,0.3,1.0
+E06000063,Cumberland,,North West,448,130,135,125428,72.1,6.0,1.6,5.3,0.5,0.7,0.5,1.4
+E06000006,Halton,,North West,84,25,25,55951,84.3,0.2,0.4,4.5,0.0,0.1,0.1,1.4
+E06000007,Warrington,,North West,224,70,68,90536,83.9,0.5,0.5,5.3,0.0,0.1,0.1,1.1
+E06000064,Westmorland and Furness,,North West,873,269,260,103527,64.2,9.6,2.1,6.4,0.8,0.8,0.9,2.2
+E08000001,Bolton,Greater Manchester,North West,177,47,43,118789,81.0,0.2,0.3,6.8,0.0,0.1,0.1,1.5
+E08000002,Bury,Greater Manchester,North West,156,40,58,80694,83.1,0.2,0.3,6.1,0.0,0.0,0.1,1.3
+E08000003,Manchester,Greater Manchester,North West,357,103,111,214735,67.0,0.1,0.5,18.3,0.0,0.0,0.2,2.3
+E08000004,Oldham,Greater Manchester,North West,118,29,30,93139,80.7,0.3,0.5,5.2,0.0,0.0,0.1,1.2
+E08000005,Rochdale,Greater Manchester,North West,142,40,39,90225,81.5,0.3,0.5,5.6,0.1,0.0,0.1,1.3
+E08000006,Salford,Greater Manchester,North West,166,45,62,115116,69.4,0.1,0.4,18.1,0.0,0.1,0.3,1.7
+E08000007,Stockport,Greater Manchester,North West,300,79,92,126649,82.1,0.2,0.3,6.8,0.1,0.0,0.2,1.2
+E08000008,Tameside,Greater Manchester,North West,118,31,41,99524,82.0,0.2,0.3,5.7,0.0,0.0,0.1,1.5
+E08000009,Trafford,Greater Manchester,North West,265,53,96,96267,81.9,0.1,0.2,7.9,0.0,0.0,0.1,1.2
+E08000010,Wigan,Greater Manchester,North West,194,67,68,143102,83.9,0.2,0.4,5.2,0.0,0.2,0.1,1.0
+E07000117,Burnley,Lancashire,North West,37,15,8,39872,81.8,0.4,0.4,4.4,0.0,0.2,0.1,1.7
+E07000118,Chorley,Lancashire,North West,217,60,68,50128,81.3,1.2,0.5,4.5,0.1,0.2,0.3,1.2
+E07000119,Fylde,Lancashire,North West,103,23,24,37607,78.1,1.2,1.0,9.8,0.1,0.1,0.2,1.2
+E07000120,Hyndburn,Lancashire,North West,44,15,13,34792,82.7,0.3,0.5,3.7,0.1,0.2,0.1,1.9
+E07000121,Lancaster,Lancashire,North West,220,67,83,59976,76.3,2.4,1.2,7.5,0.2,0.1,0.2,1.9
+E07000122,Pendle,Lancashire,North West,75,23,20,38067,80.2,1.5,0.8,3.2,0.1,0.2,0.2,2.2
+E07000123,Preston,Lancashire,North West,177,43,45,59609,77.3,1.2,0.6,8.1,0.2,0.1,0.3,1.7
+E07000124,Ribble Valley,Lancashire,North West,161,36,54,26747,71.9,7.1,2.6,4.0,0.3,0.4,0.7,1.1
+E07000125,Rossendale,Lancashire,North West,84,22,22,30562,82.7,0.8,0.5,3.8,0.1,0.2,0.2,1.1
+E07000126,South Ribble,Lancashire,North West,175,43,62,48586,84.0,0.8,0.7,4.1,0.1,0.1,0.2,1.3
+E07000127,West Lancashire,Lancashire,North West,180,41,79,48533,78.4,3.3,2.3,4.5,0.2,0.3,0.3,0.9
+E07000128,Wyre,Lancashire,North West,146,36,51,50767,79.2,2.4,1.6,5.6,0.2,0.2,0.2,1.2
+E08000011,Knowsley,Merseyside,North West,75,20,21,66073,83.4,0.2,0.9,4.2,0.2,0.1,0.2,1.5
+E08000012,Liverpool,Merseyside,North West,184,56,67,207491,77.8,0.1,0.5,9.8,0.0,0.0,0.1,2.3
+E08000014,Sefton,Merseyside,North West,185,51,58,123075,83.6,0.2,0.5,5.4,0.0,0.0,0.1,1.6
+E08000013,St. Helens,Merseyside,North West,118,40,36,81011,84.9,0.2,0.4,3.7,0.0,0.1,0.1,1.2
+E08000015,Wirral,Merseyside,North West,257,65,93,143253,84.3,0.2,0.3,4.8,0.0,0.0,0.1,1.5
+E06000011,East Riding of Yorkshire,,Yorkshire and the Humber,844,242,235,152070,75.0,5.8,1.6,4.9,0.4,0.6,0.7,1.0
+E06000010,"Kingston upon Hull, City of",,Yorkshire and the Humber,121,37,35,115471,80.1,0.0,0.5,7.1,0.0,0.0,0.1,1.8
+E06000012,North East Lincolnshire,,Yorkshire and the Humber,220,64,73,69826,83.7,0.6,0.4,4.3,0.1,0.1,0.2,1.5
+E06000013,North Lincolnshire,,Yorkshire and the Humber,370,89,91,73175,78.9,4.5,1.2,3.5,0.2,0.8,0.5,0.7
+E06000065,North Yorkshire,,Yorkshire and the Humber,2310,590,656,274381,63.7,11.9,2.4,6.4,0.6,0.8,1.1,1.3
+E06000014,York,,Yorkshire and the Humber,443,116,132,85460,78.4,1.1,0.6,9.1,0.1,0.1,0.3,1.2
+E08000038,Barnsley,South Yorkshire,Yorkshire and the Humber,306,71,117,108054,82.1,0.7,0.6,3.4,0.1,0.9,0.4,0.7
+E08000017,Doncaster,South Yorkshire,Yorkshire and the Humber,413,118,125,133481,82.3,0.9,1.0,3.8,0.1,0.7,0.2,0.8
+E08000018,Rotherham,South Yorkshire,Yorkshire and the Humber,313,94,94,113925,82.8,0.5,0.5,3.3,0.1,0.5,0.2,0.8
+E08000039,Sheffield,South Yorkshire,Yorkshire and the Humber,706,227,191,231950,79.2,0.2,0.4,7.3,0.0,0.1,0.2,1.4
+E08000032,Bradford,West Yorkshire,Yorkshire and the Humber,623,113,158,209866,78.4,0.3,0.5,7.2,0.1,0.1,0.1,2.2
+E08000033,Calderdale,West Yorkshire,Yorkshire and the Humber,339,76,96,90479,77.9,0.9,0.6,6.5,0.1,0.2,0.3,2.1
+E08000034,Kirklees,West Yorkshire,Yorkshire and the Humber,572,155,171,177988,80.8,0.4,0.5,5.2,0.1,0.1,0.2,2.0
+E08000035,Leeds,West Yorkshire,Yorkshire and the Humber,889,241,268,341468,76.7,0.2,0.4,10.7,0.0,0.1,0.2,2.2
+E08000036,Wakefield,West Yorkshire,Yorkshire and the Humber,420,105,137,153075,81.7,0.4,0.4,5.2,0.1,0.6,0.2,1.0
+E06000015,Derby,,East Midlands,275,80,99,105652,81.3,0.0,0.4,7.1,0.0,0.0,0.1,1.7
+E06000016,Leicester,,East Midlands,189,36,54,127385,74.0,0.0,0.5,11.0,0.0,0.0,0.1,1.9
+E06000061,North Northamptonshire,,East Midlands,580,159,180,148918,79.5,2.5,0.8,5.7,0.1,0.1,0.4,1.1
+E06000018,Nottingham,,East Midlands,242,40,74,124745,72.8,0.1,0.7,11.0,0.0,0.1,0.2,1.6
+E06000017,Rutland,,East Midlands,129,27,45,16693,69.9,9.1,1.4,5.9,0.2,0.3,1.0,0.7
+E06000062,West Northamptonshire,,East Midlands,839,219,253,172640,72.9,5.0,1.0,8.2,0.1,0.1,0.7,1.3
+E07000032,Amber Valley,Derbyshire,East Midlands,270,69,104,56278,80.9,1.5,0.7,4.5,0.2,0.5,0.2,1.0
+E07000033,Bolsover,Derbyshire,East Midlands,143,44,43,35262,83.1,1.0,0.6,3.0,0.1,1.6,0.2,0.6
+E07000034,Chesterfield,Derbyshire,East Midlands,137,35,49,48057,84.4,0.2,0.3,4.3,0.0,0.6,0.2,0.8
+E07000035,Derbyshire Dales,Derbyshire,East Midlands,359,99,114,32283,65.6,10.3,2.0,4.4,0.6,0.8,0.9,1.2
+E07000036,Erewash,Derbyshire,East Midlands,142,42,50,50335,83.6,0.3,0.3,4.8,0.1,0.2,0.2,1.4
+E07000037,High Peak,Derbyshire,East Midlands,210,61,66,40774,79.2,1.8,0.8,4.8,0.2,0.3,0.2,1.1
+E07000038,North East Derbyshire,Derbyshire,East Midlands,229,58,72,45986,83.2,1.6,1.0,2.3,0.2,1.1,0.3,0.6
+E07000039,South Derbyshire,Derbyshire,East Midlands,250,88,64,45244,79.4,3.4,1.4,4.1,0.2,0.6,0.4,0.8
+E07000129,Blaby,Leicestershire,East Midlands,148,50,41,42575,85.4,0.6,0.5,3.7,0.1,0.1,0.2,0.7
+E07000130,Charnwood,Leicestershire,East Midlands,276,73,95,73785,83.3,0.6,0.6,4.9,0.1,0.1,0.2,1.0
+E07000131,Harborough,Leicestershire,East Midlands,289,78,101,40413,74.8,6.4,1.3,5.7,0.2,0.1,0.9,0.7
+E07000132,Hinckley and Bosworth,Leicestershire,East Midlands,217,63,80,49443,80.4,2.6,0.9,5.2,0.1,0.3,0.4,0.9
+E07000133,Melton,Leicestershire,East Midlands,183,43,61,22599,70.4,9.5,1.0,5.2,0.2,0.3,0.7,1.2
+E07000134,North West Leicestershire,Leicestershire,East Midlands,238,73,85,44972,76.7,3.8,1.8,5.2,0.2,1.0,0.8,0.8
+E07000135,Oadby and Wigston,Leicestershire,East Midlands,47,13,17,22622,85.6,0.1,0.3,4.4,0.0,0.0,0.1,1.0
+E07000136,Boston,Lincolnshire,East Midlands,113,23,27,29404,67.1,10.8,1.7,7.9,0.3,0.6,0.6,1.1
+E07000137,East Lindsey,Lincolnshire,East Midlands,630,153,149,64755,52.8,19.3,3.7,8.7,0.6,0.9,1.2,1.3
+E07000138,Lincoln,Lincolnshire,East Midlands,119,36,34,42507,80.7,0.1,0.5,8.2,0.0,0.0,0.2,1.2
+E07000139,North Kesteven,Lincolnshire,East Midlands,412,103,151,50990,67.4,12.8,1.6,5.3,0.3,1.2,1.1,0.7
+E07000140,South Holland,Lincolnshire,East Midlands,217,51,62,40702,63.3,14.1,2.1,6.7,0.2,1.0,1.0,1.0
+E07000141,South Kesteven,Lincolnshire,East Midlands,386,108,111,62850,68.1,10.2,1.7,7.5,0.2,0.5,0.7,1.0
+E07000142,West Lindsey,Lincolnshire,East Midlands,406,104,116,42346,66.0,12.8,2.8,4.6,0.4,0.7,1.1,0.9
+E07000170,Ashfield,Nottinghamshire,East Midlands,165,55,50,54510,83.7,0.5,0.4,3.6,0.1,0.8,0.2,0.7
+E07000171,Bassetlaw,Nottinghamshire,East Midlands,383,102,124,51458,71.5,8.3,1.9,4.6,0.3,1.6,0.9,0.8
+E07000172,Broxtowe,Nottinghamshire,East Midlands,189,53,75,48362,84.2,0.1,0.3,5.1,0.1,0.2,0.1,1.0
+E07000173,Gedling,Nottinghamshire,East Midlands,192,50,54,51553,82.9,0.5,0.5,6.0,0.1,0.2,0.2,0.8
+E07000174,Mansfield,Nottinghamshire,East Midlands,102,23,38,48030,84.3,0.3,0.5,3.5,0.0,1.0,0.2,0.7
+E07000175,Newark and Sherwood,Nottinghamshire,East Midlands,389,124,98,53333,74.5,7.0,1.2,4.4,0.2,0.9,0.8,0.8
+E07000176,Rushcliffe,Nottinghamshire,East Midlands,331,85,111,49885,81.6,2.9,0.9,4.4,0.1,0.2,0.5,0.7
+E06000019,"Herefordshire, County of",,West Midlands,754,168,221,82827,53.7,16.2,3.5,8.1,0.8,0.4,1.2,1.9
+E06000051,Shropshire,,West Midlands,1078,284,302,139578,57.7,15.0,3.3,7.1,0.7,0.5,1.2,1.4
+E06000021,Stoke-on-Trent,,West Midlands,152,51,40,110398,81.7,0.1,0.4,6.1,0.0,0.2,0.1,1.3
+E06000020,Telford and Wrekin,,West Midlands,211,63,77,76511,81.0,1.6,0.8,4.3,0.1,0.2,0.2,0.9
+E07000192,Cannock Chase,Staffordshire,West Midlands,70,12,31,43456,83.0,0.2,0.3,6.2,0.0,0.3,0.1,1.0
+E07000193,East Staffordshire,Staffordshire,West Midlands,233,58,70,51293,74.7,4.7,1.4,6.6,0.2,0.3,0.5,1.6
+E07000194,Lichfield,Staffordshire,West Midlands,186,48,62,45631,78.8,2.9,1.7,5.7,0.1,0.2,0.3,0.9
+E07000195,Newcastle-under-Lyme,Staffordshire,West Midlands,174,49,52,53425,81.1,1.9,0.8,4.8,0.1,0.3,0.3,0.9
+E07000196,South Staffordshire,Staffordshire,West Midlands,156,40,45,46124,79.2,3.3,2.7,3.6,0.1,0.2,0.3,0.9
+E07000197,Stafford,Staffordshire,West Midlands,288,74,97,60049,74.3,6.0,2.2,5.6,0.2,0.3,0.5,0.9
+E07000198,Staffordshire Moorlands,Staffordshire,West Midlands,184,52,49,42354,72.8,7.6,1.6,3.8,0.4,0.9,0.4,1.0
+E07000199,Tamworth,Staffordshire,West Midlands,60,20,16,32895,82.9,0.1,0.4,6.9,0.0,0.1,0.0,1.1
+E07000218,North Warwickshire,Warwickshire,West Midlands,90,28,23,27578,76.1,3.1,1.6,6.6,0.2,0.8,0.3,1.0
+E07000219,Nuneaton and Bedworth,Warwickshire,West Midlands,106,41,35,56585,82.3,0.2,0.4,6.4,0.0,0.2,0.1,1.1
+E07000220,Rugby,Warwickshire,West Midlands,210,61,80,47010,79.1,1.8,0.7,7.5,0.1,0.1,0.5,0.9
+E07000221,Stratford-on-Avon,Warwickshire,West Midlands,514,129,162,59462,59.8,12.3,4.3,9.0,0.3,0.4,1.4,1.0
+E07000222,Warwick,Warwickshire,West Midlands,309,81,123,62623,75.0,2.5,1.0,10.5,0.2,0.0,0.4,1.2
+E08000025,Birmingham,West Midlands (met county),West Midlands,530,115,125,423455,74.2,0.1,0.5,11.7,0.0,0.0,0.1,2.4
+E08000026,Coventry,West Midlands (met county),West Midlands,209,59,85,134140,79.5,0.1,0.4,8.5,0.0,0.0,0.1,1.9
+E08000027,Dudley,West Midlands (met county),West Midlands,126,32,48,137065,82.5,0.0,0.3,6.4,0.0,0.0,0.0,1.6
+E08000028,Sandwell,West Midlands (met county),West Midlands,137,41,36,130246,78.7,0.0,0.5,8.0,0.0,0.0,0.1,1.8
+E08000029,Solihull,West Midlands (met county),West Midlands,195,49,62,89482,81.4,0.8,0.7,6.3,0.3,0.0,0.2,1.1
+E08000030,Walsall,West Midlands (met county),West Midlands,111,29,30,112226,79.8,0.1,0.5,7.8,0.0,0.0,0.1,1.5
+E08000031,Wolverhampton,West Midlands (met county),West Midlands,95,17,23,105142,76.5,0.1,0.4,10.0,0.0,0.1,0.1,1.8
+E07000234,Bromsgrove,Worcestershire,West Midlands,140,49,45,41265,80.1,2.2,1.6,4.9,0.1,0.1,0.3,0.9
+E07000235,Malvern Hills,Worcestershire,West Midlands,308,85,113,34891,56.3,15.1,5.5,6.7,0.6,0.4,1.4,1.2
+E07000236,Redditch,Worcestershire,West Midlands,58,15,24,36377,83.6,0.4,0.4,5.0,0.0,0.0,0.1,1.0
+E07000237,Worcester,Worcestershire,West Midlands,114,43,27,44722,79.5,0.2,0.3,9.7,0.0,0.0,0.1,1.6
+E07000238,Wychavon,Worcestershire,West Midlands,380,111,116,57357,65.7,9.0,4.5,7.1,0.2,0.3,0.7,1.0
+E07000239,Wyre Forest,Worcestershire,West Midlands,94,21,28,45321,75.4,2.4,2.7,6.4,0.2,0.2,0.2,1.5
+E06000055,Bedford,,East of England,297,89,100,74951,72.6,4.0,1.3,10.2,0.1,0.1,0.5,1.2
+E06000056,Central Bedfordshire,,East of England,543,159,174,120755,77.9,3.3,1.1,6.8,0.1,0.1,0.5,1.0
+E06000032,Luton,,East of England,88,21,37,78941,75.1,0.1,0.7,11.5,0.0,0.0,0.1,1.8
+E06000031,Peterborough,,East of England,272,68,98,84533,76.7,2.1,1.2,7.9,0.0,0.1,0.3,1.2
+E06000033,Southend-on-Sea,,East of England,72,21,19,78341,78.4,0.0,0.3,10.1,0.0,0.0,0.1,1.4
+E06000034,Thurrock,,East of England,64,23,26,66379,74.8,0.2,0.6,13.6,0.0,0.0,0.1,1.8
+E07000008,Cambridge,Cambridgeshire,East of England,418,111,142,52472,75.1,0.2,0.4,11.6,0.0,0.0,0.3,1.6
+E07000009,East Cambridgeshire,Cambridgeshire,East of England,386,100,126,37205,61.8,16.4,1.5,8.2,0.2,0.3,1.3,0.8
+E07000010,Fenland,Cambridgeshire,East of England,215,49,66,44083,68.0,10.3,2.0,8.0,0.2,0.3,1.1,1.1
+E07000011,Huntingdonshire,Cambridgeshire,East of England,540,143,181,76881,73.6,6.9,1.1,7.2,0.1,0.2,0.6,1.0
+E07000012,South Cambridgeshire,Cambridgeshire,East of England,1116,295,336,67000,63.5,14.5,1.6,8.0,0.2,0.2,1.6,0.8
+E07000066,Basildon,Essex,East of England,131,36,41,76361,79.0,0.2,0.6,9.0,0.0,0.0,0.1,1.1
+E07000067,Braintree,Essex,East of England,277,80,80,64987,65.9,10.8,0.8,10.5,0.2,0.1,0.5,1.1
+E07000068,Brentwood,Essex,East of England,107,24,32,32343,80.1,1.3,0.5,7.8,0.1,0.0,0.2,1.0
+E07000069,Castle Point,Essex,East of England,62,18,16,37390,82.2,0.1,0.9,7.0,0.0,0.0,0.1,1.1
+E07000070,Chelmsford,Essex,East of England,382,102,139,75405,71.8,5.3,1.5,10.4,0.1,0.1,0.4,1.2
+E07000071,Colchester,Essex,East of England,351,103,124,79711,69.9,6.2,0.6,11.7,0.1,0.1,0.4,1.1
+E07000072,Epping Forest,Essex,East of England,180,49,68,54558,75.8,3.4,1.9,7.7,0.1,0.1,0.4,1.2
+E07000073,Harlow,Essex,East of England,48,6,25,37857,79.5,0.2,0.5,8.0,0.0,0.0,0.1,1.1
+E07000074,Maldon,Essex,East of England,211,52,75,27900,54.8,19.8,2.4,9.2,0.2,0.3,1.2,1.3
+E07000075,Rochford,Essex,East of England,70,19,25,35556,81.1,1.0,1.7,5.9,0.1,0.1,0.1,0.8
+E07000076,Tendring,Essex,East of England,223,72,67,67450,72.3,4.7,1.3,9.9,0.1,0.1,0.5,1.4
+E07000077,Uttlesford,Essex,East of England,336,100,116,36957,61.5,16.3,1.5,6.9,0.2,0.1,1.2,0.9
+E07000095,Broxbourne,Hertfordshire,East of England,65,23,21,39852,76.8,0.2,0.5,11.6,0.0,0.0,0.1,1.5
+E07000096,Dacorum,Hertfordshire,East of England,306,76,108,63408,78.8,1.4,0.7,8.2,0.1,0.1,0.3,1.0
+E07000242,East Hertfordshire,Hertfordshire,East of England,365,91,129,62017,71.3,5.5,1.0,11.0,0.1,0.1,0.5,1.1
+E07000098,Hertsmere,Hertfordshire,East of England,98,33,24,42682,79.9,0.4,0.6,8.8,0.0,0.0,0.1,1.0
+E07000099,North Hertfordshire,Hertfordshire,East of England,327,98,83,56734,73.6,4.1,1.1,10.1,0.1,0.1,0.6,1.0
+E07000240,St Albans,Hertfordshire,East of England,369,101,131,58993,81.5,0.7,0.5,7.8,0.1,0.0,0.2,0.8
+E07000243,Stevenage,Hertfordshire,East of England,63,21,26,36512,79.4,0.1,0.5,8.6,0.0,0.0,0.1,0.9
+E07000102,Three Rivers,Hertfordshire,East of England,146,41,56,36858,81.4,0.6,0.5,7.4,0.0,0.0,0.2,0.9
+E07000103,Watford,Hertfordshire,East of England,66,22,21,39634,73.8,0.1,0.5,13.9,0.0,0.0,0.1,1.8
+E07000241,Welwyn Hatfield,Hertfordshire,East of England,182,53,60,46208,78.8,0.9,0.8,8.5,0.0,0.0,0.1,0.9
+E07000143,Breckland,Norfolk,East of England,397,96,129,60359,49.5,23.7,1.5,9.6,0.5,0.3,2.1,1.0
+E07000144,Broadland,Norfolk,East of England,380,89,141,57759,69.2,11.1,1.2,6.2,0.3,0.2,1.1,0.8
+E07000145,Great Yarmouth,Norfolk,East of England,156,30,57,44544,63.2,12.3,1.8,9.7,0.2,0.2,0.7,1.9
+E07000146,King's Lynn and West Norfolk,Norfolk,East of England,463,122,165,67467,45.4,25.1,2.4,12.0,0.4,0.5,2.1,1.2
+E07000147,North Norfolk,Norfolk,East of England,469,103,157,48378,44.0,24.6,2.4,11.4,0.6,0.6,1.6,1.6
+E07000148,Norwich,Norfolk,East of England,157,42,62,64459,75.7,0.2,0.5,10.6,0.0,0.0,0.2,1.5
+E07000149,South Norfolk,Norfolk,East of England,612,179,198,61381,50.3,24.2,1.4,8.6,0.5,0.3,2.1,1.1
+E07000200,Babergh,Suffolk,East of England,327,80,102,40199,55.1,19.6,1.5,8.9,0.3,0.2,1.6,1.1
+E07000244,East Suffolk,Suffolk,East of England,780,177,268,110746,67.6,8.7,1.2,8.6,0.3,0.2,1.0,1.4
+E07000202,Ipswich,Suffolk,East of England,100,29,33,59507,75.0,0.2,0.4,13.8,0.0,0.0,0.2,1.7
+E07000203,Mid Suffolk,Suffolk,East of England,457,125,148,44339,42.1,30.3,2.1,9.0,0.4,0.2,2.4,1.0
+E07000245,West Suffolk,Suffolk,East of England,435,114,144,78746,58.8,16.6,1.4,10.7,0.2,0.2,1.0,1.1
+E09000007,Camden,Inner London,London,154,41,42,92760,63.1,0.3,0.8,12.6,0.0,0.0,0.2,2.8
+E09000001,City of London,Inner London,London,0,0,0,4915,26.9,0.3,0.6,39.4,0.0,0.0,0.2,3.7
+E09000012,Hackney,Inner London,London,178,46,60,106081,65.9,0.1,0.7,14.4,0.0,0.0,0.3,2.7
+E09000013,Hammersmith and Fulham,Inner London,London,80,20,28,81244,68.8,0.2,0.7,12.4,0.0,0.0,0.2,2.5
+E09000014,Haringey,Inner London,London,260,62,73,105091,72.8,0.1,0.6,10.8,0.0,0.0,0.1,2.3
+E09000019,Islington,Inner London,London,135,36,44,96497,66.5,0.1,0.9,13.8,0.0,0.0,0.2,2.4
+E09000020,Kensington and Chelsea,Inner London,London,50,8,21,66884,63.4,0.5,0.8,14.1,0.0,0.0,0.1,3.4
+E09000022,Lambeth,Inner London,London,196,48,71,134688,69.1,0.1,0.7,11.6,0.0,0.0,0.2,2.6
+E09000023,Lewisham,Inner London,London,290,90,76,122391,71.5,0.1,0.5,11.8,0.0,0.0,0.2,2.4
+E09000025,Newham,Inner London,London,89,21,32,115505,63.8,0.1,0.7,15.6,0.0,0.0,0.2,2.5
+E09000028,Southwark,Inner London,London,226,48,91,130818,56.1,0.1,0.9,17.7,0.0,0.0,0.3,3.1
+E09000030,Tower Hamlets,Inner London,London,53,18,20,120539,48.4,0.2,0.7,28.1,0.0,0.0,0.3,3.1
+E09000032,Wandsworth,Inner London,London,192,55,65,137393,69.7,0.1,0.5,13.3,0.0,0.0,0.2,2.1
+E09000033,Westminster,Inner London,London,43,10,10,94815,56.2,0.5,0.8,18.5,0.0,0.0,0.2,3.9
+E09000002,Barking and Dagenham,Outer London,London,41,16,7,73902,71.1,0.1,0.6,12.4,0.0,0.0,0.2,2.2
+E09000003,Barnet,Outer London,London,263,67,74,148919,72.8,0.1,0.6,12.9,0.0,0.0,0.1,1.9
+E09000004,Bexley,Outer London,London,113,41,35,95300,79.4,0.1,0.4,8.9,0.0,0.0,0.1,1.7
+E09000005,Brent,Outer London,London,173,44,55,118608,69.5,0.1,0.7,13.4,0.0,0.0,0.2,2.2
+E09000006,Bromley,Outer London,London,372,88,139,135827,82.2,0.2,0.4,6.8,0.0,0.0,0.1,1.3
+E09000008,Croydon,Outer London,London,260,84,87,152945,74.7,0.1,0.6,10.4,0.0,0.0,0.1,2.0
+E09000009,Ealing,Outer London,London,209,49,74,133659,73.1,0.1,0.6,11.6,0.0,0.0,0.2,2.1
+E09000010,Enfield,Outer London,London,159,44,47,120923,72.4,0.1,0.6,13.0,0.0,0.0,0.1,2.1
+E09000011,Greenwich,Outer London,London,161,41,62,114052,66.3,0.1,0.6,13.0,0.0,0.0,0.3,2.1
+E09000015,Harrow,Outer London,London,190,54,65,89636,78.3,0.1,0.6,8.9,0.0,0.0,0.1,1.4
+E09000016,Havering,Outer London,London,109,32,35,101275,81.3,0.1,0.4,7.1,0.0,0.0,0.1,1.4
+E09000017,Hillingdon,Outer London,London,181,54,62,109229,75.8,0.1,0.6,11.0,0.0,0.0,0.2,1.6
+E09000018,Hounslow,Outer London,London,134,30,36,102961,67.8,0.1,0.7,15.1,0.0,0.0,0.1,2.2
+E09000021,Kingston upon Thames,Outer London,London,177,54,62,65628,78.1,0.1,0.4,10.7,0.0,0.0,0.2,1.8
+E09000024,Merton,Outer London,London,180,60,54,81729,77.6,0.1,0.5,9.8,0.0,0.0,0.2,2.0
+E09000026,Redbridge,Outer London,London,124,31,39,103713,77.1,0.1,0.5,10.0,0.0,0.0,0.1,2.1
+E09000027,Richmond upon Thames,Outer London,London,258,65,89,80707,80.5,0.1,0.3,7.7,0.0,0.0,0.2,1.5
+E09000029,Sutton,Outer London,London,152,51,53,82347,75.4,0.0,0.4,12.7,0.0,0.0,0.2,1.8
+E09000031,Waltham Forest,Outer London,London,217,51,74,102901,75.6,0.1,0.5,9.5,0.0,0.0,0.1,2.1
+E06000036,Bracknell Forest,,South East,170,45,68,50244,78.3,0.5,0.7,10.4,0.0,0.0,0.3,0.9
+E06000043,Brighton and Hove,,South East,420,93,130,121402,75.3,0.2,0.3,11.9,0.0,0.0,0.2,2.3
+E06000060,Buckinghamshire,,South East,1427,380,443,220328,73.5,5.3,1.5,8.1,0.1,0.1,0.6,0.9
+E06000046,Isle of Wight,,South East,232,58,75,64769,71.0,2.6,1.4,10.7,0.3,0.2,0.7,2.3
+E06000035,Medway,,South East,192,46,69,111453,80.5,0.5,0.8,6.7,0.0,0.1,0.1,1.7
+E06000042,Milton Keynes,,South East,446,136,169,113100,77.5,0.9,0.8,8.3,0.0,0.0,0.2,1.1
+E06000044,Portsmouth,,South East,84,28,29,86155,75.8,0.0,0.3,11.5,0.0,0.0,0.1,2.4
+E06000038,Reading,,South East,179,53,58,67683,71.9,0.1,0.7,15.7,0.0,0.0,0.2,2.1
+E06000039,Slough,,South East,84,26,15,52423,72.4,0.1,0.7,15.2,0.0,0.0,0.1,2.0
+E06000045,Southampton,,South East,189,48,69,102289,66.2,0.1,0.4,21.0,0.0,0.0,0.3,2.2
+E06000037,West Berkshire,,South East,529,135,176,66658,61.2,12.0,1.8,12.0,0.2,0.4,1.1,1.0
+E06000040,Windsor and Maidenhead,,South East,327,95,94,60929,77.2,2.1,1.1,8.9,0.1,0.0,0.3,1.1
+E06000041,Wokingham,,South East,440,133,165,69166,82.2,1.1,0.9,6.3,0.0,0.0,0.3,0.7
+E07000061,Eastbourne,East Sussex,South East,80,20,32,45610,76.3,0.1,0.4,12.8,0.0,0.0,0.1,1.7
+E07000062,Hastings,East Sussex,South East,80,23,29,40452,77.0,0.1,0.4,10.5,0.1,0.0,0.1,2.2
+E07000063,Lewes,East Sussex,South East,368,81,124,43688,72.8,4.8,1.1,8.9,0.1,0.0,0.8,1.4
+E07000064,Rother,East Sussex,South East,283,80,81,42107,67.1,7.6,1.5,9.6,0.4,0.1,0.5,1.5
+E07000065,Wealden,East Sussex,South East,594,151,196,68269,65.8,11.1,1.9,7.0,0.4,0.1,0.9,1.0
+E07000084,Basingstoke and Deane,Hampshire,South East,479,139,160,76647,72.7,6.3,1.1,8.0,0.1,0.1,0.6,0.9
+E07000085,East Hampshire,Hampshire,South East,490,112,177,52718,71.9,5.8,1.6,7.2,0.1,0.1,0.8,0.9
+E07000086,Eastleigh,Hampshire,South East,204,61,75,56927,82.0,0.4,0.5,6.7,0.1,0.0,0.2,1.0
+E07000087,Fareham,Hampshire,South East,224,63,74,48640,82.7,0.4,0.3,6.4,0.0,0.0,0.1,1.1
+E07000088,Gosport,Hampshire,South East,71,21,24,35922,76.1,0.0,0.4,12.6,0.0,0.0,0.1,1.8
+E07000089,Hart,Hampshire,South East,218,59,69,39964,80.1,1.8,1.0,6.4,0.1,0.0,0.3,0.6
+E07000090,Havant,Hampshire,South East,154,47,57,53589,80.8,0.2,0.5,7.0,0.0,0.0,0.1,1.6
+E07000091,New Forest,Hampshire,South East,542,129,190,77565,75.5,3.7,1.5,6.6,0.3,0.1,0.4,1.1
+E07000092,Rushmoor,Hampshire,South East,111,32,48,39305,77.2,0.1,0.5,11.0,0.0,0.0,0.1,1.3
+E07000093,Test Valley,Hampshire,South East,473,140,147,54708,65.1,11.6,2.3,8.4,0.2,0.1,0.9,0.9
+E07000094,Winchester,Hampshire,South East,571,144,167,51715,68.7,7.6,2.5,7.7,0.3,0.2,0.9,0.9
+E07000105,Ashford,Kent,South East,350,116,111,53583,66.8,9.3,2.5,7.3,0.2,0.2,0.6,1.2
+E07000106,Canterbury,Kent,South East,312,93,103,63792,76.5,1.9,1.3,8.4,0.1,0.1,0.3,1.2
+E07000107,Dartford,Kent,South East,98,32,40,45696,79.7,0.3,0.7,8.4,0.0,0.0,0.2,1.4
+E07000108,Dover,Kent,South East,191,51,54,50548,76.8,2.9,1.4,6.3,0.2,0.2,0.3,1.3
+E07000112,Folkestone and Hythe,Kent,South East,206,57,66,48337,72.9,4.8,1.5,8.3,0.2,0.1,0.3,1.5
+E07000109,Gravesham,Kent,South East,72,20,26,41724,78.8,1.6,0.9,7.1,0.0,0.1,0.1,1.5
+E07000110,Maidstone,Kent,South East,327,84,118,71208,74.4,3.9,1.6,8.2,0.1,0.1,0.4,1.2
+E07000111,Sevenoaks,Kent,South East,364,94,102,49011,72.3,6.7,2.0,7.0,0.2,0.1,0.6,1.0
+E07000113,Swale,Kent,South East,179,59,50,60494,78.5,2.1,1.4,6.0,0.2,0.1,0.3,1.6
+E07000114,Thanet,Kent,South East,160,53,44,62203,79.0,0.3,0.7,9.6,0.0,0.0,0.1,1.5
+E07000115,Tonbridge and Malling,Kent,South East,234,73,63,53575,78.7,2.9,1.0,6.4,0.1,0.1,0.4,1.0
+E07000116,Tunbridge Wells,Kent,South East,325,84,102,48225,68.2,7.5,1.4,10.5,0.2,0.1,0.5,1.3
+E07000177,Cherwell,Oxfordshire,South East,441,109,133,65894,66.6,9.9,1.6,9.5,0.2,0.2,0.8,1.1
+E07000178,Oxford,Oxfordshire,South East,344,99,104,55237,75.7,0.2,0.6,12.1,0.0,0.0,0.2,1.6
+E07000179,South Oxfordshire,Oxfordshire,South East,714,188,254,61497,70.7,7.1,2.0,8.1,0.2,0.2,0.9,0.9
+E07000180,Vale of White Horse,Oxfordshire,South East,521,136,158,57498,73.4,5.7,1.4,8.3,0.1,0.1,0.9,0.9
+E07000181,West Oxfordshire,Oxfordshire,South East,386,108,123,47983,65.8,10.1,1.4,9.0,0.3,0.2,1.3,0.8
+E07000207,Elmbridge,Surrey,South East,227,58,71,55590,81.0,0.2,0.4,7.7,0.0,0.0,0.2,0.9
+E07000208,Epsom and Ewell,Surrey,South East,92,19,24,31321,81.8,0.1,0.3,7.9,0.0,0.0,0.5,1.1
+E07000209,Guildford,Surrey,South East,394,114,139,55757,76.9,2.0,1.2,7.8,0.1,0.0,0.6,1.0
+E07000210,Mole Valley,Surrey,South East,264,71,80,37139,76.9,3.0,0.8,7.5,0.1,0.0,0.5,1.0
+E07000211,Reigate and Banstead,Surrey,South East,218,69,70,59850,80.7,0.6,0.7,7.6,0.0,0.0,0.2,0.9
+E07000212,Runnymede,Surrey,South East,108,34,36,34837,74.3,0.5,2.4,11.6,0.0,0.0,0.2,1.3
+E07000213,Spelthorne,Surrey,South East,91,29,26,41804,78.5,0.1,0.9,10.3,0.0,0.0,0.2,1.4
+E07000214,Surrey Heath,Surrey,South East,148,33,54,36009,81.7,0.3,0.8,7.1,0.0,0.0,0.2,0.7
+E07000215,Tandridge,Surrey,South East,209,57,56,35625,76.7,3.5,1.3,6.0,0.1,0.0,0.5,0.9
+E07000216,Waverley,Surrey,South East,425,119,148,52448,76.6,3.2,1.1,6.8,0.2,0.0,0.6,0.7
+E07000217,Woking,Surrey,South East,173,45,53,41436,73.4,0.4,0.4,13.7,0.0,0.0,0.3,1.5
+E07000223,Adur,West Sussex,South East,84,27,32,27676,80.5,0.1,0.2,8.3,0.1,0.0,0.1,1.5
+E07000224,Arun,West Sussex,South East,235,77,70,72664,77.5,1.0,0.9,9.4,0.1,0.0,0.3,1.4
+E07000225,Chichester,West Sussex,South East,476,122,136,54118,61.0,10.2,2.9,10.4,0.3,0.2,1.0,1.2
+E07000226,Crawley,West Sussex,South East,74,13,34,45499,79.5,0.1,0.5,8.9,0.0,0.0,0.1,1.3
+E07000227,Horsham,West Sussex,South East,442,115,158,62370,69.4,7.7,2.0,8.7,0.2,0.1,0.7,1.0
+E07000228,Mid Sussex,West Sussex,South East,397,109,137,63351,76.1,4.4,0.9,7.9,0.1,0.0,0.5,0.9
+E07000229,Worthing,West Sussex,South East,115,37,42,49537,76.7,0.1,0.2,12.9,0.0,0.0,0.1,1.7
+E06000022,Bath and North East Somerset,,South West,514,115,190,79252,74.3,3.7,0.8,9.3,0.2,0.2,0.3,1.1
+E06000058,"Bournemouth, Christchurch and Poole",,South West,466,123,154,173841,77.2,0.1,0.4,11.6,0.0,0.0,0.2,1.5
+E06000023,"Bristol, City of",,South West,689,180,244,191638,75.0,0.1,0.3,13.0,0.0,0.0,0.2,1.6
+E06000052,Cornwall,,South West,3448,915,1089,250535,46.7,13.8,4.3,15.2,0.7,0.5,2.0,3.5
+E06000059,Dorset,,South West,1390,333,431,169259,67.1,8.7,1.5,8.4,0.4,0.2,0.7,1.4
+E06000053,Isles of Scilly,,South West,11,6,[c1],942,6.4,10.4,0.6,39.7,2.0,1.2,1.8,17.5
+E06000024,North Somerset,,South West,584,150,186,94649,76.7,3.3,1.3,7.6,0.1,0.1,0.3,1.0
+E06000026,Plymouth,,South West,170,45,70,114558,80.9,0.1,0.4,7.4,0.0,0.0,0.1,1.9
+E06000066,Somerset,,South West,1727,404,595,250123,61.0,11.8,1.9,10.0,0.5,0.3,1.0,1.7
+E06000025,South Gloucestershire,,South West,679,162,239,118101,77.1,3.9,1.1,7.3,0.1,0.1,0.4,0.9
+E06000030,Swindon,,South West,247,75,93,95861,78.6,0.6,0.6,9.4,0.0,0.0,0.1,1.3
+E06000027,Torbay,,South West,115,31,[c2],62994,76.1,0.2,0.4,11.9,0.1,0.0,0.1,2.3
+E06000054,Wiltshire,,South West,1794,424,589,215081,60.6,13.0,1.6,11.0,0.3,0.3,0.9,1.0
+E07000040,East Devon,Devon,South West,591,148,196,66787,62.2,8.7,1.9,9.6,0.5,0.3,1.1,1.7
+E07000041,Exeter,Devon,South West,208,61,68,52553,76.4,0.3,0.4,11.5,0.0,0.0,0.3,2.2
+E07000042,Mid Devon,Devon,South West,365,89,116,35632,52.0,15.9,3.2,9.6,1.0,0.4,1.4,2.6
+E07000043,North Devon,Devon,South West,567,150,167,43197,60.9,10.1,2.0,9.1,0.8,0.2,1.4,2.4
+E07000044,South Hams,Devon,South West,583,131,198,39335,52.8,13.5,3.1,11.3,0.7,0.2,1.8,2.4
+E07000045,Teignbridge,Devon,South West,391,90,138,59838,67.2,6.4,2.4,9.2,0.6,0.1,0.7,2.1
+E07000046,Torridge,Devon,South West,339,98,103,30457,45.1,19.7,3.6,11.2,1.2,0.5,1.7,3.0
+E07000047,West Devon,Devon,South West,308,88,92,24818,48.0,18.7,3.5,8.6,1.2,0.4,1.5,2.7
+E07000078,Cheltenham,Gloucestershire,South West,202,47,77,52899,79.3,0.2,0.2,10.1,0.0,0.0,0.1,1.3
+E07000079,Cotswold,Gloucestershire,South West,350,85,110,40596,55.3,15.9,2.8,9.8,0.5,0.3,1.4,1.0
+E07000080,Forest of Dean,Gloucestershire,South West,424,100,135,37216,51.5,18.9,4.1,6.8,0.6,1.4,1.4,1.2
+E07000081,Gloucester,Gloucestershire,South West,110,22,36,55409,78.7,0.2,0.5,9.2,0.0,0.0,0.1,1.5
+E07000082,Stroud,Gloucestershire,South West,506,121,148,52376,70.2,6.4,1.2,7.2,0.4,0.2,1.0,1.1
+E07000083,Tewkesbury,Gloucestershire,South West,280,65,112,40930,75.0,4.8,2.2,6.3,0.2,0.1,0.4,1.1
+W06000001,Isle of Anglesey,,Wales,239,44,74,30822,43.8,21.6,8.7,8.0,0.5,1.0,1.0,2.3
+W06000002,Gwynedd,,Wales,340,83,100,51105,46.3,16.9,6.4,8.7,0.9,1.2,0.8,3.2
+W06000003,Conwy,,Wales,224,33,86,52234,72.0,5.5,2.9,5.9,0.4,0.3,0.5,1.6
+W06000004,Denbighshire,,Wales,338,60,160,42387,67.1,9.8,2.5,5.5,0.6,0.8,0.9,1.3
+W06000005,Flintshire,,Wales,250,48,90,66911,73.5,8.8,2.3,3.3,0.2,0.4,0.6,0.8
+W06000006,Wrexham,,Wales,208,41,70,57914,74.5,6.9,1.4,5.1,0.2,0.3,0.3,1.0
+W06000023,Powys,,Wales,452,102,103,60180,38.9,27.7,4.4,6.7,1.6,1.0,1.6,1.8
+W06000008,Ceredigion,,Wales,272,51,80,30894,23.2,35.3,5.3,12.2,1.4,1.3,2.6,2.6
+W06000009,Pembrokeshire,,Wales,414,91,128,55489,51.8,22.7,4.4,5.3,0.7,0.6,0.9,1.7
+W06000010,Carmarthenshire,,Wales,426,88,115,81761,54.3,23.7,3.2,4.0,0.8,1.3,0.8,1.1
+W06000011,Swansea,,Wales,270,52,85,104959,80.3,1.9,1.0,5.6,0.1,0.3,0.2,0.9
+W06000012,Neath Port Talbot,,Wales,75,13,25,62377,82.6,3.1,0.7,3.2,0.1,0.9,0.1,0.7
+W06000013,Bridgend,,Wales,116,23,42,62361,85.1,1.0,0.8,2.7,0.1,0.3,0.2,0.5
+W06000014,Vale of Glamorgan,,Wales,229,41,87,57449,79.9,3.3,1.7,4.6,0.1,0.1,0.2,0.8
+W06000015,Cardiff,,Wales,298,63,130,147333,78.4,0.1,0.6,10.4,0.0,0.0,0.1,1.4
+W06000016,Rhondda Cynon Taf,,Wales,121,20,51,103340,85.8,0.5,0.5,2.5,0.1,0.7,0.2,0.8
+W06000024,Merthyr Tydfil,,Wales,39,[c2],11,25783,84.3,0.7,0.7,2.6,0.1,0.6,0.2,0.8
+W06000018,Caerphilly,,Wales,106,11,46,76257,85.1,0.7,0.8,2.1,0.1,0.7,0.1,0.5
+W06000019,Blaenau Gwent,,Wales,30,[c1],16,30338,84.8,0.4,0.5,2.3,0.1,0.6,0.1,0.6
+W06000020,Torfaen,,Wales,57,17,21,40242,84.1,0.5,0.5,2.4,0.1,0.3,0.1,0.5
+W06000021,Monmouthshire,,Wales,369,93,103,40923,65.9,12.3,2.9,4.3,0.6,0.5,0.8,0.9
+W06000022,Newport,,Wales,107,33,37,66054,80.6,0.9,1.0,5.6,0.1,0.1,0.1,0.8
