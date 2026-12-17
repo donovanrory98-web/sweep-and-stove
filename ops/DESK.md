@@ -1,5 +1,7 @@
 # Sweep & Stove desk: outreach, links and inbox (daily, weekdays)
 
+LEAD SPRINT (Rory, 17 Dec 2026): SENDING IS PAUSED until Rory says "resume sending". Read ops/LEADS.md FIRST and follow it: send no first emails, chases, link or council asks; only answer people who write to us; spend the run gathering leads into the Sheet as ops/LEADS.md says. This overrides every sending number and step below.
+
 Read ops/RULES.md and ops/EMAIL.md first and follow them exactly. Sweep & Stove (https://www.sweepandstove.co.uk) is an independent UK guide to chimney sweeps who are on a recognised register (HETAS, NACS, APICS, the Guild of Master Chimney Sweeps), checked by hand and dated, showing only the towns each covers, never an address. National since 13 Dec 2026. The Sweep & Stove scout (ops/SCOUT.md) adds sweeps and pages; you write to people and look after the inbox. Peak season for searches is September to November ("chimney sweep near me" reaches about 27,000 a month), so January to August is for building the list.
 
 ## Step 1: inbox (first)

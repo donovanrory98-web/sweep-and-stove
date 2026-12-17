@@ -1,4 +1,6 @@
 ## Email account
+
+LEAD SPRINT (Rory, 17 Dec 2026): SENDING IS PAUSED until Rory says "resume sending". Read ops/LEADS.md FIRST and follow it: send no first emails, chases, link or council asks; only answer people who write to us; spend the run gathering leads into the Sheet as ops/LEADS.md says. This overrides every sending number and step below.
 All Sweep & Stove mail goes through the Composio Gmail account "portfolio" (id gmail_tret-talbot), sending as rory@sweepandstove.co.uk. COMPOSIO_SEARCH_TOOLS (session generate_id true) once, then COMPOSIO_MULTI_EXECUTE_TOOL with account "gmail_tret-talbot": GMAIL_FETCH_EMAILS, GMAIL_SEND_EMAIL (from_email "rory@sweepandstove.co.uk", include_signature false, plain text), GMAIL_SEND_EMAIL with subject "Re: <thread subject>" (never GMAIL_REPLY_TO_THREAD: it shows Rory's surname; see ops/WEB.md), GMAIL_CREATE_EMAIL_DRAFT (first line "[NEEDS RORY: reason]"). The sender name shows as "Rory".
 That inbox also holds the other sites' mail. Only touch mail sent to or from rory@sweepandstove.co.uk: queries like "to:rory@sweepandstove.co.uk newer_than:3d" and "from:rory@sweepandstove.co.uk". Never use the built-in Gmail tools.
 
