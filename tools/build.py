@@ -312,7 +312,7 @@ for x in S:
             + (f'<h2>How it compares in {e(c)}</h2><p>{e(x["name"])} lists {len(have)} of the {len(SERV)} services we compare ({e(", ".join(have)) if have else "none of them by name"}). '
                + (f'{len(peers)} other registered sweep{"s" if len(peers) != 1 else ""} we\'ve checked also cover{"" if len(peers) != 1 else "s"} {e(c)}' + (f': <a href="../{hub}">compare them side by side</a>.' if hub else '.') if peers else '') + '</p>')
             + (f'<p>{e(" and ".join(frs_name(z) for z in COUNTY_FRS[c]))} attended {f["2025/26"]:,} chimney fires in 2025/26. <a href="../chimney-fires-england.html">See the figures</a>.</p>' if f else '')
-            + (f'<p><a class="btn" href="https://{e(x["website"].removeprefix("https://").removeprefix("http://").rstrip("/"))}/" rel="noopener">Visit {e(x["name"])}\'s website</a></p>' if x.get("website") else "")
+            + (f'<p><a class="btn" href="https://{e(x["website"].removeprefix("https://").removeprefix("http://").rstrip("/"))}/" rel="noopener">Visit {e(x["name"])}\'s website</a></p>' if x.get("website") and " " not in x["website"] and "." in x["website"] else "")
             + '<p class="note" style="margin-top:1.5rem">Before you book any sweep: check the register entry, ask about insurance, and ask for a certificate on the day. <a href="../guides/chimney-sweep-registers-explained.html">How the registers work</a>.</p></div>')
     emit(f"sweeps/{x['slug']}.html", f"{x['name']}: {r['short']} Registered Chimney Sweep, {c} | Sweep & Stove",
          f"{x['name']} is on the {r['short']} register and covers {x['covers']}. Services it lists, and how it compares with other sweeps in {c}.",
