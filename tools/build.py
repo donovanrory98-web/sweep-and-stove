@@ -111,7 +111,7 @@ def page(path, title, desc, body, ld=None, index=True):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sweep &amp; Stove">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
 <meta property="og:locale" content="en_GB"><meta name="theme-color" content="#232629">
-<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="{up}assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/site.css">
 {lds}
