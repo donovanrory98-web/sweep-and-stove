@@ -89,7 +89,7 @@ ALL_TOWNS = sorted({t for x in S for t in towns_of(x)})
 def hub_of(c): return HUB.get(c)
 
 NAV = [("index.html#counties", "Find a sweep"), ("chimney-fires-england.html", "Chimney fire figures"), ("guides/how-often-should-you-sweep-your-chimney.html", "How often"),
-       ("guides/chimney-sweep-registers-explained.html", "Registers"), ("chimney-sweeping-calendar.html", "When to book"), ("list-your-business.html", "For sweeps")]
+       ("guides/which-chimney-sweep.html", "Choosing a sweep"), ("guides/chimney-sweep-registers-explained.html", "Registers"), ("chimney-sweeping-calendar.html", "When to book"), ("list-your-business.html", "For sweeps")]
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3h10v8l5 4v14H6V15l5-4z"/><path class="ember" d="M16 18c3 2.6 3.6 5.4 1.6 7.4-1 1-2.6 1.1-3.6.2-1.3-1.2-1-3 .3-4.2.2 1 .9 1.6 1.6 1.4.9-.3 1-2.4.1-4.8z"/></svg>'
 REG_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.6 1.2 2-.1.6 1.9 1.6 1.2-.7 1.8.7 1.8-1.6 1.2-.6 1.9-2-.1L6 12l-1.6-1.2-2 .1-.6-1.9L.2 7.8.9 6 .2 4.2l1.6-1.2.6-1.9 2 .1z"/></svg>'
 LAST_ISO = max(datetime.datetime.strptime(x.get("checked", CHECKED), "%d %B %Y").date() for x in S).isoformat()
@@ -257,6 +257,24 @@ def council_block(c, codes):
             f'<tbody>{body}</tbody></table></div><p class="src">{CENSUS_SRC}, households by type of central heating, 2021.</p></section>')
 
 
+def which(G, c):
+    """'Which sweep for which job?', from what each sweep lists on its register entry."""
+    lk = lambda xs: ", ".join(f'<a href="sweeps/{x["slug"]}.html">{e(x["name"])}</a>' for x in xs)
+    JOBS = [("You've just moved in, or don't know the flue's history", ("cctv", "camera"), "A camera inspection shows cracks, blockages and missing liners that a brush can't."),
+            ("Birds have nested in the chimney", ("nest",), "Nesting birds are protected by law while the nest is in use, so ring early and ask when it can come out."),
+            ("Rain, birds or downdraughts are getting in", ("cowl", "guard", "cage", "caps", "pots"), "A cowl or guard usually sorts it, and it can go on during the same visit."),
+            ("Your stove is smoking or the glass goes black", ("smoke test", "smoke testing", "draught", "smoke evacuation", "flue integrity"), "A smoke or draught test shows whether the problem is the flue or the way the stove is being burned."),
+            ("The stove itself needs attention", ("stove servic", "stove maint", "servicing and maint", "service and maint", "stove repair", "multi-fuel stove servicing"), "Ask for a service and a sweep together. APICS advises servicing at least once a year."),
+            ("You want a stove or liner fitted", ("install", "lining", "liner"), "Check the installer is on a competent person scheme such as HETAS, or tell building control first.")]
+    li = ""
+    for q_, keys, why in JOBS:
+        xs = [x for x in G if offers(x, keys)]
+        li += f"<li><b>{e(q_)}.</b> {e(why)} " + (f"Listed by {lk(xs)}." if xs else "None of these sweeps lists it, so ask when you ring.") + "</li>"
+    most = sorted(G, key=lambda x: -sum(offers(x, k) for _, k in SERV)); top = [x for x in most if sum(offers(x, k) for _, k in SERV) == sum(offers(most[0], k) for _, k in SERV)]
+    n = sum(offers(top[0], k) for _, k in SERV)
+    lead = f"If you want one visit to cover the most, {lk(top)} {'lists' if len(top) == 1 else 'each list'} {n} of the six extra services below." if n > 1 else "For a straightforward sweep, any of them will do: pick whoever covers your town and can come soonest."
+    return (f'<section class="block" id="which"><div class="sec-head"><h2>Which sweep in {e(c)} should you choose?</h2><p>{lead}</p></div><ul class="which">{li}</ul>'
+            '<p>Whoever you choose, <a href="guides/which-chimney-sweep.html">these are the checks to make before you book</a>.</p></section>')
 def county_page(c):
     G = COUNTIES[c]; path = HUB[c]
     regs = sorted({REGS[x["register"]]["short"] for x in G})
@@ -287,7 +305,7 @@ def county_page(c):
             f'<p class="lede" style="margin-top:.9rem">{len(G)} sweeps on the {" and ".join(regs)} register{"s" if len(regs) > 1 else ""} say they cover {e(c)}. We read each register entry ourselves and date every check, so you can see who is trained and accountable before you book.</p>'
             + (f'<div class="facts">{"".join(facts)}</div>' if facts else "") + '</div>'
             f'<section class="block"><div class="sec-head"><h2>Compare the {len(G)} sweeps</h2><p>Services as each sweep lists them. Every sweep should give you a certificate on the day; ask about insurance whoever you book.</p></div>{matrix(G)}</section>'
-            f'<section class="block"><div class="cards">{"".join(card(x) for x in G)}</div></section>'
+            f'{which(G, c)}<section class="block"><div class="sec-head"><h2>Each sweep in detail</h2></div><div class="cards">{"".join(card(x) for x in G)}</div></section>'
             f'{fires_block}{council_block(c, codes)}'
             f'<section class="block" id="towns"><div class="sec-head"><h2>Towns these sweeps cover</h2><p>Taken from each sweep\'s register entry or its own words. If your town isn\'t listed, a sweep nearby may still come to you: ask.</p></div><ul class="towns-list">{town_list}</ul></section>'
             '<aside class="aside"><h2>Can\'t see a sweep near you?</h2><p>Search the registers directly: ' + ", ".join(f'<a href="{e(r["url"])}" rel="noopener">{e(r["name"])}</a>' for r in REG) + '. Whoever you choose, check they\'re insured and ask for a certificate on the day.</p></aside><div style="height:3rem"></div></div>')
@@ -348,7 +366,7 @@ emit("chimney-fires-england.html", "Chimney Fires in England by Fire and Rescue 
 
 # ---------- guides ----------
 def guide(path, title, desc, h1, crumb, body):
-    emit(path, title, desc, f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">{e(crumb)}</li></ol></nav><h1>{e(h1)}</h1>{body}<p class="note" style="margin-top:2rem">Checked {CHECKED}.</p></div>')
+    emit(path, title, desc, f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">{e(crumb)}</li></ol></nav><h1>{e(h1)}</h1>{body}<p class="note" style="margin-top:2rem">Checked 22 December 2026.</p></div>')
 QA1 = [("How often should a wood burner be swept?", "West Sussex Fire & Rescue Service advises quarterly while it's in use. HETAS advises at least twice a year."),
        ("How often should a coal fire be swept?", "Twice a year for bituminous house coal, and once a year for smokeless fuel."),
        ("When is the best time to sweep?", "HETAS suggests just before the heating season starts and after a long period without use."),
@@ -357,13 +375,33 @@ guide("guides/how-often-should-you-sweep-your-chimney.html", "How Often Should Y
       "How often to sweep a chimney for wood, coal, smokeless fuel, oil and gas, from the fire service and HETAS, and the best time of year to do it.",
       "How often should you sweep your chimney?", "How often",
       '<!--photo:woodburner:wide--><p class="lede">It depends on what you burn. Wood and house coal leave the most soot and tar, so they need sweeping most often.</p><div style="margin-top:1.4rem">' + chart() + '</div>' +
-      "".join(f"<h2>{e(qq)}</h2><p>{e(a)}</p>" for qq, a in QA1) +
+      '<h2>Which advice should you follow?</h2><p>Fire services and trade bodies don\'t quite agree. Here is what each one says. If yours is a wood burner you light most days in winter, go with the strictest.</p>'
+      '<div class="table-wrap"><table><thead><tr><th scope="col">Fuel</th><th scope="col">West Sussex Fire &amp; Rescue</th><th scope="col">Dorset &amp; Wiltshire Fire and Rescue</th><th scope="col">APICS</th></tr></thead><tbody>'
+      '<tr><th scope="row">Wood</th><td>Quarterly while in use</td><td>Twice a year</td><td>Quarterly while in use</td></tr>'
+      '<tr><th scope="row">House coal</th><td>Twice a year</td><td>At least once a year</td><td>Twice a year</td></tr>'
+      '<tr><th scope="row">Smokeless fuel</th><td>Once a year</td><td>At least once a year</td><td>Once a year</td></tr>'
+      '<tr><th scope="row">Oil</th><td>Once a year</td><td>Once a year</td><td>Once a year</td></tr>'
+      '<tr><th scope="row">Gas</th><td>Once a year, if the flue is made for sweeping</td><td>Once a year</td><td>Once a year, if the flue is made for sweeping</td></tr></tbody></table></div>'
+      '<p class="note">Sources: <a href="https://www.dwfire.org.uk/safety/safety-at-home/chimney-safety/" rel="noopener">Dorset &amp; Wiltshire FRS</a> and <a href="https://www.apics.org.uk/faqs/" rel="noopener">APICS, quoting the Solid Fuel Association</a>, read on 22 December 2026.</p>'
+      + "".join(f"<h2>{e(qq)}</h2><p>{e(a)}</p>" for qq, a in QA1) +
+      '<h2>Does a lined chimney need sweeping?</h2><p>Yes. APICS says a liner doesn\'t change that: at least once a year, and every three months while in use if your sweep advises it.</p>'
+      '<h2>How do you know it needs doing sooner?</h2><p>Three signs. Smoke comes back into the room, the fire is slow to draw, or soot drops into the hearth. Blackened stove glass usually means the wood isn\'t burning hot enough, which also puts more tar up the flue, according to the sweeps\' campaign <a href="https://burnright.co.uk/" rel="noopener">Burnright</a>.</p>'
+      '<h2>What to do with the ash</h2><p>Dorset &amp; Wiltshire Fire and Rescue warns that ash can stay hot for several days. Put it in a metal container with a tight lid, keep that outdoors and away from decking or sheds, and never tip it into a bag or cardboard box.</p>'
+      '<h2>Can you test the stove door yourself?</h2><p>Yes. With the stove cold, shut the door on a strip of newspaper and pull. If it slides out, the rope seal needs adjusting or replacing. Try it in a few places round the door.</p>' +
       f'<h2>Why it matters</h2><p>Soot and tar build up in the flue. A regular sweep helps prevent chimney fires, carbon monoxide poisoning and damage to the chimney itself. Fire services in England attended {eng["2025/26"]:,} chimney fires in 2025/26 (<a href="../chimney-fires-england.html">see the figures</a>). Fit a carbon monoxide alarm in any room with a fire or stove.</p>')
 guide("guides/chimney-sweep-registers-explained.html", "Chimney Sweep Registers Explained: HETAS, NACS, APICS | Sweep & Stove",
       "What the HETAS, NACS and APICS chimney sweep registers mean, what members must do, and how to check a sweep yourself.",
       "Chimney sweep registers, explained", "Registers",
       '<p class="lede">A register is the quickest way to know a sweep has been trained and is accountable to someone. These are the ones we check against.</p>' + "".join(
           f'<h2>{e(r["name"])}</h2><p>{e(r["long"])}</p><p><a href="{e(r["url"])}" rel="noopener">Search {e(r["short"])}</a>. Sweeps on it that we\'ve checked: {regs_count.get(r["id"], 0)}.</p>' for r in REG) +
+      '<h2>Which register should you look for?</h2><p>For a sweep, any of them. Each one trains or assesses its members and holds them to a standard. For fitting a stove, look for HETAS: it describes itself as the only competent person scheme that specialises in solid fuel and biomass, which means a registered installer can certify the work.</p>'
+      '<div class="table-wrap"><table><thead><tr><th scope="col">Register</th><th scope="col">What it says it checks</th><th scope="col">Best for</th></tr></thead><tbody>'
+      '<tr><th scope="row">HETAS</th><td>Approved sweeps are trained, and you get paperwork afterwards</td><td>Sweeping and stove fitting from one register</td></tr>'
+      '<tr><th scope="row">NACS</th><td>Assessed as competent, insured, and must issue a certificate for every chimney</td><td>A certificate every time</td></tr>'
+      '<tr><th scope="row">APICS</th><td>Members pass an assessment before joining and follow a code of conduct</td><td>Independent local sweeps with a public profile</td></tr>'
+      '<tr><th scope="row">Guild of Master Chimney Sweeps</th><td>A not-for-profit trade body with its own training and assessment</td><td>Another list to try if nobody else is near</td></tr></tbody></table></div>'
+      '<p class="note">From each organisation\'s own website, read on 22 December 2026. We list sweeps from HETAS, NACS and APICS so far.</p>'
+      '<h2>How to check a sweep in two minutes</h2><ol class="steps"><li>Search their business name on the register they say they belong to, not on their own website.</li><li>Check that the phone number matches.</li><li>Ask for the name of their insurer.</li><li>Ask whether the certificate is included in the price.</li></ol>'
       '<h2>What every registered sweep should do</h2><ul><li>Show you proof of insurance if you ask.</li><li>Give you a certificate on the day of the sweep.</li><li>Tell you when the next sweep is due.</li></ul>')
 guide("guides/what-is-a-chimney-sweep-certificate.html", "What Is a Chimney Sweep Certificate? | Sweep & Stove",
       "What a chimney sweep certificate is, what it shows, and what it doesn't promise.", "What is a chimney sweep certificate?", "Certificates",
@@ -372,14 +410,31 @@ guide("guides/what-is-a-chimney-sweep-certificate.html", "What Is a Chimney Swee
       '<div><dt>Appliance and fuel</dt><dd class="hand">Wood burner, logs</dd></div><div><dt>Swept by</dt><dd>The sweep and their register</dd></div><div><dt>Next sweep due</dt><dd class="hand">March, while in use</dd></div></dl><figcaption>An illustration of the details, not a real certificate.</figcaption></figure>'
       '<h2>What it shows</h2><p>NACS members must issue a NACS Certificate of Chimney Sweeping for every chimney they clean, on the day, and advise when the next sweep is due. HETAS approved sweeps also give you documentation after the sweep.</p>'
       '<h2>What it doesn\'t promise</h2><p>NACS is clear that its certificate is not a guarantee or warranty that the fireplace, appliance or chimney is safe. It records the sweep.</p>'
+      '<h2>Who might ask to see it</h2><p>Home insurers sometimes want proof that the chimney was swept, so read your policy for the words "swept" and "certificate". A buyer\'s solicitor may ask as well. If you rent, ask your landlord for the latest one before you light a fire.</p>'
+      '<h2>What to check before the sweep leaves</h2><ul><li>Your address and the date are right.</li><li>It names the appliance and the fuel you burn.</li><li>Any faults are written down, not just mentioned at the door.</li><li>It says when the next sweep is due.</li><li>You can read the sweep\'s name and which register they\'re on.</li></ul>'
+      '<h2>A gas certificate is something else</h2><p>If you rent a home with gas, the landlord must have a Gas Safe registered engineer check the appliances every year and give you a copy of the record. A sweep\'s certificate doesn\'t replace it.</p>'
       '<h2>Why keep it</h2><p>It\'s your proof of when the chimney was last swept. Keep it with your home paperwork, and check whether your home insurer asks for one.</p>')
 guide("guides/chimney-fire-what-to-do.html", "Chimney Fire: What To Do, Step by Step | Sweep & Stove",
       "What to do if your chimney catches fire, from West Sussex Fire & Rescue Service, and how to stop it happening.", "What to do if your chimney catches fire", "Chimney fires",
       '<p class="lede">Always call the fire service, even if the fire seems to be under control. The call is free.</p><ol class="steps">' + "".join(f"<li>{e(x)}</li>" for x in FIRE) + '</ol>'
       '<h2>Preventing a chimney fire</h2><ul><li>Have the chimney swept as often as your fuel needs (<a href="how-often-should-you-sweep-your-chimney.html">see how often</a>).</li><li>Use a fireguard to catch sparks.</li><li>Put the fire out before you go to bed or leave the house.</li><li>Never block air bricks, vents or flues.</li><li>Fit a carbon monoxide alarm and a smoke alarm.</li></ul>'
-      f'<h2>How common are they?</h2><p>Fire services in England attended {eng["2025/26"]:,} chimney fires in 2025/26, most of them between October and March. <a href="../chimney-fires-england.html">Figures for every fire and rescue service</a>.</p>')
+      f'<h2>After a chimney fire</h2><p>Don\'t light it again until a professional has inspected it. Burnright, the sweeps\' campaign, warns that a second fire in a damaged chimney could be a disaster. Ask for a camera inspection, and keep the report for your insurer.</p><h2>How common are they?</h2><p>Fire services in England attended {eng["2025/26"]:,} chimney fires in 2025/26, most of them between October and March. <a href="../chimney-fires-england.html">Figures for every fire and rescue service</a>.</p>')
+guide("guides/which-chimney-sweep.html", "Which Chimney Sweep Should You Choose? What to Check | Sweep & Stove",
+      "How to choose a chimney sweep: which register to check, what to ask on the phone, what a proper sweep includes and the signs to walk away.", "Which chimney sweep should you choose?", "Choosing a sweep",
+      '<p class="lede">Anyone can buy a set of brushes and call themselves a sweep. A register entry, insurance and a certificate are what separate a professional from someone with a van.</p>'
+      '<h2>The four things to check</h2><ol class="steps"><li><b>A register.</b> HETAS, NACS, APICS or the Guild of Master Chimney Sweeps. Look them up on the register itself. <a href="chimney-sweep-registers-explained.html">What each register means</a>.</li>'
+      '<li><b>Insurance.</b> Ask who it\'s with. NACS members must hold public liability insurance.</li><li><b>A certificate on the day.</b> <a href="what-is-a-chimney-sweep-certificate.html">What it should say</a>.</li><li><b>That they do your kind of flue.</b> An open fire, a lined stove, an Aga and a gas flue are different jobs.</li></ol>'
+      '<h2>Which sweep for which job?</h2><div class="table-wrap"><table><thead><tr><th scope="col">Your situation</th><th scope="col">Ask for</th></tr></thead><tbody>'
+      '<tr><th scope="row">Yearly sweep, no problems</th><td>Any registered sweep who covers your town</td></tr><tr><th scope="row">New house, or a fireplace nobody has used for years</th><td>A sweep and a camera inspection before you light anything</td></tr>'
+      '<tr><th scope="row">Nest or blockage</th><td>Nest removal, then a cowl or bird guard</td></tr><tr><th scope="row">Smoke in the room</th><td>A smoke or draught test. Stop using the fire until it\'s done</td></tr>'
+      '<tr><th scope="row">Stove hard to control</th><td>A stove service at the same visit</td></tr><tr><th scope="row">Fitting a stove or liner</th><td>A HETAS registered installer</td></tr></tbody></table></div>'
+      '<h2>What to ask on the phone</h2><ul><li>Which register are you on, and under what name?</li><li>Is the certificate included in the price?</li><li>Do you do a smoke test after sweeping?</li><li>What do I need to move or cover before you come?</li><li>If you find a problem, will you show me it on a photo or camera?</li></ul>'
+      '<h2>When to be careful</h2><ul><li>They only offer to vacuum it. Fire services say a vacuum cleaner isn\'t enough to clean a chimney.</li><li>They can\'t name a register, or the register has never heard of them.</li><li>They find an expensive fault and won\'t show you. Get a second opinion.</li></ul>'
+      '<h2>When to book</h2><p>Before you light the first fire of the season, and again partway through winter if you burn wood. Most chimney fires happen between October and March. <a href="../chimney-sweeping-calendar.html">The month by month guide</a>.</p>'
+      f'<h2>Find one near you</h2><ul>{"".join(f"<li><a href=\"../{v}\">Registered chimney sweeps in {e(c)}</a></li>" for c, v in sorted(HUB.items()))}</ul>'
+      '<h2>In a smoke control area?</h2><p>Many towns are. There you can only burn wood in a stove approved by Defra, and in England the penalty for smoke from the chimney is up to £300. Your council can tell you if you\'re in one. <a href="https://www.gov.uk/smoke-control-area-rules" rel="noopener">The rules on GOV.UK</a>.</p>')
 emit("guides/index.html", "Chimney & Stove Guides | Sweep & Stove", "Sweep & Stove's guides to chimney sweeping and stoves.",
-     '<div class="wrap prose"><h1>Guides</h1><ul><li><a href="how-often-should-you-sweep-your-chimney.html">How often should you sweep your chimney?</a></li><li><a href="chimney-sweep-registers-explained.html">Chimney sweep registers, explained</a></li><li><a href="what-is-a-chimney-sweep-certificate.html">What is a chimney sweep certificate?</a></li><li><a href="chimney-fire-what-to-do.html">What to do if your chimney catches fire</a></li><li><a href="../chimney-fires-england.html">Chimney fires in England, by fire and rescue service</a></li></ul></div>')
+     '<div class="wrap prose"><h1>Guides</h1><ul><li><a href="which-chimney-sweep.html">Which chimney sweep should you choose?</a></li><li><a href="how-often-should-you-sweep-your-chimney.html">How often should you sweep your chimney?</a></li><li><a href="chimney-sweep-registers-explained.html">Chimney sweep registers, explained</a></li><li><a href="what-is-a-chimney-sweep-certificate.html">What is a chimney sweep certificate?</a></li><li><a href="chimney-fire-what-to-do.html">What to do if your chimney catches fire</a></li><li><a href="../chimney-fires-england.html">Chimney fires in England, by fire and rescue service</a></li></ul></div>')
 
 # ---------- calendar ----------
 DT = json.load(open(os.path.join(ROOT, "data", "dates.json"), encoding="utf-8"))["items"]

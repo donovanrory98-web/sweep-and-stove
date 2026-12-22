@@ -198,3 +198,5 @@ td.no{color:#9AA0A4;text-align:center}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .hero .record{margin-top:1.1rem;font-size:.9rem;opacity:.85;max-width:52ch}
+
+.which{list-style:none;padding:0;margin:0 0 1.4rem;max-width:80ch}.which li{padding:.8rem 0;border-top:1px solid rgba(0,0,0,.14);line-height:1.6}
