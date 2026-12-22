@@ -1042,6 +1042,683 @@
    ],
    "county": "Somerset",
    "checked": "17 December 2026"
+  },
+  {
+   "name": "Terry Healy Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/terry-healy-chimney-sweep-2/",
+   "covers": "Cuckfield and Mid Sussex",
+   "website": "chimneysweepmidsussex.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Nests, cowls and bird guards",
+    "Smoke testing",
+    "Video (CCTV) inspections",
+    "Chimney and fireplace repairs",
+    "Oil and gas boiler flues",
+    "Chimney relining"
+   ],
+   "towns": [
+    "Cuckfield"
+   ],
+   "county": "Sussex",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Wight Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/andrew-wren-wight-sweep/",
+   "covers": "all of the Isle of Wight",
+   "website": "wightsweep.com",
+   "services": [
+    "Sweeping stoves and open fires",
+    "CCTV inspections",
+    "Nest removal",
+    "Pots and cowls fitted",
+    "Stove servicing, spares and repairs",
+    "Liners fitted",
+    "Stoves installed"
+   ],
+   "towns": [
+    "Newport"
+   ],
+   "county": "Isle of Wight",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Academy Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/lee-scrimshaw-academy-sweeps/",
+   "covers": "Ryde, Isle of Wight",
+   "website": "academysweeps.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Stove servicing and maintenance",
+    "Smoke testing and certification",
+    "Bird nest removal",
+    "CCTV chimney inspections and written reports"
+   ],
+   "towns": [
+    "Ryde"
+   ],
+   "county": "Isle of Wight",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Staffordshire Heating Ltd",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/andy-dale-staffordshire-heating-ltd/",
+   "covers": "Stafford and the Staffordshire area",
+   "website": "staffordshireheating.co.uk",
+   "services": [
+    "All flues and chimneys swept",
+    "Chimney camera surveys",
+    "Aga and Rayburn servicing",
+    "Log burner and gas fire installation"
+   ],
+   "towns": [
+    "Stafford"
+   ],
+   "county": "Staffordshire",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Phill Melville Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/phill-melville-chimney-sweep/",
+   "covers": "central Devon, around Morchard Bishop",
+   "website": "phillmelville.com",
+   "services": [
+    "Chimney sweeping"
+   ],
+   "towns": [
+    "Morchard Bishop"
+   ],
+   "county": "Devon",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Steve Thompson The Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/steve-thompson-the-chimney-sweep/",
+   "covers": "Dartmoor, Teignbridge, the South Hams and Torbay, and Okehampton once a week",
+   "website": "thechimney-sweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Cowls",
+    "Stoves",
+    "CCTV inspections",
+    "Weddings"
+   ],
+   "towns": [
+    "Newton Abbot",
+    "Okehampton"
+   ],
+   "county": "Devon",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "P H Olivier Chimney Sweep Ltd",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/pascal-olivier/",
+   "covers": "a 20 mile radius of Bideford",
+   "website": "pascalsweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Camera inspections",
+    "Smoke and draw tests",
+    "Stove maintenance: ropes, bricks, glass and dampers",
+    "Carbon monoxide alarm testing and installation",
+    "Certificates issued on completion"
+   ],
+   "towns": [
+    "Bideford"
+   ],
+   "county": "Devon",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Jo Leigh Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/jo-leigh-chimney-sweep/",
+   "covers": "Crediton, Exeter, Okehampton and surrounding areas",
+   "website": "",
+   "services": [
+    "Woodburners and open fires",
+    "Agas and Rayburns",
+    "Rotary power sweeping"
+   ],
+   "towns": [
+    "Crediton",
+    "Exeter",
+    "Okehampton"
+   ],
+   "county": "Devon",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Croyde Chimney Sweepers",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/matthew-carey-croyde-chimney-sweepers/",
+   "covers": "North Devon",
+   "website": "",
+   "services": [
+    "Chimney sweeping",
+    "Solid fuel servicing",
+    "Camera inspections"
+   ],
+   "towns": [
+    "Croyde"
+   ],
+   "county": "Devon",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Alf Butler Installations",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/alf-butler-installations/",
+   "covers": "Ottery St Mary",
+   "website": "",
+   "services": [
+    "Chimney sweeping",
+    "Chimneys lined",
+    "Bird nest removals"
+   ],
+   "towns": [
+    "Ottery St Mary"
+   ],
+   "county": "Devon",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Jurassic Chimney Services",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/robert-bond-jurassic-chimney-services/",
+   "covers": "Seaton",
+   "website": "jurassicchimneyservices.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Bird nest removals",
+    "Bird spikes and cowls",
+    "Camera inspections",
+    "Chimney lining and stove installations",
+    "Creosote treatments",
+    "Chimney repairs"
+   ],
+   "towns": [
+    "Seaton"
+   ],
+   "county": "Devon",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Martin the Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/martin-morgan-broom-martin-the-sweep/",
+   "covers": "Okehampton and the surrounding towns and villages",
+   "website": "",
+   "services": [
+    "Chimney sweeping",
+    "Rotary power sweeping",
+    "Camera inspections",
+    "Birds nest removal",
+    "Draught testing",
+    "Small stove repairs"
+   ],
+   "towns": [
+    "Okehampton"
+   ],
+   "county": "Devon",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Tickety Flue",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/elaine-hesketh-tickety-flue/",
+   "covers": "the South Hams, south west Dartmoor and Plymouth",
+   "website": "ticketyflue.co.uk",
+   "services": [
+    "Rotary and manual sweeping",
+    "Open fires, stoves, Agas and Rayburns",
+    "CCTV inspection",
+    "Stove maintenance and new parts",
+    "Carbon monoxide detectors",
+    "Sweep certificate for insurance"
+   ],
+   "towns": [
+    "Ivybridge",
+    "Plymouth"
+   ],
+   "county": "Devon",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Alex The Devon Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/alex-mortimore-alex-the-devon-sweep/",
+   "covers": "about ten miles around Tiverton",
+   "website": "the-devon-sweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Bird nest removal",
+    "Basic stove repairs"
+   ],
+   "towns": [
+    "Tiverton"
+   ],
+   "county": "Devon",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Silverleaf",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/dave-sturt-silverleaf/",
+   "covers": "North Cornwall, including Wadebridge, Padstow, Rock, Polzeath, Camelford, Tintagel, Boscastle, Launceston and Bodmin",
+   "website": "silverleafcleaning.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Power sweeping",
+    "Chimney camera surveys",
+    "Smoke testing",
+    "Bird nest removal",
+    "Stove servicing and maintenance",
+    "Carbon monoxide detectors"
+   ],
+   "towns": [
+    "Wadebridge",
+    "Padstow",
+    "Rock",
+    "Polzeath",
+    "Camelford",
+    "Tintagel",
+    "Boscastle",
+    "Launceston",
+    "Bodmin"
+   ],
+   "county": "Cornwall",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Brushworks",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/ben-matthew-brushworks/",
+   "covers": "a 10 mile radius of Perranporth",
+   "website": "",
+   "services": [
+    "Chimney sweeping",
+    "Multi-fuel and wood burners",
+    "Open fires",
+    "Agas and Rayburns"
+   ],
+   "towns": [
+    "Perranporth"
+   ],
+   "county": "Cornwall",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Mick The Window",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/mick-langford-mick-the-window/",
+   "covers": "Helston and most of Cornwall",
+   "website": "",
+   "services": [
+    "Chimney sweeping",
+    "Stove installations",
+    "Gutter cleaning"
+   ],
+   "towns": [
+    "Helston"
+   ],
+   "county": "Cornwall",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Endersby Sweep & Survey",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/joel-endersby-endersby-sweep-survey/",
+   "covers": "all of Cornwall and the Isles of Scilly",
+   "website": "endersbysweepandsurvey.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "CCTV flue inspections and tracing",
+    "Heritage, listed and thatched buildings",
+    "Stove installations",
+    "Chimney repairs",
+    "Bird guards and cowls fitted",
+    "Surveys and reports"
+   ],
+   "towns": [
+    "Hayle"
+   ],
+   "county": "Cornwall",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Kleen Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/andy-jones-kleen-sweep/",
+   "covers": "Conwy, Denbigh, Gwynedd and Flint",
+   "website": "kleen-sweep.biz",
+   "services": [
+    "Chimney sweeping",
+    "Solid fuel and oil fired ranges"
+   ],
+   "towns": [
+    "Conwy"
+   ],
+   "county": "North Wales",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Wilkins Chimney Sweep Swansea",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/stephen-jones-wilkins-chimney-sweep/",
+   "covers": "Swansea, Gower and a 25 mile radius",
+   "website": "wilkinschimneysweep.co.uk",
+   "services": [
+    "Stoves, open fires, Agas, Rayburns and biomass flues",
+    "Fitting of cages, caps and cowls",
+    "Gull prevention",
+    "Bird nest removal",
+    "Stove repairs: rope, glass and firebrick"
+   ],
+   "towns": [
+    "Swansea"
+   ],
+   "county": "South and West Wales",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Gower Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/kurt-jones-gower-chimney-sweeps/",
+   "covers": "the Swansea area",
+   "website": "",
+   "services": [
+    "Chimney sweeping",
+    "Stove servicing",
+    "Chimney stacks repointed",
+    "Cowls fitted",
+    "Bird nest removal"
+   ],
+   "towns": [
+    "Swansea"
+   ],
+   "county": "South and West Wales",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Dyfed Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/emily-skeet-cinnabar-chimney-sweeping/",
+   "covers": "Meidrim, Carmarthen and West Wales",
+   "website": "dyfedchimneysweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "CCTV inspections",
+    "Smoke testing",
+    "Bird nest and blockage removal",
+    "Carbon monoxide alarms",
+    "Stove replacement parts",
+    "Cowls supplied and fitted",
+    "Power sweeping"
+   ],
+   "towns": [
+    "Carmarthen"
+   ],
+   "county": "South and West Wales",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Ffarmers Fires and Flues",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/jeff-perry-ffarmers-fires-and-flues/",
+   "covers": "West Wales",
+   "website": "ffarmersfiresandflues.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Minor chimney repairs",
+    "Installation of log and multi-fuel stoves",
+    "Stove replacement parts",
+    "Pots and cowls fitted",
+    "Carbon monoxide alarms"
+   ],
+   "towns": [
+    "Llanwrda"
+   ],
+   "county": "South and West Wales",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Thomas Chimney Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/gerwyn-thomas-thomas-chimney-sweep/",
+   "covers": "Crynant and Neath",
+   "website": "",
+   "services": [
+    "Chimney sweeping",
+    "Power sweeping",
+    "Stove installations",
+    "Smoke testing",
+    "Weddings"
+   ],
+   "towns": [
+    "Neath"
+   ],
+   "county": "South and West Wales",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "The Forest Coal Pit Sweep",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/rob-hodgson-the-forest-coal-pit-sweep/",
+   "covers": "Monmouthshire, South Powys and Herefordshire",
+   "website": "fcpsweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Stove maintenance",
+    "Nest removal",
+    "Smoke draw test",
+    "Carbon monoxide alarms",
+    "Chimney camera checks"
+   ],
+   "towns": [
+    "Abergavenny"
+   ],
+   "county": "South and West Wales",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Wilkins Chimney Sweep North Tyneside",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/richard-bryan-wilkins-chimney-sweep/",
+   "covers": "North Tyneside, Newcastle and surrounding areas",
+   "website": "wilkinschimneysweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Open fires, wood burners, Agas, Rayburns and Parkrays"
+   ],
+   "towns": [
+    "Whitley Bay",
+    "Newcastle upon Tyne"
+   ],
+   "county": "North East",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Callender Chimney Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/phil-callender-callender-chimney-sweeps/",
+   "covers": "Billingham, near Stockton-on-Tees",
+   "website": "",
+   "services": [
+    "Chimney sweeping"
+   ],
+   "towns": [
+    "Billingham"
+   ],
+   "county": "North East",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Harrison's Chimney Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/david-harrison-harrisons-chimney-sweeps/",
+   "covers": "the Wirral, West Cheshire and Liverpool",
+   "website": "harrisonschimneysweeps.com",
+   "services": [
+    "Chimney pots, caps and cowls fitted",
+    "Smoke testing",
+    "Commercial boilers cleaned",
+    "Stove servicing: wood and multi-fuel"
+   ],
+   "towns": [
+    "West Kirby",
+    "Liverpool"
+   ],
+   "county": "Cheshire and the North West",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Smoky Sweeps Bury Ltd",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/jarrod-pattrick-smoky-sweeps-bury-ltd/",
+   "covers": "Greater Manchester and surrounding areas",
+   "website": "",
+   "services": [
+    "Chimney sweeping",
+    "Power sweeping",
+    "Biomass boiler flues",
+    "Internal camera surveys",
+    "Drone surveys",
+    "Nest removal",
+    "Stove maintenance",
+    "Chimney and cowl work",
+    "Carbon monoxide alarms"
+   ],
+   "towns": [
+    "Bury"
+   ],
+   "county": "Cheshire and the North West",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Three Shires Chimney Services",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/perran-cousins-three-shires-chimney-services/",
+   "covers": "Cheshire, Derbyshire and Staffordshire",
+   "website": "threeshireschimneyservices.com",
+   "services": [
+    "Chimney sweeping",
+    "Smoke tests and certificates",
+    "CCTV inspections",
+    "Birds nest removals",
+    "Cowl fitting",
+    "Stove maintenance"
+   ],
+   "towns": [
+    "Macclesfield"
+   ],
+   "county": "Cheshire and the North West",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Sibley Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/oliver-sibley-sibley-sweeps/",
+   "covers": "Milton Keynes and the surrounding areas",
+   "website": "",
+   "services": [
+    "Chimney sweeping",
+    "Stove servicing"
+   ],
+   "towns": [
+    "Milton Keynes"
+   ],
+   "county": "Buckinghamshire",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "SPW Chimney Sweeps",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/simon-wilton-spw-chimney-sweeps/",
+   "covers": "Clackmannanshire",
+   "website": "spwchimneysweeps.com",
+   "services": [
+    "Chimney sweeping",
+    "Stove servicing",
+    "Smoke tests",
+    "Cowls",
+    "Guttering"
+   ],
+   "towns": [
+    "Dollar"
+   ],
+   "county": "Scotland",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Angus Robins Chimney Services",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/angus-robins-chimney-services/",
+   "covers": "Skye and Lochalsh and Wester Ross",
+   "website": "windiesweep.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Cowls supplied and fitted",
+    "Pot replacement",
+    "Stack repairs",
+    "Stove maintenance",
+    "Dry stove installation",
+    "Chimney relining",
+    "CCTV inspections"
+   ],
+   "towns": [
+    "Skye"
+   ],
+   "county": "Scotland",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Alba Chimney & Stove Services",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/bruce-strachan-alba-chimney-stove-services/",
+   "covers": "Carnoustie",
+   "website": "albachimneys.co.uk",
+   "services": [
+    "Chimney sweeping",
+    "Removal of birds nests",
+    "CCTV chimney surveys",
+    "New chimney pots, cowls and bird guards",
+    "Stove installation and maintenance"
+   ],
+   "towns": [
+    "Carnoustie"
+   ],
+   "county": "Scotland",
+   "checked": "22 December 2026"
+  },
+  {
+   "name": "Sweep Clearly Chimney Sweeping",
+   "register": "apics",
+   "source": "https://www.apics.org.uk/member-item/ross-kelly-sweep-clearly-chimney-sweeping/",
+   "covers": "Northern Ireland",
+   "website": "",
+   "services": [
+    "Manual and power sweeping",
+    "Stove maintenance and servicing",
+    "Bird nest removals",
+    "Smoke tests",
+    "Camera inspections and reports",
+    "Drone surveys",
+    "Chimney caps fitted"
+   ],
+   "towns": [
+    "Castlewellan"
+   ],
+   "county": "Northern Ireland",
+   "checked": "22 December 2026"
   }
  ],
  "_note": "sweeps: add sweeps anywhere in the UK, only after reading their entry on a recognised register yourself. Fields: name, register (a register id), county (grouping, e.g. 'Sussex', 'Kent', 'Devon'; Sussex stays 'Sussex'), covers (their words), towns, services, source (register entry URL), website, checked (date). Add \"confirmed\": \"<date>\" ONLY when the sweep has confirmed its details to us in writing: that is what lets its own page be indexed. A county gets its own page once it has 3 sweeps. There are no town pages (retired 17 Dec 2026); towns are listed on the county page."
