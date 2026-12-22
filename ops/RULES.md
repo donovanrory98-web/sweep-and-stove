@@ -12,6 +12,8 @@ Every agent that changes this site follows these. They override any older instru
 6. Don't hand-edit generated pages: change the data file or the build script, run the build, check two pages, then push once.
 7. A sweep's own page is indexed only when data/sweeps.json has "confirmed": "<date>" for it, meaning the sweep confirmed its details to us in writing. Add that field when a sweep replies with its details (and update covers, towns and services in its words). County pages appear at 3 sweeps; there are no town pages.
 8. Official data: data/official/chimney_fires.csv (MHCLG FIRE0102, next release 28 January 2027) and census_heating_by_council.csv (Census 2021). Update the CSV and the meta JSON when MHCLG publishes, then rebuild.
+9. NATIONAL (22 Dec 2026): 86 sweeps, UK-wide. Counties or regions get a page at three sweeps. The sweep date calculator is /when-is-my-chimney-sweep-due: a good page to offer fire services, stove shops and insurers.
+10. ONE ADDRESS PER PAGE: tools/clean_urls.py runs last on deploy. In emails use the address without .html.
 
 These apply to every agent working on Sweep & Stove (https://www.sweepandstove.co.uk). Rory wrote or approved each one.
 
