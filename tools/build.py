@@ -201,7 +201,7 @@ home = f"""<section class="hero"><div class="wrap hero-grid">
 {'<p class="lede" style="margin-top:.8rem">Want a fire on Christmas Day? Sweeps fill up in the last fortnight of December, so book now.</p>' if SHOW_XMAS else ''}
 <div class="hero-ctas"><a class="btn" href="#counties">Find a sweep by county</a><a class="btn ghost" href="chimney-fires-england.html">Chimney fires near you</a></div>
 <p class="record">{len(S)} sweeps on file in {len(COUNTIES)} counties, each read on its register: {", ".join(f"{REGS[k]['short']} {v}" for k, v in regs_count.items() if v)}. Last checked {e(LATEST)}.</p></div>
-<!--photo:chimneys:hero-->
+<!--pic:slot-->
 </div></section>
 
 <section class="block" id="counties"><div class="wrap">
@@ -401,7 +401,7 @@ QA1 = [("How often should a wood burner be swept?", "West Sussex Fire & Rescue S
 guide("guides/how-often-should-you-sweep-your-chimney.html", "How Often Should You Sweep Your Chimney? By Fuel | Sweep & Stove",
       "How often to sweep a chimney for wood, coal, smokeless fuel, oil and gas, from the fire service and HETAS, and the best time of year to do it.",
       "How often should you sweep your chimney?", "How often",
-      '<!--photo:woodburner:wide--><p class="lede">It depends on what you burn. Wood and house coal leave the most soot and tar, so they need sweeping most often.</p><div style="margin-top:1.4rem">' + chart() + '</div>' +
+      '<!--photo:woodburner:wide--><p class="lede">It depends on what you burn. Wood and house coal leave the most soot and tar, so they need sweeping most often.</p><!--pic:often-->' +
       '<h2>Which advice should you follow?</h2><p>Fire services and trade bodies don\'t quite agree. Here is what each one says. If yours is a wood burner you light most days in winter, go with the strictest.</p>'
       '<div class="table-wrap"><table><thead><tr><th scope="col">Fuel</th><th scope="col">West Sussex Fire &amp; Rescue</th><th scope="col">Dorset &amp; Wiltshire Fire and Rescue</th><th scope="col">APICS</th></tr></thead><tbody>'
       '<tr><th scope="row">Wood</th><td>Quarterly while in use</td><td>Twice a year</td><td>Quarterly while in use</td></tr>'
@@ -448,7 +448,7 @@ guide("guides/chimney-fire-what-to-do.html", "Chimney Fire: What To Do, Step by 
       f'<h2>After a chimney fire</h2><p>Don\'t light it again until a professional has inspected it. Burnright, the sweeps\' campaign, warns that a second fire in a damaged chimney could be a disaster. Ask for a camera inspection, and keep the report for your insurer.</p><h2>How common are they?</h2><p>Fire services in England attended {eng["2025/26"]:,} chimney fires in 2025/26, most of them between October and March. <a href="../chimney-fires-england.html">Figures for every fire and rescue service</a>.</p>')
 guide("guides/which-chimney-sweep.html", "Which Chimney Sweep Should You Choose? What to Check | Sweep & Stove",
       "How to choose a chimney sweep: which register to check, what to ask on the phone, what a proper sweep includes and the signs to walk away.", "Which chimney sweep should you choose?", "Choosing a sweep",
-      '<p class="lede">Anyone can buy a set of brushes and call themselves a sweep. A register entry, insurance and a certificate are what separate a professional from someone with a van.</p>'
+      '<!--photo:chimneys:wide--><p class="lede">Anyone can buy a set of brushes and call themselves a sweep. A register entry, insurance and a certificate are what separate a professional from someone with a van.</p>'
       '<h2>The four things to check</h2><ol class="steps"><li><b>A register.</b> HETAS, NACS, APICS or the Guild of Master Chimney Sweeps. Look them up on the register itself. <a href="chimney-sweep-registers-explained.html">What each register means</a>.</li>'
       '<li><b>Insurance.</b> Ask who it\'s with. NACS members must hold public liability insurance.</li><li><b>A certificate on the day.</b> <a href="what-is-a-chimney-sweep-certificate.html">What it should say</a>.</li><li><b>That they do your kind of flue.</b> An open fire, a lined stove, an Aga and a gas flue are different jobs.</li></ol>'
       '<h2>Which sweep for which job?</h2><div class="table-wrap"><table><thead><tr><th scope="col">Your situation</th><th scope="col">Ask for</th></tr></thead><tbody>'

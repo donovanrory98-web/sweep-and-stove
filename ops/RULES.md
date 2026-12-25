@@ -15,6 +15,14 @@ Every agent that changes this site follows these. They override any older instru
 9. NATIONAL (22 Dec 2026): 86 sweeps, UK-wide. Counties or regions get a page at three sweeps. The sweep date calculator is /when-is-my-chimney-sweep-due: a good page to offer fire services, stove shops and insurers.
 10. ONE ADDRESS PER PAGE: tools/clean_urls.py runs last on deploy. In emails use the address without .html.
 
+## Pictures on every page (25 Dec 2026, Rory: "make the graphics for all the other sites much better and SEO friendly")
+tools/pictures.py runs on every deploy, after photos.py. It puts the drawings and maps on the pages, gives every page its own share picture and lists them in the sitemap. The repo keeps the plain pages, so don't commit its output.
+- After adding sweeps, a new county page or a sweep's towns: run `python3 tools/maps.py`. A town it can't find goes in MORE at the top of maps.py with its grid position (a town, never a sweep's address). Commit site/assets/maps, site/assets/share and data/pictures.json.
+- After MHCLG publishes new chimney fire figures: update the CSV, the season figures in Q in tools/drawings.py and the year in tools/pictures.py, then run maps.py and drawings.py.
+- A new guide: add a share(...) line in main() in tools/drawings.py so it gets its own share picture. Until then it uses the home page's.
+- The words on the drawings are copied from the guides (West Sussex Fire & Rescue, HETAS, APICS). If a guide changes, change them in drawings.py and run it.
+- To run them: `pip install --break-system-packages pillow numpy opencv-python-headless cairocffi pyproj cairosvg uharfbuzz fonttools`. Never use AI-made pictures.
+
 These apply to every agent working on Sweep & Stove (https://www.sweepandstove.co.uk). Rory wrote or approved each one.
 
 1. Never mention JPMorgan or any employer. Never include a phone number. No surname: sign off as "Rory".
